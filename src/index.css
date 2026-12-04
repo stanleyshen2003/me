@@ -1,12 +1,15 @@
 @import "./data/styles.css";
 
+html {
+	overflow-y: scroll;
+}
+
 body {
 	margin: 0;
 	font-family: var(--primary-font);
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	overflow-y: scroll;
-	overflow-x: hidden;
+	overflow-x: clip;
 	max-width: 100%;
 }
 

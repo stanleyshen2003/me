@@ -58,7 +58,7 @@
 	}
 	to {
 		opacity: 1;
-		transform: translateY(0);
+		transform: none;
 	}
 }
 
@@ -72,7 +72,7 @@
 }
 
 main#main-content {
-	animation: pageEnter 0.18s ease-out both;
+	animation: pageEnter 0.18s ease-out backwards;
 }
 
 .route-progress-bar {

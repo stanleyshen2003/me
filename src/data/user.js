@@ -126,6 +126,44 @@ const INFO = {
 		},
 	],
 
+	openSource: [
+		{
+			repo: "apache/airflow",
+			pr: "#64300",
+			title: "Fix Starlette 1.0.0 compatibility in TemplateResponse calls",
+			tag: "Python",
+			link: "https://github.com/apache/airflow/pull/64300",
+		},
+		{
+			repo: "argoproj/argo-workflows",
+			pr: "#15827",
+			title: "Delete stale TaskGroup children on retry with parameter override",
+			tag: "Go / K8s",
+			link: "https://github.com/argoproj/argo-workflows/pull/15827",
+		},
+		{
+			repo: "dotnet/machinelearning",
+			pr: "#7761",
+			title: "Preserve LightGBM validation groups after dataset loading",
+			tag: "C# / ML",
+			link: "https://github.com/dotnet/machinelearning/pull/7761",
+		},
+		{
+			repo: "Effect-TS/effect",
+			pr: "#6147",
+			title: "Preserve fiber context in HttpLayerRouter.addHttpApi for API-level middleware",
+			tag: "TypeScript",
+			link: "https://github.com/Effect-TS/effect/pull/6147",
+		},
+		{
+			repo: "nodejs/userland-migrations",
+			pr: "#417",
+			title: "Add codemod for DEP0159 ERR_INVALID_CALLBACK replacement",
+			tag: "Node.js",
+			link: "https://github.com/nodejs/userland-migrations/pull/417",
+		},
+	],
+
 	timeline: [
 		{
 			id: "synology",
@@ -361,16 +399,6 @@ const INFO = {
 
 	projects: [
 		{
-			id: "robotics-research",
-			title: "Robotics Research (CoRL 2025 Workshop Oral)",
-			description:
-				"CoRL 2025 Workshop iCare (Oral): Mitigating Cross-Modal Distraction and Ensuring Geometric Feasibility via Affordance-Guided and Self-Consistent MLLMs for Task Planning in Instruction-Following Manipulation.",
-			logo: withBase("robot.webp"),
-			linkText: "View Research Page",
-			link: "https://hcis-lab.github.io/Affordance-Guided-Self-Consistent-MLLM/",
-		},
-
-		{
 			id: "nycu-cs-hw",
 			title: "NYCU CS HWs",
 			description:
@@ -398,16 +426,6 @@ const INFO = {
 			logo: withBase("moddpo.webp"),
 			linkText: "View Project",
 			link: "https://github.com/KJLdefeated/MODDPO",
-		},
-
-		{
-			id: "lab-management",
-			title: "Lab Requirements Management",
-			description:
-				"Cloud Native Course Project. We built a lab requirements management system using Next.js, Express.js, and MongoDB. The system allows users to manage lab requirements, track progress, and update requests.",
-			logo: withBase("lab.webp"),
-			linkText: "View Project",
-			link: "https://github.com/kobslbj/Lab_Requirements_Management",
 		},
 
 		{

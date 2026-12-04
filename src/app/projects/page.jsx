@@ -4,6 +4,7 @@ import Footer from "../../components/common/footer";
 import Logo from "../../components/common/logo";
 import JsonLd from "../../components/common/JsonLd";
 import Publications from "../../components/projects/publications";
+import OpenSource from "../../components/projects/openSource";
 import AllProjects from "../../components/projects/allProjects";
 
 import INFO from "../../data/user";
@@ -46,18 +47,23 @@ export default function ProjectsPage() {
 						{INFO.pj.description}
 					</p>
 
-					<Publications />
+					<div className="projects-highlights-grid">
+						<Publications />
+						<OpenSource />
+					</div>
 
 					<section
 						className="projects-list"
 						aria-labelledby="selected-projects-heading"
 					>
-						<h2
-							id="selected-projects-heading"
-							className="projects-section-heading"
-						>
-							Projects
-						</h2>
+						<div className="projects-section-heading-row">
+							<h2
+								id="selected-projects-heading"
+								className="projects-section-heading"
+							>
+								Projects
+							</h2>
+						</div>
 						<AllProjects />
 					</section>
 				</main>

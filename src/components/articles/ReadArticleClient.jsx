@@ -12,6 +12,8 @@ const ImageZoomLightbox = lazy(() => import("./ArticleImageLightbox"));
 
 const ReadArticleClient = ({ article, adjacentArticles }) => {
 	const articleBodyRef = useRef(null);
+	const desktopTocRef = useRef(null);
+	const mobileTocRef = useRef(null);
 	const [headings, setHeadings] = useState([]);
 	const [activeHeadingId, setActiveHeadingId] = useState("");
 	const [lightboxImage, setLightboxImage] = useState(null);
@@ -31,30 +33,102 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 		setHeadings(extracted);
 		setActiveHeadingId(extracted[0]?.id || "");
 
-		if (
-			extracted.length === 0 ||
-			typeof IntersectionObserver === "undefined"
-		) {
+		if (extracted.length === 0) {
 			return undefined;
 		}
 
-		const observer = new IntersectionObserver(
-			(entries) => {
-				const visible = entries.find((entry) => entry.isIntersecting);
-				if (visible?.target?.id) {
-					setActiveHeadingId(visible.target.id);
-				}
-			},
-			{ rootMargin: "-96px 0px -70% 0px", threshold: 0 }
-		);
+		let rafId = 0;
+		const computeActiveHeading = () => {
+			rafId = 0;
+			const offset = window.innerWidth <= 1024 ? 148 : 128;
+			const atBottom =
+				window.innerHeight + window.scrollY >=
+				document.documentElement.scrollHeight - 4;
 
-		nodes.forEach((node) => observer.observe(node));
-		return () => observer.disconnect();
+			if (atBottom) {
+				setActiveHeadingId(nodes[nodes.length - 1].id);
+				return;
+			}
+
+			let currentId = nodes[0].id;
+			for (const node of nodes) {
+				if (node.getBoundingClientRect().top <= offset) {
+					currentId = node.id;
+				} else {
+					break;
+				}
+			}
+
+			setActiveHeadingId((prev) => (prev === currentId ? prev : currentId));
+		};
+
+		const scheduleUpdate = () => {
+			if (!rafId) {
+				rafId = window.requestAnimationFrame(computeActiveHeading);
+			}
+		};
+
+		computeActiveHeading();
+		window.addEventListener("scroll", scheduleUpdate, { passive: true });
+		window.addEventListener("resize", scheduleUpdate, { passive: true });
+		window.addEventListener("hashchange", scheduleUpdate);
+
+		return () => {
+			if (rafId) {
+				window.cancelAnimationFrame(rafId);
+			}
+			window.removeEventListener("scroll", scheduleUpdate);
+			window.removeEventListener("resize", scheduleUpdate);
+			window.removeEventListener("hashchange", scheduleUpdate);
+		};
 	}, [article.slug]);
+
+	useEffect(() => {
+		const tocContainer = desktopTocRef.current;
+		if (!tocContainer || !activeHeadingId) {
+			return;
+		}
+
+		const escapedId =
+			typeof CSS !== "undefined" && typeof CSS.escape === "function"
+				? CSS.escape(activeHeadingId)
+				: activeHeadingId.replace(/["\\]/g, "\\$&");
+		const activeLink = tocContainer.querySelector(`a[href="#${escapedId}"]`);
+		if (!activeLink) {
+			return;
+		}
+
+		const containerRect = tocContainer.getBoundingClientRect();
+		const linkRect = activeLink.getBoundingClientRect();
+		const padding = 24;
+
+		if (linkRect.top < containerRect.top + padding) {
+			tocContainer.scrollTop -= containerRect.top + padding - linkRect.top;
+		} else if (linkRect.bottom > containerRect.bottom - padding) {
+			tocContainer.scrollTop +=
+				linkRect.bottom - (containerRect.bottom - padding);
+		}
+	}, [activeHeadingId]);
 
 	const handleImageClick = useCallback((src, alt) => {
 		setLightboxImage({ src, alt });
 	}, []);
+
+	const handleMobileTocLinkClick = useCallback((id) => {
+		setActiveHeadingId(id);
+		if (mobileTocRef.current) {
+			mobileTocRef.current.open = false;
+		}
+	}, []);
+
+	const handleMobileTocKeyDown = useCallback((event) => {
+		if (event.key === "Escape" && mobileTocRef.current?.open) {
+			mobileTocRef.current.open = false;
+		}
+	}, []);
+
+	const activeHeading =
+		headings.find((item) => item.id === activeHeadingId) || headings[0];
 
 	return (
 		<main id="main-content" className="read-article-shell">
@@ -123,8 +197,33 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 					</header>
 
 					{headings.length > 0 && (
-						<details className="read-article-toc-mobile">
-							<summary>On this page</summary>
+						<details
+							ref={mobileTocRef}
+							className="read-article-toc-mobile"
+							onKeyDown={handleMobileTocKeyDown}
+						>
+							<summary className="read-article-toc-mobile-summary">
+								<span className="read-article-toc-mobile-label">
+									On this page
+								</span>
+								{activeHeading && (
+									<>
+										<span
+											className="read-article-toc-mobile-sep"
+											aria-hidden="true"
+										>
+											·
+										</span>
+										<span className="read-article-toc-mobile-current">
+											{activeHeading.text}
+										</span>
+									</>
+								)}
+								<span
+									className="read-article-toc-mobile-chevron"
+									aria-hidden="true"
+								/>
+							</summary>
 							<nav aria-label="Table of contents">
 								<ul className="read-article-toc-list">
 									{headings.map((item) => (
@@ -132,7 +231,19 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 											key={item.id}
 											className={`toc-level-${item.level}`}
 										>
-											<a href={`#${item.id}`}>
+											<a
+												href={`#${item.id}`}
+												className={
+													activeHeadingId === item.id
+														? "is-active"
+														: undefined
+												}
+												onClick={() =>
+													handleMobileTocLinkClick(
+														item.id
+													)
+												}
+											>
 												{item.text}
 											</a>
 										</li>
@@ -195,7 +306,10 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 						className="read-article-toc-desktop"
 						aria-label="Table of contents"
 					>
-						<div className="read-article-toc-sticky">
+						<div
+							ref={desktopTocRef}
+							className="read-article-toc-sticky"
+						>
 							<div className="read-article-toc-heading">
 								On this page
 							</div>
@@ -211,6 +325,9 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 												activeHeadingId === item.id
 													? "is-active"
 													: undefined
+											}
+											onClick={() =>
+												setActiveHeadingId(item.id)
 											}
 										>
 											{item.text}

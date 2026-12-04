@@ -49,34 +49,24 @@ const formatDuration = (start, end, ongoing) => {
 const getAnchorYM = (item) => (item.type === "point" ? item.date : item.start);
 
 const buildGraphLayout = (items) => {
-	const anchors = items.map((item) => parseYM(getAnchorYM(item)));
 	const hasEducation = items.some(
 		(item) => item.type === "interval" && item.category === "Education"
 	);
 
-	// Compute span row indices [topIdx, bottomIdx] for each interval item
+	// Use exact continuous month intervals [startMonth, endMonth] for non-overlapping lane placement.
+	// Touching endpoints (end === next.start, e.g., Microsoft ending 2026-12 & Synology starting 2026-12)
+	// do NOT overlap because every branch's curves stay strictly within [yEnd, yStart].
 	const spans = items.map((item, idx) => {
 		if (item.type !== "interval") {
-			return { idx, lane: 0, topIdx: idx, bottomIdx: idx };
+			return { idx, lane: 0, startM: 0, endM: 0 };
 		}
-		if (item.ongoing) {
-			return { idx, lane: -1, topIdx: -1, bottomIdx: idx };
-		}
-		const endNum = parseYM(item.end);
-		let topIdx = idx;
-		for (let j = idx - 1; j >= 0; j -= 1) {
-			if (anchors[j] <= endNum) {
-				topIdx = j;
-			} else {
-				break;
-			}
-		}
-		return { idx, lane: -1, topIdx, bottomIdx: idx };
+		const startM = parseYM(item.start);
+		const endM = item.ongoing ? Infinity : parseYM(item.end);
+		return { idx, lane: -1, startM, endM };
 	});
 
 	const laneOccupancy = new Map();
-	const overlaps = (a, b) =>
-		a.topIdx <= b.bottomIdx && b.topIdx <= a.bottomIdx;
+	const overlaps = (a, b) => a.startM < b.endM && b.startM < a.endM;
 
 	const placeOnLane = (span, minLane) => {
 		let lane = minLane;
@@ -92,7 +82,7 @@ const buildGraphLayout = (items) => {
 		}
 	};
 
-	// Education intervals occupy Lane 1 first for a dedicated academic trunk
+	// Education intervals occupy Lane 1 for a dedicated academic branch
 	for (let i = items.length - 1; i >= 0; i -= 1) {
 		if (items[i].type === "interval" && items[i].category === "Education") {
 			placeOnLane(spans[i], 1);
@@ -238,24 +228,66 @@ const AboutTimeline = ({ items }) => {
 		metrics.rows.length === visibleItems.length &&
 		metrics.rows.every(Boolean);
 
-	const firstItem = visibleItems[0];
-	const lastItem = visibleItems[visibleItems.length - 1];
 	const mainLineTop = hasValidMetrics
 		? hasOngoing
 			? metrics.headY
-			: firstItem?.type === "interval"
-				? metrics.rows[0].top + 6
-				: metrics.rows[0].nodeY
+			: metrics.rows[0].nodeY
 		: 0;
 	const mainLineBottom = hasValidMetrics
-		? lastItem?.type === "interval"
-			? metrics.rows[metrics.rows.length - 1].bottom - 6
-			: metrics.rows[metrics.rows.length - 1].nodeY
+		? metrics.rows[metrics.rows.length - 1].nodeY
 		: 0;
 
-	// Build SVG branch paths for all interval items
+	// Build piecewise-linear timeToY(ym) anchored at every row's exact (anchorYM, nodeY)
+	// so every branch forks at its exact start date and merges at its exact end date.
 	const branchShapes = useMemo(() => {
 		if (!hasValidMetrics) return [];
+
+		// Collect monotone anchor knots from newest (top, smallest Y) to oldest (bottom, largest Y).
+		// When multiple rows share the exact same timestamp (e.g., 2025-09 CoRL & NYCU M.S.),
+		// preserve topY (first row) and bottomY (last row) so strictly older dates interpolate
+		// below the last row of that timestamp and never overshoot above it.
+		const knots = [];
+		for (let i = 0; i < visibleItems.length; i += 1) {
+			const t = parseYM(getAnchorYM(visibleItems[i]));
+			const y = metrics.rows[i].nodeY;
+			if (knots.length === 0 || knots[knots.length - 1].t !== t) {
+				knots.push({ t, topY: y, bottomY: y });
+			} else {
+				knots[knots.length - 1].bottomY = y;
+			}
+		}
+
+		const timeToY = (targetM, fallbackRowIdx) => {
+			if (knots.length === 0) return metrics.headY;
+
+			if (targetM > knots[0].t) {
+				const spanAbove = Math.max(24, knots[0].topY - metrics.headY);
+				return Math.max(
+					metrics.headY,
+					knots[0].topY - Math.min(spanAbove, 36)
+				);
+			}
+			if (targetM === knots[0].t) {
+				return knots[0].topY;
+			}
+
+			for (let k = 0; k < knots.length - 1; k += 1) {
+				const newer = knots[k];
+				const older = knots[k + 1];
+				if (targetM === older.t) {
+					return older.topY;
+				}
+				if (targetM < newer.t && targetM > older.t) {
+					const frac = (newer.t - targetM) / (newer.t - older.t);
+					return newer.bottomY + frac * (older.topY - newer.bottomY);
+				}
+			}
+
+			return (
+				metrics.rows[fallbackRowIdx]?.nodeY ??
+				knots[knots.length - 1].bottomY
+			);
+		};
 
 		return visibleItems.map((item, idx) => {
 			const span = spans[idx];
@@ -274,29 +306,38 @@ const AboutTimeline = ({ items }) => {
 			}
 
 			const x = xMain + span.lane * laneStep;
-			const yBottom = row.bottom - 6;
-			const yTop = item.ongoing
+			const yStart = row.nodeY;
+			const rawYEnd = item.ongoing
 				? metrics.headY
-				: metrics.rows[span.topIdx].top + 6;
-			const nodeY = row.nodeY;
+				: timeToY(parseYM(item.end), idx);
 
-			const hBot = Math.min(18, Math.max(8, yBottom - nodeY - 4));
+			// Ensure visible vertical span even if an interval starts and ends in the same month
+			const yEnd =
+				!item.ongoing && yStart - rawYEnd < 24
+					? Math.max(metrics.headY, yStart - 24)
+					: rawYEnd;
+
+			const totalSpan = Math.max(12, yStart - yEnd);
+			const hBot = Math.min(18, totalSpan * (item.ongoing ? 0.45 : 0.35));
 			const hTop = item.ongoing
 				? 0
-				: Math.min(18, Math.max(8, nodeY - yTop - 4));
+				: Math.min(18, totalSpan * 0.35);
 
-			let d = `M ${xMain} ${yBottom}`;
-			d += ` C ${xMain} ${yBottom - hBot * 0.55}, ${x} ${
-				yBottom - hBot * 0.45
-			}, ${x} ${yBottom - hBot}`;
+			// Strictly contained inside [yEnd, yStart]:
+			// Forks out from main trunk at (xMain, yStart), runs vertically along lane x,
+			// and merges cleanly back into main trunk at (xMain, yEnd) (or reaches HEAD at yEnd).
+			let d = `M ${xMain} ${yStart}`;
+			d += ` C ${xMain} ${yStart - hBot * 0.55}, ${x} ${
+				yStart - hBot * 0.45
+			}, ${x} ${yStart - hBot}`;
 
 			if (item.ongoing) {
-				d += ` L ${x} ${yTop}`;
+				d += ` L ${x} ${yEnd}`;
 			} else {
-				d += ` L ${x} ${yTop + hTop}`;
-				d += ` C ${x} ${yTop + hTop * 0.45}, ${xMain} ${
-					yTop + hTop * 0.55
-				}, ${xMain} ${yTop}`;
+				d += ` L ${x} ${yEnd + hTop}`;
+				d += ` C ${x} ${yEnd + hTop * 0.45}, ${xMain} ${
+					yEnd + hTop * 0.55
+				}, ${xMain} ${yEnd}`;
 			}
 
 			return {
@@ -304,10 +345,11 @@ const AboutTimeline = ({ items }) => {
 				type: "interval",
 				ongoing: Boolean(item.ongoing),
 				lane: span.lane,
-				cx: x,
-				cy: nodeY,
-				yTop,
-				yBottom,
+				cx: xMain,
+				cy: yStart,
+				branchX: x,
+				yTop: yEnd,
+				yBottom: yStart,
 				d,
 				color,
 			};
@@ -450,27 +492,15 @@ const AboutTimeline = ({ items }) => {
 											strokeLinecap="round"
 											strokeLinejoin="round"
 										/>
-										{isHovered && (
-											<>
-												<circle
-													cx={xMain}
-													cy={shape.yBottom}
-													r="3"
-													fill={shape.color}
-													stroke="#ffffff"
-													strokeWidth="1.5"
-												/>
-												{!shape.ongoing && (
-													<circle
-														cx={xMain}
-														cy={shape.yTop}
-														r="3"
-														fill={shape.color}
-														stroke="#ffffff"
-														strokeWidth="1.5"
-													/>
-												)}
-											</>
+										{!shape.ongoing && (
+											<circle
+												cx={xMain}
+												cy={shape.yTop}
+												r={isHovered ? 3.75 : 2.75}
+												fill="#ffffff"
+												stroke={shape.color}
+												strokeWidth="2"
+											/>
 										)}
 									</g>
 								);
@@ -498,7 +528,7 @@ const AboutTimeline = ({ items }) => {
 										opacity={isDimmed ? 0.3 : 1}
 									>
 										<circle
-											cx={shape.cx}
+											cx={shape.branchX}
 											cy={shape.yTop}
 											r="7.5"
 											fill={shape.color}
@@ -506,7 +536,7 @@ const AboutTimeline = ({ items }) => {
 											className="git-head-pulse"
 										/>
 										<circle
-											cx={shape.cx}
+											cx={shape.branchX}
 											cy={shape.yTop}
 											r="4.25"
 											fill="#ffffff"
