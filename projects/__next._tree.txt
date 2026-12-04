@@ -6,12 +6,6 @@
 :HL["/me/_next/static/chunks/07v1xaz1d0yfc.css","style"]
 :HL["/me/logo.webp","image"]
 :HL["/me/_next/static/chunks/0_l4v1j_-i2_l.css","style"]
-:HL["/me/homework.webp","image"]
-:HL["/me/android.webp","image"]
-:HL["/me/moddpo.webp","image"]
-:HL["/me/trading.webp","image"]
-:HL["/me/car.webp","image"]
-:HL["/me/wordle.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
-0:{"b":"ZtWn_DJlVBEW55rVjFz6I","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"iVOeO2_eBLKUrQxaFtCpp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
