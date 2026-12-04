@@ -20,8 +20,8 @@ export const formatDuration = (start, end, ongoing) => {
 	if (months <= 0) return "";
 	const yrs = Math.floor(months / 12);
 	const rem = months % 12;
-	if (yrs === 0) return `${rem} ${rem === 1 ? "mo" : "mos"}`;
-	if (rem === 0) return `${yrs} ${yrs === 1 ? "yr" : "yrs"}`;
+	if (yrs === 0) return `${rem}m`;
+	if (rem === 0) return `${yrs}y`;
 	return `${yrs}y ${rem}m`;
 };
 
