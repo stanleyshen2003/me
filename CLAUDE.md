@@ -1,0 +1,60 @@
+# CLAUDE.md
+
+Guidance for AI coding assistants working in `stanleyshen2003/me` (personal portfolio, blog, and photo albums).
+
+## Stack & Architecture
+
+- **Framework**: Next.js 16 App Router (`next ^16.5.0`) + React 19 (`react ^19.2.4`), plain JS/JSX (no TypeScript).
+- **Static Export**: Configured in `next.config.mjs` with `output: "export"`, `basePath: "/me"`, `trailingSlash: true`, `images: { unoptimized: true }`, and `env.NEXT_PUBLIC_BASE_PATH = "/me"`. Includes `public/.nojekyll` for GitHub Pages.
+- **Deployment**: Live at `https://stanleyshen2003.github.io/me/`. `.github/workflows/deploy.yml` (Node 22) runs `npm run deploy` (`npm run build` → `gh-pages -d out -t`) on pushes to `main` or `dev`.
+- **Linting & Formatting**: ESLint 10 flat config in `eslint.config.cjs` (`src/**/*.{js,jsx}`). Code uses tabs (`useTabs: true`, `tabWidth: 4` in `package.json`).
+
+## Commands
+
+```bash
+npm run dev              # Local Next.js dev server (served under /me/)
+npm run build            # Static export to out/
+npm run lint             # Run ESLint across src/
+npm run deploy           # Build (predeploy) and publish out/ via gh-pages -d out -t
+
+# Album image pipeline (requires Python 3 + Pillow):
+npm run albums:process -- --album <NAME> [--input <RAW_IMAGES_DIR>]
+# Equivalent to: python3 scripts/albums/process_album.py --album <NAME> [--input <RAW_DIR>]
+```
+
+Always run `npm run lint` and `npm run build` before considering changes complete.
+
+## Key Directories & Data Flow
+
+- **`src/app/`** — App Router routes and global shell:
+  - Routes: `/` (`page.jsx`), `/about`, `/projects`, `/articles`, `/article/[slug]`, `/albums`, `/album/[slug]`, plus `not-found.jsx`, `sitemap.js`, and `robots.js`.
+  - `layout.jsx` configures Google Fonts (`Heebo`, `Roboto`), FontAwesome (`config.autoAddCss = false`), global metadata, and persistent `<NavBar />`.
+- **`src/data/user.js`** — Single source of truth for profile (`main`, `socials`, `homepage`, `about`), `education`, `works`, `publications`, `openSource` PRs, `timeline`, `certificates`, and `projects`.
+- **`src/content/posts/*.md` + `src/content/articles/`** — Zero-config Markdown blog:
+  - Drop `.md` files into `src/content/posts/` with YAML frontmatter (`title`, `date`, `category`, `description`, `keywords`, `lang`, optional `slug`, `legacyId`, `draft`).
+  - `src/content/articles/index.js` & `frontmatter.js` auto-discover posts, skip `draft: true`, preserve numeric legacy routes (e.g. `/article/1/`) via `legacyId`, sort newest-first, derive categories, and estimate reading time.
+  - Rendered by `src/components/articles/MarkdownRenderer.jsx` and `ReadArticleClient.jsx`: GFM tables (`remark-gfm`), callouts (`> [!NOTE|TIP|IMPORTANT|WARNING|CAUTION]`), `<details>` (`rehype-raw`), syntax highlighting with copy button (`rehype-highlight` + `github-dark`), heading anchors (`rehype-slug`), lazy `ArticleImageLightbox`, and sticky active-section TOC.
+- **`src/data/myAlbums/` + `public/albums/` + `scripts/albums/`** — Photo album pipeline:
+  - `scripts/albums/process_album.py` (and `rename.sh`) converts images to full-size WebP (default max width 1200px, q=82), generates 640px max-dim WebP grid thumbnails (q=72) in `public/albums/<name>/thumbs/` (plus 480px representative thumbs), and writes naturally sorted `src/data/myAlbums/<name>.photos.json` manifests.
+  - Register albums in `src/data/albums.js` (re-exported by `src/content/albums/index.js`; supports both slug and 1-based numeric legacy slugs). Rendered by `src/components/albums/ReadAlbumClient.jsx` (`react-photo-album`) with lazy-loaded `AlbumLightbox.jsx` (`yet-another-react-lightbox`).
+- **`src/components/homepage/SquishyHero.jsx`** — Clean-room WebGL 2D damped spring-wave plushie hero (`奶龍`) with reaction expression states, pointer physics, and an SSR `<img>` fallback.
+- **`src/components/about/AboutTimeline.jsx`** — SVG Git Branch Graph timeline with `YYYY.MM` start/end ticks, non-overlapping interval lane placement, and category filters (`All`, `Work`, `Education`, `Publications`).
+- **Assets & SEO Utilities**:
+  - `src/shared/utils/asset.js` — `withBase(path)` prefixes local paths with `NEXT_PUBLIC_BASE_PATH` (`/me`) while leaving external/data URLs intact.
+  - `src/config/site.js` & `src/config/seo.js` — `absoluteUrl`, `getSeoForPage`, and `buildPageMetadata` for canonical URLs, Open Graph, and Twitter cards.
+  - `src/components/common/JsonLd.jsx` — JSON-LD structured data injection.
+
+## Conventions & Gotchas
+
+- **Base path prefixing**: Always wrap static `public/` asset URLs with `withBase(...)` so `/me/` works in both `next dev` and GitHub Pages.
+- **Static export constraints**: No runtime SSR, API routes, or Server Actions. Dynamic routes (`/article/[slug]`, `/album/[slug]`) must export `generateStaticParams()`, and metadata routes (`sitemap.js`, `robots.js`) must export `dynamic = "force-static"`.
+- **Sticky positioning & scroll locking**:
+  - Keep `html { overflow-y: scroll }` and `body { overflow-x: clip }` (`src/index.css`) — never use `overflow-x: hidden` on `body` (it breaks `position: sticky`).
+  - Ensure sticky track parents inside flex/grid layouts use `align-self: stretch` so `position: sticky` has scroll room.
+  - When implementing modals or lightboxes, lock overflow on both `document.documentElement` and `document.body` (and restore on unmount/close).
+- **Accessibility & Styling**:
+  - Respect `prefers-reduced-motion` for animations and interactive motion.
+  - Use WCAG AA contrast CSS custom properties from `src/data/styles.css` (`--primary-color`, `--secondary-color`, `--tertiary-color`, `--link-color`, `--link-hover-color`, etc.).
+- **Repository hygiene**:
+  - Do not commit planning, scratch, or spec markdown documents.
+  - Never place scripts inside `public/` — everything in `public/` is deployed publicly to GitHub Pages.
