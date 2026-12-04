@@ -3,9 +3,7 @@
 :HL["/me/_next/static/media/c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/me/_next/static/chunks/41_d2g21mi82k.css","style"]
 :HL["/me/_next/static/chunks/1m0hy92lqr115.css","style"]
-:HL["/me/_next/static/chunks/2ayw07_zrzbmg.css","style"]
-:HL["/me/_next/static/chunks/2x0k3_2lagup8.css","style"]
-:HL["/me/_next/static/chunks/31esgjmr7eqed.css","style"]
+:HL["/me/_next/static/chunks/07v1xaz1d0yfc.css","style"]
 :HL["/me/logo.webp","image"]
 :HL["/me/_next/static/chunks/0_l4v1j_-i2_l.css","style"]
 :HL["/me/homework.webp","image"]
@@ -16,4 +14,4 @@
 :HL["/me/wordle.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
-0:{"b":"fpiiOaXQApkgw3zBTRIuS","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"oF3gux4BAzglgOrhuQUYE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
