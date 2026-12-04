@@ -9,19 +9,29 @@ const Footer = () => {
 			<nav className="footer-links" aria-label="Footer navigation">
 				<ul className="footer-nav-link-list">
 					<li className="footer-nav-link-item">
-						<Link href="/">Home</Link>
+						<Link href="/" prefetch={false}>
+							Home
+						</Link>
 					</li>
 					<li className="footer-nav-link-item">
-						<Link href="/career/">Career</Link>
+						<Link href="/career/" prefetch={false}>
+							Career
+						</Link>
 					</li>
 					<li className="footer-nav-link-item">
-						<Link href="/projects/">Projects</Link>
+						<Link href="/projects/" prefetch={false}>
+							Projects
+						</Link>
 					</li>
 					<li className="footer-nav-link-item">
-						<Link href="/articles/">Articles</Link>
+						<Link href="/articles/" prefetch={false}>
+							Articles
+						</Link>
 					</li>
 					<li className="footer-nav-link-item">
-						<Link href="/albums/">Albums</Link>
+						<Link href="/albums/" prefetch={false}>
+							Albums
+						</Link>
 					</li>
 				</ul>
 			</nav>

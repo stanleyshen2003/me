@@ -9,7 +9,7 @@ const HomepageArticle = (props) => {
 	const { title, description, date, link, lang } = props;
 
 	return (
-		<Link href={link} className="homepage-article-card">
+		<Link href={link} prefetch={false} className="homepage-article-card">
 			<div className="homepage-article-content">
 				<div className="homepage-article-date">{date}</div>
 				<h3 className="homepage-article-title" lang={lang}>

@@ -208,6 +208,7 @@ export default function HomePage() {
 								</h2>
 								<Link
 									href="/articles/"
+									prefetch={false}
 									className="homepage-articles-all-link"
 								>
 									All articles

@@ -27,7 +27,7 @@ const Logo = ({
 	return (
 		<React.Fragment>
 			{link ? (
-				<Link href="/" aria-label={`${name} — Home`}>
+				<Link href="/" prefetch={false} aria-label={`${name} — Home`}>
 					{imageElement}
 				</Link>
 			) : (

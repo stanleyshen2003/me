@@ -74,6 +74,7 @@ const NavBar = ({ active }) => {
 									>
 										<Link
 											href={item.to}
+											prefetch={false}
 											aria-current={
 												isCurrentPage
 													? "page"

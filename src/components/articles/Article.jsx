@@ -10,7 +10,7 @@ const Article = (props) => {
 		props;
 
 	return (
-		<Link href={link} className="article-card-link">
+		<Link href={link} prefetch={false} className="article-card-link">
 			<article className="article">
 				<div className="article-left-side">
 					<div className="article-date">{date}</div>

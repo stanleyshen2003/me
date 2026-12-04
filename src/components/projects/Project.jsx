@@ -13,7 +13,13 @@ const Project = (props) => {
 				<a href={link} target="_blank" rel="noopener noreferrer">
 					<div className="project-container">
 						<div className="project-logo">
-							<img src={logo} alt="" aria-hidden="true" />
+							<img
+								src={logo}
+								alt=""
+								aria-hidden="true"
+								loading="lazy"
+								decoding="async"
+							/>
 						</div>
 						<div className="project-title">{title}</div>
 						<div className="project-description">{description}</div>
