@@ -170,18 +170,34 @@ const MarkdownRenderer = ({ content, onImageClick }) => {
 					}
 				};
 
+				const imageElement = (
+					<img
+						src={resolvedSrc}
+						alt={alt}
+						title={title}
+						loading="lazy"
+						decoding="async"
+						className={onImageClick ? "is-zoomable" : undefined}
+						{...props}
+					/>
+				);
+
 				return (
 					<figure className="dev-figure">
-						<img
-							src={resolvedSrc}
-							alt={alt}
-							title={title}
-							loading="lazy"
-							decoding="async"
-							onClick={onImageClick ? handleClick : undefined}
-							className={onImageClick ? "is-zoomable" : undefined}
-							{...props}
-						/>
+						{onImageClick ? (
+							<button
+								type="button"
+								className="dev-figure-zoom-btn"
+								onClick={handleClick}
+								aria-label={
+									alt ? `Zoom image: ${alt}` : "Zoom image"
+								}
+							>
+								{imageElement}
+							</button>
+						) : (
+							imageElement
+						)}
 						{alt && <figcaption>{alt}</figcaption>}
 					</figure>
 				);

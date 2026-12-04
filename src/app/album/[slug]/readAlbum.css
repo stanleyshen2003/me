@@ -20,7 +20,7 @@
 	flex-direction: column;
 	height: 100%;
 	margin: 0;
-	padding-top: 92px;
+	padding-top: 96px;
 }
 
 .read-album-top-bar {
@@ -31,6 +31,8 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
+	min-height: 40px;
+	box-sizing: border-box;
 	font-family: var(--primary-font);
 	font-size: 14px;
 	font-weight: 600;
@@ -132,6 +134,22 @@
 .read-album-photo-button {
 	overflow: hidden;
 	border-radius: 10px;
+	background-color: #f4f4f5;
+	cursor: zoom-in;
+	padding: 0;
+	border: 0;
+	position: relative;
+	transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.read-album-photo-button.is-error {
+	cursor: pointer;
+}
+
+.read-album-photo-shimmer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
 	background: linear-gradient(
 		90deg,
 		#f4f4f5 25%,
@@ -140,11 +158,6 @@
 	);
 	background-size: 200% 100%;
 	animation: photoShimmer 1.6s ease-in-out infinite;
-	cursor: zoom-in;
-	padding: 0;
-	border: 0;
-	position: relative;
-	transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .read-album-photo-button:hover {
@@ -184,22 +197,17 @@
 	justify-content: center;
 	gap: 8px;
 	width: 100%;
-	height: 100%;
+	aspect-ratio: var(--react-photo-album--photo-width) /
+		var(--react-photo-album--photo-height);
 	min-height: 120px;
 	background-color: #f4f4f5;
 	color: var(--secondary-color);
+	font-family: var(--primary-font);
 	font-size: 13px;
+	font-weight: 500;
 	padding: 12px;
 	box-sizing: border-box;
 	text-align: center;
-}
-
-.read-album-photo-retry {
-	font-size: 12px;
-	font-weight: 600;
-	color: var(--link-color);
-	text-decoration: underline;
-	cursor: pointer;
 }
 
 .read-album-load-more {
@@ -233,8 +241,13 @@
 	color: #ffffff;
 }
 
+.read-album-load-more-button:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-	.read-album-photo-button {
+	.read-album-photo-shimmer {
 		animation: none !important;
 	}
 
@@ -255,10 +268,16 @@
 
 @media (max-width: 800px) {
 	.read-album-container {
-		padding-top: 76px;
+		padding-top: 88px;
 	}
 
 	.read-album-title {
 		padding-top: 16px;
+	}
+}
+
+@media (max-width: 480px) {
+	.read-album-container {
+		padding-top: 76px;
 	}
 }

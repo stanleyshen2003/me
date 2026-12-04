@@ -126,10 +126,11 @@
 
 .publication-modal-close {
 	position: absolute;
-	top: 16px;
-	right: 16px;
-	width: 34px;
-	height: 34px;
+	top: 14px;
+	right: 14px;
+	width: 44px;
+	height: 44px;
+	padding: 0;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -137,8 +138,9 @@
 	border-radius: 999px;
 	background-color: #ffffff;
 	color: var(--secondary-color);
-	font-size: 15px;
+	font-size: 16px;
 	cursor: pointer;
+	box-sizing: border-box;
 	transition: background-color 0.18s ease, border-color 0.18s ease,
 		color 0.18s ease;
 }
@@ -159,7 +161,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 10px;
-	padding-right: 40px;
+	padding-right: 48px;
 	margin-bottom: 14px;
 }
 

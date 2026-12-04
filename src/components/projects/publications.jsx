@@ -50,7 +50,9 @@ const Publications = () => {
 	useEffect(() => {
 		if (!selectedPub) return undefined;
 
-		const previousOverflow = document.body.style.overflow;
+		const previousHtmlOverflow = document.documentElement.style.overflow;
+		const previousBodyOverflow = document.body.style.overflow;
+		document.documentElement.style.overflow = "hidden";
 		document.body.style.overflow = "hidden";
 
 		if (closeButtonRef.current) {
@@ -86,7 +88,8 @@ const Publications = () => {
 		document.addEventListener("keydown", handleKeyDown);
 		return () => {
 			document.removeEventListener("keydown", handleKeyDown);
-			document.body.style.overflow = previousOverflow;
+			document.documentElement.style.overflow = previousHtmlOverflow;
+			document.body.style.overflow = previousBodyOverflow;
 		};
 	}, [selectedPub, closeModal]);
 
@@ -152,6 +155,7 @@ const Publications = () => {
 							role="dialog"
 							aria-modal="true"
 							aria-labelledby="publication-modal-title"
+							tabIndex={-1}
 						>
 							<button
 								ref={closeButtonRef}

@@ -101,8 +101,8 @@
 
 .category-button:hover .category-count,
 .category-button.selected .category-count {
-	background-color: rgba(15, 118, 110, 0.14);
-	color: var(--link-color);
+	background-color: rgba(15, 118, 110, 0.12);
+	color: #0c5953;
 }
 
 .articles-empty {
@@ -124,6 +124,11 @@
 	cursor: pointer;
 }
 
+.articles-empty-reset:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 2px;
+}
+
 @media (max-width: 1024px) {
 	.articles-title {
 		width: 100% !important;
@@ -136,11 +141,17 @@
 
 @media (max-width: 800px) {
 	.articles-main-container {
-		padding-top: 76px;
+		padding-top: 88px;
 	}
 
 	.articles-article {
 		padding-left: 14px;
+	}
+}
+
+@media (max-width: 480px) {
+	.articles-main-container {
+		padding-top: 76px;
 	}
 }
 

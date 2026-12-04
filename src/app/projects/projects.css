@@ -71,7 +71,7 @@
 	}
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
 	.projects-highlights-grid {
 		grid-template-columns: 1fr;
 		gap: 36px;

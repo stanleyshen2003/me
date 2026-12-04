@@ -59,11 +59,17 @@
 
 @media (max-width: 800px) {
 	.albums-main-container {
-		padding-top: 76px;
+		padding-top: 88px;
 	}
 
 	.albums-album {
 		padding-left: 14px;
+	}
+}
+
+@media (max-width: 480px) {
+	.albums-main-container {
+		padding-top: 76px;
 	}
 }
 

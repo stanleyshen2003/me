@@ -158,6 +158,13 @@ const INFO = {
 			tag: "Python",
 			link: "https://github.com/apache/airflow/pull/64300",
 		},
+		{
+			repo: "pyrefly-org/pyrefly",
+			pr: "#2962",
+			title: "Emit error when @dataclass is applied to a Protocol class",
+			tag: "Rust / Python",
+			link: "https://github.com/pyrefly-org/pyrefly/pull/2962",
+		},
 	],
 
 	timeline: [
@@ -394,7 +401,7 @@ const INFO = {
 			id: "nycu-cs-hw",
 			title: "NYCU CS HWs",
 			description:
-				"This is a collection of my homework assignments during Bachelor in NYCU CS. The assignments are organized by course, and you can find the code for each assignment in the corresponding folder.",
+				"This is a collection of my homework assignments during my Bachelor's in NYCU CS. The assignments are organized by course, and you can find the code for each assignment in the corresponding folder.",
 			logo: withBase("homework.webp"),
 			linkText: "View Assignments",
 			link: "https://github.com/stanleyshen2003/NYCU-CS-HW",
@@ -404,7 +411,7 @@ const INFO = {
 			id: "multispeaker-transcription",
 			title: "Multispeaker Transcription",
 			description:
-				"Meichu Hackathon Project. Won 3rd place in Google group - Android accessibility. We implemented an application that identify the speacker, transcript, and display the result on a cellphone.",
+				"Meichu Hackathon Project. Won 3rd place in the Google group (Android accessibility). Built an application that identifies the speaker, transcribes speech, and displays the result on a mobile device.",
 			logo: withBase("android.webp"),
 			linkText: "View Project",
 			link: "https://github.com/stanleyshen2003/multispeaker_transcription",
@@ -414,7 +421,7 @@ const INFO = {
 			id: "moddpo",
 			title: "MODDPO",
 			description:
-				"Deep Learning Course Project. Project title: Multi-Objective Denoising Diffusion Policy Optimization. We combine DDPO and PGMORL to finetune diffusion model for multi-objective RL.",
+				"Deep Learning Course Project. Project title: Multi-Objective Denoising Diffusion Policy Optimization. We combine DDPO and PGMORL to fine-tune diffusion models for multi-objective RL.",
 			logo: withBase("moddpo.webp"),
 			linkText: "View Project",
 			link: "https://github.com/KJLdefeated/MODDPO",
@@ -424,7 +431,7 @@ const INFO = {
 			id: "rl-quant-trading",
 			title: "RL on Quantitative Trading",
 			description:
-				"Introduction to Artificial Intelligence Course Project. We built a training environment, web-scrapped the dataset, and implemented DQN, DDQN, Policy Gradient and Trajectory Transformer on stock trading.",
+				"Introduction to Artificial Intelligence Course Project. We built a training environment, web-scraped the dataset, and implemented DQN, DDQN, Policy Gradient and Trajectory Transformer on stock trading.",
 			logo: withBase("trading.webp"),
 			linkText: "View Project",
 			link: "https://github.com/stanleyshen2003/Trajectory-Transformer-for-Quatitative-Trading",
@@ -442,9 +449,9 @@ const INFO = {
 
 		{
 			id: "wordle-game",
-			title: "Wordle game",
+			title: "Wordle Game",
 			description:
-				"This is a wordle game without out daily limit. I web-scrapped the dictionary and implemented the game with p5.js. Almost all the features in the original game were implemented.",
+				"This is a Wordle game without a daily limit. I web-scraped the dictionary and implemented the game with p5.js, recreating nearly all features of the original game.",
 			logo: withBase("wordle.webp"),
 			linkText: "View Project",
 			link: "https://github.com/stanleyshen2003/infinite_wordle",

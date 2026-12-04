@@ -64,8 +64,8 @@
 
 .timeline-filter-btn:hover .timeline-filter-count,
 .timeline-filter-btn.selected .timeline-filter-count {
-	background-color: rgba(15, 118, 110, 0.14);
-	color: var(--link-color);
+	background-color: rgba(15, 118, 110, 0.12);
+	color: #0c5953;
 }
 
 /* Git branch legend */
@@ -220,6 +220,10 @@
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
+}
+
+.timeline-list.has-top-extension {
+	padding-top: 28px;
 }
 
 .timeline-item {
@@ -468,7 +472,15 @@
 	transition: color 0.2s ease;
 }
 
-.timeline-item:hover .timeline-title a {
+.timeline-title a:focus-visible,
+.timeline-ext-link:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.timeline-item:hover .timeline-title a,
+.timeline-item.is-hovered .timeline-title a {
 	color: var(--link-color);
 }
 
@@ -481,6 +493,7 @@
 }
 
 .timeline-highlights {
+	list-style-type: disc;
 	margin: 10px 0 0;
 	padding-left: 18px;
 	font-size: 13.5px;

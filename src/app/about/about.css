@@ -101,8 +101,7 @@
 	}
 
 	.about-image-container {
-		padding-bottom: 12px;
-		margin-top: 8px;
+		margin: 8px auto 12px;
 	}
 
 	.about-socials {
@@ -112,6 +111,10 @@
 	.about-socials-mobile {
 		padding-top: 24px;
 		display: flex;
+	}
+
+	.about-socials-mobile .socials {
+		width: 100%;
 	}
 }
 

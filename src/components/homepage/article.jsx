@@ -12,7 +12,7 @@ const Article = (props) => {
 		<Link href={link} className="homepage-article-card">
 			<div className="homepage-article-content">
 				<div className="homepage-article-date">{date}</div>
-				<div className="homepage-article-title">{title}</div>
+				<h3 className="homepage-article-title">{title}</h3>
 				<div className="homepage-article-description">{description}</div>
 				<div className="homepage-article-link">
 					<span>Read article</span>

@@ -5,6 +5,7 @@
 	border: 1px solid #f0f0f3;
 	border-radius: 18px;
 	height: 100%;
+	box-sizing: border-box;
 	background-color: #ffffff;
 	transition: background-color 0.22s ease, border-color 0.22s ease,
 		box-shadow 0.22s ease, transform 0.22s ease;
@@ -35,7 +36,11 @@
 }
 
 .project-container {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
 	padding: 26px;
+	box-sizing: border-box;
 }
 
 .project-logo {
@@ -66,6 +71,7 @@
 .project-link {
 	display: flex;
 	align-items: center;
+	margin-top: auto;
 	color: var(--secondary-color);
 	font-size: 13px;
 	padding-top: 18px;

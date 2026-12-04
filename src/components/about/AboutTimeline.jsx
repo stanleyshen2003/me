@@ -154,6 +154,17 @@ const AboutTimeline = ({ items }) => {
 		[visibleItems]
 	);
 
+	const hasTopExtension = useMemo(() => {
+		if (hasOngoing || visibleItems.length === 0) return false;
+		const newestAnchorM = parseYM(getAnchorYM(visibleItems[0]));
+		return visibleItems.some(
+			(item) =>
+				item.type === "interval" &&
+				!item.ongoing &&
+				parseYM(item.end) > newestAnchorM
+		);
+	}, [hasOngoing, visibleItems]);
+
 	// Track responsive rail geometry
 	useEffect(() => {
 		if (typeof window === "undefined") return undefined;
@@ -216,7 +227,7 @@ const AboutTimeline = ({ items }) => {
 			window.removeEventListener("resize", measure);
 			if (observer) observer.disconnect();
 		};
-	}, [visibleItems, hasOngoing, isCompact]);
+	}, [visibleItems, hasOngoing, hasTopExtension, isCompact]);
 
 	// Lane X coordinates inside the SVG rail
 	const laneStep = isCompact ? 13 : 18;
@@ -224,15 +235,11 @@ const AboutTimeline = ({ items }) => {
 	const railWidth = xMain + maxLane * laneStep + (isCompact ? 14 : 18);
 
 	const hasValidMetrics =
+		visibleItems.length > 0 &&
 		metrics.height > 0 &&
 		metrics.rows.length === visibleItems.length &&
 		metrics.rows.every(Boolean);
 
-	const mainLineTop = hasValidMetrics
-		? hasOngoing
-			? metrics.headY
-			: metrics.rows[0].nodeY
-		: 0;
 	const mainLineBottom = hasValidMetrics
 		? metrics.rows[metrics.rows.length - 1].nodeY
 		: 0;
@@ -279,7 +286,15 @@ const AboutTimeline = ({ items }) => {
 				}
 				if (targetM < newer.t && targetM > older.t) {
 					const frac = (newer.t - targetM) / (newer.t - older.t);
-					return newer.bottomY + frac * (older.topY - newer.bottomY);
+					const gap = older.topY - newer.bottomY;
+					const rawY = newer.bottomY + frac * gap;
+					if (gap >= 36) {
+						return Math.min(
+							older.topY - 18,
+							Math.max(newer.bottomY + 18, rawY)
+						);
+					}
+					return rawY;
 				}
 			}
 
@@ -356,11 +371,23 @@ const AboutTimeline = ({ items }) => {
 		});
 	}, [hasValidMetrics, visibleItems, spans, metrics, xMain, laneStep, activeFilter]);
 
+	const mainLineTop = hasValidMetrics
+		? Math.min(
+				hasOngoing ? metrics.headY : metrics.rows[0].nodeY,
+				...branchShapes
+					.filter((s) => s.type === "interval")
+					.map((s) => s.yTop)
+			)
+		: 0;
+
 	// Deduplicated ending-point YYYY.MM ticks aligned with finished branch merge points
 	const endTicks = useMemo(() => {
 		if (!hasValidMetrics) return [];
 
-		const rowNodeYs = metrics.rows.map((r) => r.nodeY);
+		const rowAnchors = visibleItems.map((item, idx) => ({
+			y: metrics.rows[idx].nodeY,
+			ym: formatYM(getAnchorYM(item)),
+		}));
 		const ticks = [];
 
 		branchShapes.forEach((shape, idx) => {
@@ -370,7 +397,14 @@ const AboutTimeline = ({ items }) => {
 			if (!ym) return;
 
 			const y = shape.yTop;
-			if (rowNodeYs.some((ny) => Math.abs(ny - y) < 16)) return;
+			if (
+				rowAnchors.some(
+					(row) =>
+						Math.abs(row.y - y) < (row.ym === ym ? 16 : 14)
+				)
+			) {
+				return;
+			}
 			if (hasOngoing && Math.abs(metrics.headY - y) < 16) return;
 
 			const existing = ticks.find(
@@ -679,7 +713,11 @@ const AboutTimeline = ({ items }) => {
 					</div>
 				)}
 
-				<ol className="timeline-list">
+				<ol
+					className={`timeline-list${
+						hasTopExtension ? " has-top-extension" : ""
+					}`}
+				>
 					{visibleItems.map((item, idx) => {
 						const categoryKey = item.category.toLowerCase();
 						const icon = CATEGORY_ICONS[item.category] || faBriefcase;
@@ -708,6 +746,16 @@ const AboutTimeline = ({ items }) => {
 								} ${isHovered ? "is-hovered" : ""}`}
 								onMouseEnter={() => setHoveredId(item.id)}
 								onMouseLeave={() => setHoveredId(null)}
+								onFocus={() => setHoveredId(item.id)}
+								onBlur={(e) => {
+									if (
+										!e.currentTarget.contains(
+											e.relatedTarget
+										)
+									) {
+										setHoveredId(null);
+									}
+								}}
 							>
 								<div className="timeline-date-col">
 									<time

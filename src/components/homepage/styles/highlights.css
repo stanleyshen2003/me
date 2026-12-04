@@ -60,32 +60,6 @@
 	line-height: 1.45;
 }
 
-.highlight-pub {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-}
-
-.highlight-pub-title {
-	font-size: 13px;
-	font-weight: 600;
-	line-height: 1.45;
-	color: var(--primary-color);
-	text-decoration: none;
-	transition: color 0.2s ease;
-}
-
-a.highlight-pub-title:hover {
-	color: var(--link-color);
-	text-decoration: underline;
-}
-
-.highlight-pub-venue {
-	font-size: 12px;
-	font-weight: 600;
-	color: var(--link-color);
-}
-
 .highlights-badges {
 	display: flex;
 	flex-wrap: wrap;

@@ -200,7 +200,11 @@ const SquishyHero = () => {
 
 		const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
 		const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
-		if (!vs || !fs) return undefined;
+		if (!vs || !fs) {
+			if (vs) gl.deleteShader(vs);
+			if (fs) gl.deleteShader(fs);
+			return undefined;
+		}
 
 		const program = gl.createProgram();
 		gl.attachShader(program, vs);
@@ -804,6 +808,7 @@ const SquishyHero = () => {
 
 		// Load resting face first (high priority), then preload all reaction faces lazily
 		const loadFace = (key, src) => {
+			if (destroyed) return;
 			const tex = createPlaceholderTexture(gl);
 			const entry = {
 				tex,
@@ -1067,6 +1072,14 @@ const SquishyHero = () => {
 			canvas.removeEventListener("pointerleave", onPointerLeave);
 			canvas.removeEventListener("touchmove", onTouchMove);
 			canvas.removeEventListener("webglcontextlost", onContextLost);
+			faceTextures.forEach((entry) => {
+				if (entry.tex) gl.deleteTexture(entry.tex);
+			});
+			faceTextures.clear();
+			if (fallbackTex.tex) gl.deleteTexture(fallbackTex.tex);
+			if (vertexBuffer) gl.deleteBuffer(vertexBuffer);
+			if (indexBuffer) gl.deleteBuffer(indexBuffer);
+			if (program) gl.deleteProgram(program);
 			engineRef.current = null;
 		};
 	}, []);
@@ -1094,6 +1107,7 @@ const SquishyHero = () => {
 				<img
 					src={DRAGON_FACES.rest}
 					alt={REST_ALT}
+					aria-hidden={webglActive || undefined}
 					className="squishy-fallback-img"
 				/>
 				<canvas

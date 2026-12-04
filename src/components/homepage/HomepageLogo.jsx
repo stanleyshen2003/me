@@ -21,6 +21,7 @@ const HomepageLogo = () => {
 			}
 		};
 
+		handleScroll();
 		window.addEventListener("scroll", handleScroll, { passive: true });
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, []);
@@ -29,7 +30,6 @@ const HomepageLogo = () => {
 		display: "flex",
 		position: stayLogo ? "fixed" : "relative",
 		top: stayLogo ? "4vh" : "auto",
-		zIndex: 999,
 		border: stayLogo ? "1px solid white" : "none",
 		borderRadius: stayLogo ? "50%" : "none",
 		boxShadow: stayLogo ? "0px 4px 10px rgba(0, 0, 0, 0.25)" : "none",
@@ -46,7 +46,10 @@ const HomepageLogo = () => {
 				}
 				style={logoStyle}
 			>
-				<Logo width={stayLogo ? "40px" : logoSize} link={false} />
+				<Logo
+					width={stayLogo ? 40 : Math.round(logoSize)}
+					link={false}
+				/>
 			</div>
 		</div>
 	);

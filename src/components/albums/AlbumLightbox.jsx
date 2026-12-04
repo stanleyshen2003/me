@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Lightbox from "yet-another-react-lightbox";
 import Counter from "yet-another-react-lightbox/plugins/counter";
 import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
@@ -10,6 +10,20 @@ import "yet-another-react-lightbox/plugins/counter.css";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
 
 const AlbumLightbox = ({ open, index, close, slides, compactViewport }) => {
+	useEffect(() => {
+		if (!open) {
+			return undefined;
+		}
+
+		const html = document.documentElement;
+		const previousOverflow = html.style.overflow;
+		html.style.overflow = "hidden";
+
+		return () => {
+			html.style.overflow = previousOverflow;
+		};
+	}, [open]);
+
 	return (
 		<Lightbox
 			open={open}
@@ -26,7 +40,13 @@ const AlbumLightbox = ({ open, index, close, slides, compactViewport }) => {
 				borderRadius: 6,
 				gap: 10,
 			}}
-			carousel={{ finite: false, preload: 2 }}
+			carousel={{ finite: false, preload: 2, padding: 16 }}
+			styles={{
+				container: {
+					paddingTop: 40,
+					paddingBottom: 24,
+				},
+			}}
 			animation={{ fade: 220, swipe: 300 }}
 		/>
 	);

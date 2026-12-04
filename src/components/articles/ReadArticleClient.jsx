@@ -288,7 +288,10 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 									</span>
 								</Link>
 							) : (
-								<div />
+								<div
+									className="read-article-pager-spacer"
+									aria-hidden="true"
+								/>
 							)}
 
 							{adjacentArticles.older && (

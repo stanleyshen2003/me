@@ -24,66 +24,63 @@ const HIGH_PRIORITY_COUNT = 4;
 
 const AlbumPhotoImage = ({
 	photoIndex,
+	retryCount,
+	onStatusChange,
 	style,
 	className,
 	onLoad,
 	onError,
 	...imgProps
 }) => {
-	const [status, setStatus] = useState("loading");
-	const [retryKey, setRetryKey] = useState(0);
+	const imageKey = `${imgProps.src || ""}:${retryCount}`;
+	const [loadState, setLoadState] = useState({
+		key: imageKey,
+		status: "loading",
+	});
 	const imgRef = useRef(null);
 
+	const status = loadState.key === imageKey ? loadState.status : "loading";
+
 	useEffect(() => {
-		if (imgRef.current && imgRef.current.complete) {
-			setStatus(imgRef.current.naturalWidth > 0 ? "loaded" : "error");
+		if (
+			status === "loading" &&
+			imgRef.current &&
+			imgRef.current.complete
+		) {
+			const nextStatus =
+				imgRef.current.naturalWidth > 0 ? "loaded" : "error";
+			setLoadState({ key: imageKey, status: nextStatus });
+			if (onStatusChange) {
+				onStatusChange(photoIndex, nextStatus === "error");
+			}
 		}
-	}, [imgProps.src, retryKey]);
+	}, [imageKey, status, onStatusChange, photoIndex]);
 
 	const handleLoad = (event) => {
-		setStatus("loaded");
+		setLoadState({ key: imageKey, status: "loaded" });
+		if (onStatusChange) {
+			onStatusChange(photoIndex, false);
+		}
 		if (onLoad) {
 			onLoad(event);
 		}
 	};
 
 	const handleError = (event) => {
-		setStatus("error");
+		setLoadState({ key: imageKey, status: "error" });
+		if (onStatusChange) {
+			onStatusChange(photoIndex, true);
+		}
 		if (onError) {
 			onError(event);
 		}
 	};
 
-	const handleRetry = (event) => {
-		event.stopPropagation();
-		setStatus("loading");
-		setRetryKey((k) => k + 1);
-	};
-
 	if (status === "error") {
 		return (
-			<div
-				className="read-album-photo-error"
-				style={style}
-				role="img"
-				aria-label={imgProps.alt || "Photo failed to load"}
-			>
-				<span>Unable to load</span>
-				<span
-					role="button"
-					tabIndex={0}
-					className="read-album-photo-retry"
-					onClick={handleRetry}
-					onKeyDown={(e) => {
-						if (e.key === "Enter" || e.key === " ") {
-							e.preventDefault();
-							handleRetry(e);
-						}
-					}}
-				>
-					Retry
-				</span>
-			</div>
+			<span className="read-album-photo-error" style={style}>
+				<span>Unable to load — Click to retry</span>
+			</span>
 		);
 	}
 
@@ -92,24 +89,32 @@ const AlbumPhotoImage = ({
 		photoIndex < HIGH_PRIORITY_COUNT ? "high" : undefined;
 
 	return (
-		<img
-			key={retryKey}
-			ref={imgRef}
-			{...imgProps}
-			loading={isEager ? "eager" : "lazy"}
-			fetchPriority={fetchPriority}
-			decoding="async"
-			onLoad={handleLoad}
-			onError={handleError}
-			style={style}
-			className={[
-				className,
-				"read-album-photo-img",
-				status === "loaded" ? "is-loaded" : "is-loading",
-			]
-				.filter(Boolean)
-				.join(" ")}
-		/>
+		<React.Fragment>
+			{status === "loading" && (
+				<span
+					className="read-album-photo-shimmer"
+					aria-hidden="true"
+				/>
+			)}
+			<img
+				key={retryCount}
+				ref={imgRef}
+				{...imgProps}
+				loading={isEager ? "eager" : "lazy"}
+				fetchPriority={fetchPriority}
+				decoding="async"
+				onLoad={handleLoad}
+				onError={handleError}
+				style={style}
+				className={[
+					className,
+					"read-album-photo-img",
+					status === "loaded" ? "is-loaded" : "is-loading",
+				]
+					.filter(Boolean)
+					.join(" ")}
+			/>
+		</React.Fragment>
 	);
 };
 
@@ -118,10 +123,14 @@ const ReadAlbumClient = ({ album }) => {
 	const [lightboxIndex, setLightboxIndex] = useState(-1);
 	const [lightboxMounted, setLightboxMounted] = useState(false);
 	const [compactViewport, setCompactViewport] = useState(false);
+	const [failedPhotos, setFailedPhotos] = useState(() => new Set());
+	const [retryCounts, setRetryCounts] = useState(() => ({}));
 	const loadMoreRef = useRef(null);
 	const galleryRef = useRef(null);
 	const pendingFocusIndexRef = useRef(null);
 	const lightboxPreloadedRef = useRef(false);
+	const lastTriggerElRef = useRef(null);
+	const wasLightboxOpenRef = useRef(false);
 
 	useEffect(() => {
 		const handleResize = () => {
@@ -131,6 +140,32 @@ const ReadAlbumClient = ({ album }) => {
 		window.addEventListener("resize", handleResize);
 		return () => window.removeEventListener("resize", handleResize);
 	}, []);
+
+	useEffect(() => {
+		const isOpen = lightboxIndex >= 0;
+		let frameId;
+		if (wasLightboxOpenRef.current && !isOpen) {
+			const triggerEl = lastTriggerElRef.current;
+			lastTriggerElRef.current = null;
+			if (
+				triggerEl &&
+				triggerEl.isConnected &&
+				typeof triggerEl.focus === "function"
+			) {
+				frameId = window.requestAnimationFrame(() => {
+					if (triggerEl.isConnected) {
+						triggerEl.focus();
+					}
+				});
+			}
+		}
+		wasLightboxOpenRef.current = isOpen;
+		return () => {
+			if (frameId !== undefined) {
+				window.cancelAnimationFrame(frameId);
+			}
+		};
+	}, [lightboxIndex]);
 
 	const totalPhotos = album.photos.length;
 	const hasMore = visibleCount < totalPhotos;
@@ -174,7 +209,7 @@ const ReadAlbumClient = ({ album }) => {
 					loadMore();
 				}
 			},
-			{ rootMargin: "450px 0px" }
+			{ rootMargin: "120px 0px" }
 		);
 
 		observer.observe(sentinel);
@@ -198,11 +233,50 @@ const ReadAlbumClient = ({ album }) => {
 		[album.photos]
 	);
 
+	const handlePhotoStatusChange = useCallback((photoIndex, isError) => {
+		setFailedPhotos((prev) => {
+			const has = prev.has(photoIndex);
+			if (has === isError) {
+				return prev;
+			}
+			const next = new Set(prev);
+			if (isError) {
+				next.add(photoIndex);
+			} else {
+				next.delete(photoIndex);
+			}
+			return next;
+		});
+	}, []);
+
 	const renderImage = useCallback(
 		(props, { index }) => (
-			<AlbumPhotoImage {...props} photoIndex={index} />
+			<AlbumPhotoImage
+				{...props}
+				photoIndex={index}
+				retryCount={retryCounts[index] || 0}
+				onStatusChange={handlePhotoStatusChange}
+			/>
 		),
-		[]
+		[retryCounts, handlePhotoStatusChange]
+	);
+
+	const componentsProps = useMemo(
+		() => ({
+			button: ({ photo, index }) => {
+				const isError = failedPhotos.has(index);
+				return {
+					className: isError
+						? "read-album-photo-button is-error"
+						: "read-album-photo-button",
+					"data-photo-index": index,
+					"aria-label": isError
+						? `Unable to load ${photo.alt || "photo"}. Click to retry`
+						: undefined,
+				};
+			},
+		}),
+		[failedPhotos]
 	);
 
 	const preloadLightboxChunk = useCallback(() => {
@@ -212,10 +286,36 @@ const ReadAlbumClient = ({ album }) => {
 		}
 	}, []);
 
-	const handlePhotoClick = useCallback(({ index }) => {
-		setLightboxMounted(true);
-		setLightboxIndex(index);
-	}, []);
+	const handlePhotoClick = useCallback(
+		({ index }) => {
+			if (failedPhotos.has(index)) {
+				setFailedPhotos((prev) => {
+					if (!prev.has(index)) {
+						return prev;
+					}
+					const next = new Set(prev);
+					next.delete(index);
+					return next;
+				});
+				setRetryCounts((prev) => ({
+					...prev,
+					[index]: (prev[index] || 0) + 1,
+				}));
+				return;
+			}
+
+			const activeEl = document.activeElement;
+			lastTriggerElRef.current =
+				activeEl instanceof HTMLElement && activeEl !== document.body
+					? activeEl
+					: galleryRef.current?.querySelector(
+							`[data-photo-index="${index}"]`
+					  ) || activeEl;
+			setLightboxMounted(true);
+			setLightboxIndex(index);
+		},
+		[failedPhotos]
+	);
 
 	return (
 		<React.Fragment>
@@ -267,12 +367,7 @@ const ReadAlbumClient = ({ album }) => {
 							}
 							onClick={handlePhotoClick}
 							render={{ image: renderImage }}
-							componentsProps={{
-								button: ({ index }) => ({
-									className: "read-album-photo-button",
-									"data-photo-index": index,
-								}),
-							}}
+							componentsProps={componentsProps}
 						/>
 
 						{hasMore && (

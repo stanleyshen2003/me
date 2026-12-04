@@ -5,6 +5,7 @@
 	justify-content: left;
 	align-items: center;
 	padding-top: 110px;
+	height: 80px;
 }
 
 .homepage-container {
@@ -101,7 +102,6 @@
 }
 
 .homepage-projects {
-	flex-basis: 300px;
 	padding-top: 40px;
 }
 
@@ -157,6 +157,7 @@
 
 	.homepage-first-area-right-side {
 		width: 100%;
+		justify-content: center;
 		order: 2;
 	}
 
@@ -168,10 +169,6 @@
 
 	.homepage-after-title {
 		flex-direction: column;
-	}
-
-	.homepage-projects {
-		flex-basis: auto;
 	}
 
 	.homepage-articles {
@@ -190,12 +187,20 @@
 	}
 }
 
+.homepage-floating-logo {
+	z-index: 999;
+}
+
 .homepage-floating-logo.is-fixed {
 	left: calc(50% - 568px);
 	top: 23px !important;
 }
 
 @media (max-width: 1180px) {
+	.homepage-floating-logo {
+		z-index: 10;
+	}
+
 	.homepage-floating-logo.is-fixed {
 		display: none !important;
 	}
