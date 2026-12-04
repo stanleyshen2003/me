@@ -23,7 +23,7 @@ const INFO = {
 
 	skills: [
 		{ id: "swimming", name: "Swimming", level: 90 },
-		{ id: "badminton", name: "Badminton", level: 40 },
+		{ id: "badminton", name: "Badminton", level: 60 },
 		{ id: "table-tennis", name: "Table Tennis", level: 35 },
 		{ id: "tennis", name: "Tennis", level: 20 },
 		{ id: "cello", name: "Cello", level: 30 },

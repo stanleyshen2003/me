@@ -132,19 +132,18 @@ const SquishyHero = () => {
 					onClick={handleClick}
 					onKeyDown={handleKeyDown}
 				/>
+				{webglActive && (
+					<div className="squishy-controls" aria-hidden="true">
+						<span
+							className={`squishy-hint ${
+								hasInteracted ? "is-faded" : ""
+							}`}
+						>
+							Play my face?
+						</span>
+					</div>
+				)}
 			</div>
-
-			{webglActive && (
-				<div className="squishy-controls">
-					<span
-						className={`squishy-hint ${
-							hasInteracted ? "is-faded" : ""
-						}`}
-					>
-						Play my face?
-					</span>
-				</div>
-			)}
 		</div>
 	);
 };
