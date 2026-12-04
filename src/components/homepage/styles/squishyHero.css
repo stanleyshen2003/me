@@ -1,4 +1,5 @@
 .squishy-hero {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -66,15 +67,20 @@
 }
 
 .squishy-controls {
+	position: absolute;
+	top: calc(100% + 12px);
+	left: 0;
+	right: 0;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 4px;
-	margin-top: 12px;
 }
 
 .squishy-hint {
-	font-size: 12px;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.35;
 	color: var(--secondary-color);
 	letter-spacing: 0.01em;
 	transition: color 0.4s ease;
@@ -82,6 +88,13 @@
 
 .squishy-hint.is-faded {
 	color: var(--tertiary-color);
+}
+
+@media (max-width: 990px) {
+	.squishy-controls {
+		position: static;
+		margin-top: 12px;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
