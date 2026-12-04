@@ -1,0 +1,103 @@
+@import "../../../data/styles.css";
+
+.highlights-body {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	margin-bottom: 16px;
+}
+
+.highlights-section {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.highlights-divider {
+	padding-top: 14px;
+	border-top: 1px solid var(--quaternary-color);
+}
+
+.highlights-label {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--tertiary-color);
+}
+
+.highlight-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 12px;
+}
+
+.highlight-title {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--primary-color);
+}
+
+.highlight-period {
+	font-size: 12px;
+	color: var(--tertiary-color);
+	white-space: nowrap;
+}
+
+.highlight-subtitle {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--secondary-color);
+	margin-top: 2px;
+}
+
+.highlight-meta {
+	font-size: 12px;
+	color: var(--tertiary-color);
+	margin-top: 2px;
+	line-height: 1.45;
+}
+
+.highlight-pub {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.highlight-pub-title {
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.45;
+	color: var(--primary-color);
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.highlight-pub-title:hover {
+	color: var(--link-color);
+	text-decoration: underline;
+}
+
+.highlight-pub-venue {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--link-color);
+}
+
+.highlights-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.highlight-badge {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--secondary-color);
+	background-color: #f4f4f5;
+	border: 1px solid var(--quaternary-color);
+	padding: 4px 10px;
+	border-radius: 999px;
+}

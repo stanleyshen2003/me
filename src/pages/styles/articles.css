@@ -1,7 +1,6 @@
 .articles-logo-container {
 	display: flex;
 	justify-content: left;
-	padding-top: 25px;
 }
 
 .articles-logo {
@@ -19,7 +18,7 @@
 	flex-direction: column;
 	height: 100%;
 	margin: 0;
-	padding-top: 120px;
+	padding-top: 96px;
 }
 
 .articles-container {
@@ -126,7 +125,7 @@
 
 @media (max-width: 800px) {
 	.articles-main-container {
-		padding-top: 90px;
+		padding-top: 76px;
 	}
 
 	.articles-article {

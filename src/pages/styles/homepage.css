@@ -95,6 +95,9 @@
 .homepage-works {
 	flex-basis: 600px;
 	padding-top: 30px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
 }
 
 @media (max-width: 1200px) {

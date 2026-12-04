@@ -4,9 +4,8 @@ import { Helmet } from "react-helmet-async";
 import { faMailBulk } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-	// faTwitter,
 	faGithub,
-	// faStackOverflow,
+	faLinkedin,
 	faInstagram,
 } from "@fortawesome/free-brands-svg-icons";
 
@@ -14,6 +13,7 @@ import Logo from "../components/common/logo";
 import Footer from "../components/common/footer";
 import Article from "../components/homepage/article";
 import Works from "../components/homepage/works";
+import Highlights from "../components/homepage/highlights";
 import AllProjects from "../components/projects/allProjects";
 
 import INFO from "../data/user";
@@ -151,6 +151,17 @@ const Homepage = () => {
 								/>
 							</a>
 							<a
+								href={INFO.socials.linkedin}
+								target="_blank"
+								rel="noreferrer"
+								aria-label="LinkedIn profile"
+							>
+								<FontAwesomeIcon
+									icon={faLinkedin}
+									className="homepage-social-icon"
+								/>
+							</a>
+							<a
 								href={INFO.socials.instagram}
 								target="_blank"
 								rel="noreferrer"
@@ -197,6 +208,7 @@ const Homepage = () => {
 
 							<div className="homepage-works">
 								<Works />
+								<Highlights />
 							</div>
 						</div>
 

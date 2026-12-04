@@ -7,8 +7,10 @@ import React, {
 	useRef,
 	useState,
 } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { RowsPhotoAlbum } from "react-photo-album";
 import "react-photo-album/rows.css";
 
@@ -17,7 +19,6 @@ import Logo from "../components/common/logo";
 
 import INFO from "../data/user";
 import myAlbums, { getAlbumBySlug } from "../content/albums";
-import withBase from "../shared/utils/asset";
 
 import "./styles/readAlbum.css";
 
@@ -276,19 +277,18 @@ const ReadAlbum = () => {
 					</div>
 
 					<main id="main-content" className="read-album-container">
-						<button
-							type="button"
-							className="read-album-back"
-							aria-label="Back to albums"
-							onClick={() => navigate("/albums")}
-						>
-							<img
-								src={withBase("back-button.webp")}
-								alt=""
-								aria-hidden="true"
-								className="read-album-back-button"
-							/>
-						</button>
+						<div className="read-album-top-bar">
+							<Link
+								to="/albums"
+								className="read-album-back-link"
+							>
+								<FontAwesomeIcon
+									icon={faArrowLeft}
+									className="read-album-back-icon"
+								/>
+								<span>All albums</span>
+							</Link>
+						</div>
 
 						<div className="read-album-wrapper">
 							<div className="read-album-meta-row">

@@ -1,7 +1,6 @@
 .projects-logo-container {
 	display: flex;
 	justify-content: left;
-	padding-top: 25px;
 }
 
 .projects-logo {
@@ -11,7 +10,7 @@
 	border-radius: 50%;
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
 	top: 4vh;
-	z-index: 999;
+	z-index: 10;
 }
 
 .projects-container {
@@ -19,7 +18,7 @@
 	flex-direction: column;
 	height: 100%;
 	margin: 0;
-	padding-top: 120px;
+	padding-top: 96px;
 }
 
 @media (max-width: 1024px) {
@@ -32,8 +31,8 @@
 	}
 }
 
-@media (max-width: 600px) {
+@media (max-width: 800px) {
 	.projects-container {
-		padding-top: 85px;
+		padding-top: 76px;
 	}
 }
