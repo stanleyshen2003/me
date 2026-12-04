@@ -3,7 +3,7 @@ const globals = require("globals");
 
 module.exports = [
 	{
-		ignores: ["dist/**", "build/**", "src/data/myAlbums/*.mjs", "src/App.test.js"],
+		ignores: ["dist/**", "build/**", ".next/**", "out/**"],
 	},
 	js.configs.recommended,
 	{

@@ -1,0 +1,71 @@
+.not-found {
+	min-height: 100vh;
+}
+
+.notfound-logo-container {
+	display: flex;
+	justify-content: left;
+}
+
+.notfound-logo {
+	display: flex;
+	position: fixed;
+	border: 1px solid white;
+	border-radius: 50%;
+	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+	top: 4vh;
+	z-index: 10;
+}
+
+.notfound-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: calc(100vh - 80px);
+	padding: 80px 16px 40px;
+	box-sizing: border-box;
+}
+
+.notfound-message {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	max-width: 560px;
+	text-align: center;
+}
+
+.notfound-title {
+	font-family: var(--secondary-font);
+	color: var(--primary-color);
+	font-size: clamp(42px, 8vw, 72px);
+	margin: 0;
+	font-weight: 700;
+}
+
+.not-found-message {
+	color: var(--secondary-color);
+	font-size: clamp(16px, 2.4vw, 20px);
+	line-height: 1.65;
+	margin: 24px 0 32px;
+	word-break: break-word;
+}
+
+.not-found-link {
+	font-size: 16px;
+	font-weight: 600;
+	text-decoration: none;
+	color: #fff;
+	background-color: var(--link-color);
+	padding: 12px 26px;
+	border-radius: 999px;
+	border: 1px solid var(--link-color);
+	transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.not-found-link:hover {
+	background-color: #fff;
+	color: var(--link-color);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}

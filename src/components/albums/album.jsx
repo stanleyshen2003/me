@@ -1,9 +1,11 @@
+"use client";
+
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 
-import { preloadImageUrls, preloadRoute } from "../../app/router/routes";
+import { preloadImageUrls } from "../../shared/utils/preload";
 
 import "./style/album.css";
 
@@ -24,13 +26,12 @@ const Album = (props) => {
 		: undefined;
 
 	const handlePreload = () => {
-		preloadRoute(link);
 		preloadImageUrls(previewPhotos);
 	};
 
 	return (
 		<Link
-			to={link}
+			href={link}
 			className="album-card-link"
 			onMouseEnter={handlePreload}
 			onFocus={handlePreload}
@@ -61,8 +62,9 @@ const Album = (props) => {
 					<h2 className="album-title">{title}</h2>
 					<p className="album-description">{description}</p>
 					<div className="album-link">
-						View Album{" "}
+						<span>View Album</span>
 						<FontAwesomeIcon
+							className="album-link-chevron"
 							style={{ fontSize: "10px" }}
 							icon={faChevronRight}
 						/>
@@ -74,4 +76,5 @@ const Album = (props) => {
 };
 
 export default Album;
+
 

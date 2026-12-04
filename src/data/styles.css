@@ -7,11 +7,15 @@
 	--link-color: #0f766e;
 	--link-hover-color: #115e59;
 	--accent-soft: #f0fdfa;
+	--surface-hover: #f4fbfa;
+	--surface-subtle: #f4f4f5;
+	--border-hover: rgba(15, 118, 110, 0.38);
+	--shadow-hover: 0 10px 24px rgba(15, 118, 110, 0.09);
 	/* ---------------------- */
 
 	/* ------- fonts ------- */
-	--primary-font: "Heebo", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
-	--secondary-font: "Roboto", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+	--primary-font: var(--font-heebo, "Heebo"), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+	--secondary-font: var(--font-roboto, "Roboto"), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
 
 	/* --------------------- */
 }

@@ -1,56 +1,96 @@
 @import "../../../data/styles.css";
 
-.homepage-article {
-	width: 90%;
-	mix-blend-mode: normal;
-	border-radius: 20px;
-	transition: background-color 0.25s ease;
+.homepage-article-card {
+	display: block;
+	width: 94%;
+	text-decoration: none;
+	color: inherit;
+	border: 1px solid transparent;
+	border-left: 3px solid var(--quaternary-color);
+	border-radius: 0 16px 16px 0;
+	transition: background-color 0.2s ease, border-color 0.2s ease,
+		box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.homepage-article:hover {
-	background: #fafafa;
+.homepage-article-card:hover {
+	background-color: var(--surface-hover);
+	border-color: var(--border-hover);
+	border-left-color: var(--link-color);
+	box-shadow: var(--shadow-hover);
+	transform: translateY(-2px);
+}
+
+.homepage-article-card:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 2px;
 }
 
 .homepage-article-content {
-	padding: 30px;
+	padding: 22px 24px;
 }
 
 .homepage-article-date {
-	opacity: 1;
 	color: var(--tertiary-color);
-	font-size: 12px;
-	margin-bottom: 1em;
+	font-size: 13px;
+	margin-bottom: 10px;
+	transition: color 0.2s ease;
+}
+
+.homepage-article-card:hover .homepage-article-date {
+	color: var(--link-color);
 }
 
 .homepage-article-title {
-	opacity: 1;
 	color: var(--primary-color);
-	font-size: 16px;
-	margin-bottom: 1em;
+	font-size: 17px;
+	margin-bottom: 10px;
 	font-weight: 700;
+	transition: color 0.2s ease;
+}
+
+.homepage-article-card:hover .homepage-article-title {
+	color: var(--link-color);
 }
 
 .homepage-article-description {
-	opacity: 1;
 	color: var(--secondary-color);
-	font-size: 12px;
-	line-height: 1.5;
+	font-size: 14px;
+	line-height: 1.65;
 }
 
 .homepage-article-link {
-	opacity: 1;
-	padding-top: 20px;
-	font-size: 15px;
+	padding-top: 14px;
+	font-size: 14px;
 	font-weight: 700;
+	color: var(--link-color);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
 }
 
-.homepage-article-link a {
-	color: var(--link-color);
-	text-decoration: none;
+.homepage-article-chevron {
+	transition: transform 0.2s ease;
+}
+
+.homepage-article-card:hover .homepage-article-chevron {
+	transform: translateX(4px);
 }
 
 @media (max-width: 600px) {
-	.homepage-article {
+	.homepage-article-card {
 		width: 100%;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.homepage-article-card,
+	.homepage-article-chevron {
+		transition: none !important;
+	}
+
+	.homepage-article-card:hover,
+	.homepage-article-card:hover .homepage-article-chevron {
+		transform: none !important;
+	}
+}
+

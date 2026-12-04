@@ -18,11 +18,12 @@
 
 ## ✨ Features Added
 
-- 📦 **CD Integration** – GitHub Pages deploys on every push
-- 🎨 **Responsive Layout Fixes** – Smoother and cleaner CSS styling
-- 📱 **Article Categories** – Articles now support categorization
-- 🧩 **Markdown Blog Engine** – Drop `.md` files into `src/content/posts/` for automatic publishing with Modern Dev Blog styling, syntax highlighting, callouts, and sticky TOC
-- 🖼️ **Album Gallery** – Responsive photo album with thumbnails, lazy fade-in, progressive loading, and lightbox viewer
+- ⚡ **Next.js App Router (Static Export)** – Pre-rendered static HTML per route for GitHub Pages (`out/`) with full SEO metadata, Open Graph, JSON-LD, `sitemap.xml`, and `robots.txt`
+- 📦 **CD Integration** – GitHub Pages deploys automatically on every push
+- 🎨 **Responsive Layout & Hover Design** – Clear teal accent hover states, left-border indicators, and mobile-first RWD
+- 📱 **Article Categories** – Articles support automatic category derivation and filtering
+- 🧩 **Markdown Blog Engine** – Drop `.md` files into `src/content/posts/` for automatic static publishing with Modern Dev Blog styling, syntax highlighting, callouts, and sticky TOC
+- 🖼️ **Album Gallery** – Responsive photo album with 640px thumbnails, lazy fade-in, progressive loading, and lazy lightbox viewer
 
 
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 import INFO from "../../data/user";
 
@@ -18,14 +18,14 @@ const Logo = (props) => {
 			alt={link ? `${INFO.main.name} — Home` : INFO.main.name}
 			className="logo"
 			width={width}
-			style={link ? { opacity: 0.75 } : {}}
+			style={link ? { opacity: 0.78 } : {}}
 		/>
 	);
 
 	return (
 		<React.Fragment>
 			{link ? (
-				<Link to="/" aria-label={`${INFO.main.name} — Home`}>
+				<Link href="/" aria-label={`${INFO.main.name} — Home`}>
 					{imageElement}
 				</Link>
 			) : (
@@ -36,3 +36,4 @@ const Logo = (props) => {
 };
 
 export default Logo;
+

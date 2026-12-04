@@ -1,24 +1,15 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
-
-import { preloadRoute } from "../../app/router/routes";
 
 import "./style/article.css";
 
 const Article = (props) => {
 	const { date, category, readingTime, title, description, link } = props;
 
-	const handlePreload = () => preloadRoute(link);
-
 	return (
-		<Link
-			to={link}
-			className="article-card-link"
-			onMouseEnter={handlePreload}
-			onFocus={handlePreload}
-		>
+		<Link href={link} className="article-card-link">
 			<article className="article">
 				<div className="article-left-side">
 					<div className="article-date">{date}</div>
@@ -40,8 +31,9 @@ const Article = (props) => {
 					<h2 className="article-title">{title}</h2>
 					<p className="article-description">{description}</p>
 					<div className="article-link">
-						Read article{" "}
+						<span>Read article</span>
 						<FontAwesomeIcon
+							className="article-link-chevron"
 							style={{ fontSize: "10px" }}
 							icon={faChevronRight}
 						/>
@@ -53,4 +45,5 @@ const Article = (props) => {
 };
 
 export default Article;
+
 

@@ -1,20 +1,39 @@
-import React from "react";
-import { Link } from "react-router-dom";
+"use client";
 
-import { preloadRoute } from "../../app/router/routes";
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import "./styles/navBar.css";
 
 const NAV_ITEMS = [
 	{ id: "home", label: "Home", to: "/" },
-	{ id: "about", label: "About", to: "/about" },
-	{ id: "projects", label: "Projects", to: "/projects" },
-	{ id: "articles", label: "Articles", to: "/articles" },
-	{ id: "albums", label: "Albums", to: "/albums" },
+	{ id: "about", label: "About", to: "/about/" },
+	{ id: "projects", label: "Projects", to: "/projects/" },
+	{ id: "articles", label: "Articles", to: "/articles/" },
+	{ id: "albums", label: "Albums", to: "/albums/" },
 ];
 
-const NavBar = (props) => {
-	const { active } = props;
+const getActiveNav = (pathname) => {
+	const normalized = (pathname || "/").replace(/\/+$/, "") || "/";
+	if (normalized === "/") return "home";
+	if (normalized.startsWith("/about")) return "about";
+	if (normalized.startsWith("/projects")) return "projects";
+	if (
+		normalized.startsWith("/articles") ||
+		normalized.startsWith("/article/")
+	) {
+		return "articles";
+	}
+	if (normalized.startsWith("/albums") || normalized.startsWith("/album/")) {
+		return "albums";
+	}
+	return "";
+};
+
+const NavBar = ({ active }) => {
+	const pathname = usePathname();
+	const currentActive = active ?? getActiveNav(pathname);
 
 	return (
 		<React.Fragment>
@@ -26,7 +45,7 @@ const NavBar = (props) => {
 					<div className="nav-background">
 						<ul className="nav-list">
 							{NAV_ITEMS.map((item) => {
-								const isActive = active === item.id;
+								const isActive = currentActive === item.id;
 								return (
 									<li
 										key={item.id}
@@ -37,15 +56,9 @@ const NavBar = (props) => {
 										}
 									>
 										<Link
-											to={item.to}
+											href={item.to}
 											aria-current={
 												isActive ? "page" : undefined
-											}
-											onMouseEnter={() =>
-												preloadRoute(item.to)
-											}
-											onFocus={() =>
-												preloadRoute(item.to)
 											}
 										>
 											{item.label}
@@ -62,4 +75,5 @@ const NavBar = (props) => {
 };
 
 export default NavBar;
+
 

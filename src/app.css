@@ -1,4 +1,4 @@
-@import "/src/data/styles.css";
+@import "./data/styles.css";
 
 ::-webkit-scrollbar {
 	width: 10px;
@@ -163,6 +163,18 @@ main#main-content {
 	border-top: 1px solid var(--quaternary-color);
 }
 
+/* Keep fixed corner logo cleanly in the outer white margin on wide screens so it never overlaps scrolled cards */
+.about-logo,
+.projects-logo,
+.articles-logo,
+.read-article-logo,
+.albums-logo,
+.read-album-logo,
+.notfound-logo {
+	top: 23px !important;
+	left: calc(50% - 568px);
+}
+
 @media (max-width: 1240px) {
 	.page-content:before,
 	.page-content:after {
@@ -176,6 +188,19 @@ main#main-content {
 	}
 }
 
+@media (max-width: 1180px) {
+	/* Hide fixed corner logo below 1180px so it never collides with NavBar or scrolled content */
+	.about-logo,
+	.projects-logo,
+	.articles-logo,
+	.read-article-logo,
+	.albums-logo,
+	.read-album-logo,
+	.notfound-logo {
+		display: none !important;
+	}
+}
+
 @media (max-width: 820px) {
 	.content-wrapper {
 		max-width: 100%;
@@ -186,17 +211,6 @@ main#main-content {
 	.title,
 	.subtitle {
 		width: 100%;
-	}
-
-	/* Avoid fixed corner logo colliding with centered mobile NavBar pill */
-	.about-logo,
-	.projects-logo,
-	.articles-logo,
-	.read-article-logo,
-	.albums-logo,
-	.read-album-logo,
-	.notfound-logo {
-		display: none !important;
 	}
 }
 

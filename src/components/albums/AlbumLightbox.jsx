@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Lightbox from "yet-another-react-lightbox";
 import Counter from "yet-another-react-lightbox/plugins/counter";

@@ -1,4 +1,8 @@
-import myAlbums, { getAlbumBySlug } from "../../data/albums";
+import myAlbums, {
+	getAlbumBySlug,
+	getAlbumStaticSlugs,
+} from "../../data/albums";
 
-export { getAlbumBySlug };
+export { getAlbumBySlug, getAlbumStaticSlugs };
 export default myAlbums;
+

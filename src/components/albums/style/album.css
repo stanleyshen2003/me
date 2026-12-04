@@ -4,13 +4,17 @@
 	display: block;
 	text-decoration: none;
 	color: inherit;
+	border: 1px solid transparent;
 	border-radius: 18px;
-	transition: background-color 0.25s ease, box-shadow 0.25s ease;
+	transition: background-color 0.22s ease, border-color 0.22s ease,
+		box-shadow 0.22s ease, transform 0.22s ease;
 }
 
 .album-card-link:hover {
-	background-color: #fafafa;
-	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+	background-color: var(--surface-hover);
+	border-color: var(--border-hover);
+	box-shadow: var(--shadow-hover);
+	transform: translateY(-2px);
 }
 
 .album-card-link:focus-visible {
@@ -71,8 +75,9 @@
 .album-count {
 	font-size: 12px;
 	font-weight: 600;
-	color: var(--secondary-color);
-	background-color: #f4f4f5;
+	color: var(--link-color);
+	background-color: var(--accent-soft);
+	border: 1px solid rgba(15, 118, 110, 0.2);
 	padding: 2px 9px;
 	border-radius: 999px;
 }
@@ -81,7 +86,12 @@
 	margin: 0;
 	color: var(--primary-color);
 	font-size: 18px;
-	font-weight: 600;
+	font-weight: 700;
+	transition: color 0.2s ease;
+}
+
+.album-card-link:hover .album-title {
+	color: var(--link-color);
 }
 
 .album-description {
@@ -101,11 +111,14 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	transition: gap 0.2s ease;
 }
 
-.album-card-link:hover .album-link {
-	gap: 10px;
+.album-link-chevron {
+	transition: transform 0.2s ease;
+}
+
+.album-card-link:hover .album-link-chevron {
+	transform: translateX(4px);
 }
 
 @media (max-width: 640px) {
@@ -127,12 +140,15 @@
 @media (prefers-reduced-motion: reduce) {
 	.album-card-link,
 	.album-image,
-	.album-link {
+	.album-link-chevron {
 		transition: none !important;
 	}
 
-	.album-card-link:hover .album-image {
+	.album-card-link:hover,
+	.album-card-link:hover .album-image,
+	.album-card-link:hover .album-link-chevron {
 		transform: none !important;
 	}
 }
+
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 import "./styles/footer.css";
 
@@ -9,19 +9,19 @@ const Footer = () => {
 			<nav className="footer-links" aria-label="Footer navigation">
 				<ul className="footer-nav-link-list">
 					<li className="footer-nav-link-item">
-						<Link to="/">Home</Link>
+						<Link href="/">Home</Link>
 					</li>
 					<li className="footer-nav-link-item">
-						<Link to="/about">About</Link>
+						<Link href="/about/">About</Link>
 					</li>
 					<li className="footer-nav-link-item">
-						<Link to="/projects">Projects</Link>
+						<Link href="/projects/">Projects</Link>
 					</li>
 					<li className="footer-nav-link-item">
-						<Link to="/articles">Articles</Link>
+						<Link href="/articles/">Articles</Link>
 					</li>
 					<li className="footer-nav-link-item">
-						<Link to="/albums">Albums</Link>
+						<Link href="/albums/">Albums</Link>
 					</li>
 				</ul>
 			</nav>
@@ -30,3 +30,4 @@ const Footer = () => {
 };
 
 export default Footer;
+

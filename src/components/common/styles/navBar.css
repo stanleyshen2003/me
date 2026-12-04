@@ -63,7 +63,7 @@
 
 .nav-item a:hover {
 	color: var(--link-color);
-	background-color: #f4f4f5;
+	background-color: var(--accent-soft);
 }
 
 .nav-item a:focus-visible {

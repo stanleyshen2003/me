@@ -4,13 +4,17 @@
 	display: block;
 	text-decoration: none;
 	color: inherit;
+	border: 1px solid transparent;
 	border-radius: 16px;
-	transition: background-color 0.2s ease, box-shadow 0.2s ease;
+	transition: background-color 0.2s ease, border-color 0.2s ease,
+		box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .article-card-link:hover {
-	background-color: #fafafa;
-	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+	background-color: var(--surface-hover);
+	border-color: var(--border-hover);
+	box-shadow: var(--shadow-hover);
+	transform: translateY(-2px);
 }
 
 .article-card-link:focus-visible {
@@ -39,6 +43,11 @@
 .article-date {
 	font-size: 14px;
 	color: var(--tertiary-color);
+	transition: color 0.2s ease;
+}
+
+.article-card-link:hover .article-date {
+	color: var(--link-color);
 }
 
 .article-meta {
@@ -70,6 +79,11 @@
 	font-size: 18px;
 	font-weight: 700;
 	line-height: 1.4;
+	transition: color 0.2s ease;
+}
+
+.article-card-link:hover .article-title {
+	color: var(--link-color);
 }
 
 .article-description {
@@ -89,6 +103,14 @@
 	gap: 6px;
 }
 
+.article-link-chevron {
+	transition: transform 0.2s ease;
+}
+
+.article-card-link:hover .article-link-chevron {
+	transform: translateX(4px);
+}
+
 @media (max-width: 720px) {
 	.article {
 		flex-direction: column;
@@ -101,4 +123,17 @@
 		padding-top: 0;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.article-card-link,
+	.article-link-chevron {
+		transition: none !important;
+	}
+
+	.article-card-link:hover,
+	.article-card-link:hover .article-link-chevron {
+		transform: none !important;
+	}
+}
+
 
