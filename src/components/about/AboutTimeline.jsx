@@ -823,7 +823,7 @@ const AboutTimeline = ({ items }) => {
 										</div>
 
 										<div className="timeline-card-heading">
-											<h2 className="timeline-title">
+											<h3 className="timeline-title">
 												{item.link ? (
 													<a
 														href={item.link}
@@ -835,7 +835,7 @@ const AboutTimeline = ({ items }) => {
 												) : (
 													item.title
 												)}
-											</h2>
+											</h3>
 
 											<div className="timeline-subtitle">
 												{item.subtitle}

@@ -21,13 +21,16 @@
 	padding-top: 96px;
 }
 
-.about-main {
+.about-hero {
 	display: flex;
-	align-items: flex-start;
+	align-items: center;
+	justify-content: space-between;
 	gap: 48px;
+	padding-bottom: 44px;
+	border-bottom: 1px solid var(--quaternary-color);
 }
 
-.about-right-side {
+.about-hero-content {
 	flex: 1 1 auto;
 	min-width: 0;
 }
@@ -36,16 +39,19 @@
 	width: 100% !important;
 }
 
-.about-left-side {
-	display: flex;
-	flex-direction: column;
-	flex: 0 0 300px;
-	align-self: stretch;
+.about-socials {
+	margin-top: 28px;
+	max-width: 360px;
 }
 
-.about-sidebar-sticky {
-	position: sticky;
-	top: 96px;
+.about-socials .email-wrapper {
+	padding-bottom: 0;
+}
+
+.about-hero-media {
+	flex: 0 0 300px;
+	display: flex;
+	justify-content: flex-end;
 }
 
 .about-image-container {
@@ -64,57 +70,22 @@
 .about-image-wrapper img {
 	display: block;
 	width: 100%;
+	height: auto;
 }
 
-.about-socials {
-	padding-top: 36px;
+.about-career-section {
+	width: 100%;
+	padding-top: 44px;
 	padding-bottom: 24px;
 }
 
-.about-socials-mobile {
-	display: none;
+.about-career-title {
+	width: 100% !important;
 }
 
 @media (max-width: 1024px) {
 	.about-logo {
 		z-index: 100;
-	}
-
-	.about-main {
-		flex-direction: column;
-		gap: 28px;
-	}
-
-	.about-right-side {
-		width: 100%;
-		order: 1;
-	}
-
-	.about-left-side {
-		flex: none;
-		width: 100%;
-		order: 2;
-	}
-
-	.about-sidebar-sticky {
-		position: static;
-	}
-
-	.about-image-container {
-		margin: 8px auto 12px;
-	}
-
-	.about-socials {
-		display: none;
-	}
-
-	.about-socials-mobile {
-		padding-top: 24px;
-		display: flex;
-	}
-
-	.about-socials-mobile .socials {
-		width: 100%;
 	}
 }
 
@@ -122,10 +93,33 @@
 	.about-container {
 		padding-top: 76px;
 	}
-}
 
-@media (max-width: 600px) {
+	.about-hero {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 28px;
+		padding-bottom: 36px;
+	}
+
+	.about-socials {
+		margin-top: 22px;
+		max-width: 100%;
+	}
+
+	.about-hero-media {
+		flex: none;
+		width: 100%;
+		justify-content: center;
+		padding-top: 4px;
+		padding-bottom: 6px;
+	}
+
 	.about-image-container {
-		width: min(80%, 280px);
+		width: min(78%, 260px);
+		margin: 0 auto;
+	}
+
+	.about-career-section {
+		padding-top: 36px;
 	}
 }

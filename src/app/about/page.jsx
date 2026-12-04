@@ -54,36 +54,43 @@ export default function AboutPage() {
 				</div>
 
 				<main id="main-content" className="about-container">
-					<div className="about-main">
-						<div className="about-right-side">
+					<section className="about-hero" aria-label="Introduction">
+						<div className="about-hero-content">
 							<h1 className="title about-title">
 								{INFO.about.title}
 							</h1>
 
-							<AboutTimeline items={INFO.timeline} />
+							<div className="about-socials">
+								<Socials />
+							</div>
 						</div>
 
-						<aside className="about-left-side">
-							<div className="about-sidebar-sticky">
-								<div className="about-image-container">
-									<div className="about-image-wrapper">
-										<img
-											src={withBase("about.webp")}
-											alt="Stanley Shen"
-											className="about-image"
-										/>
-									</div>
-								</div>
-
-								<div className="about-socials">
-									<Socials />
+						<div className="about-hero-media">
+							<div className="about-image-container">
+								<div className="about-image-wrapper">
+									<img
+										src={withBase("about.webp")}
+										alt="Stanley Shen"
+										className="about-image"
+									/>
 								</div>
 							</div>
-						</aside>
-					</div>
-					<div className="about-socials-mobile">
-						<Socials />
-					</div>
+						</div>
+					</section>
+
+					<section
+						className="about-career-section"
+						aria-labelledby="about-career-heading"
+					>
+						<h2
+							id="about-career-heading"
+							className="title about-career-title"
+						>
+							Career
+						</h2>
+
+						<AboutTimeline items={INFO.timeline} />
+					</section>
 				</main>
 				<div className="page-footer">
 					<Footer />
