@@ -21,6 +21,15 @@ const INFO = {
 			"I am Yu-Hong (Stanley) Shen — M.S. Computer Science (NYCU, Wireless Internet Lab, GPA 4.23/4.3) and Product Development Engineer (Full-Stack) at Synology. Previously an intern at Microsoft (Azure Maps), AMD, TSMC, ASML, and CloudMile, with research published at ACM SIGCOMM, USENIX NSDI, IEEE ICASI, and CoRL Workshop.",
 	},
 
+	skills: [
+		{ id: "swimming", name: "Swimming", level: 90 },
+		{ id: "badminton", name: "Badminton", level: 40 },
+		{ id: "table-tennis", name: "Table Tennis", level: 35 },
+		{ id: "tennis", name: "Tennis", level: 20 },
+		{ id: "cello", name: "Cello", level: 30 },
+		{ id: "coding", name: "Coding", level: 40 },
+	],
+
 	education: [
 		{
 			school: "NYCU",

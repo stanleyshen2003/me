@@ -14,7 +14,7 @@ import SquishyHero from "../components/homepage/SquishyHero";
 import HomepageArticle from "../components/homepage/HomepageArticle";
 import Works from "../components/homepage/Works";
 import Highlights from "../components/homepage/Highlights";
-import AllProjects from "../components/projects/AllProjects";
+import Skills from "../components/homepage/Skills";
 
 import INFO from "../data/user";
 import { getArticleMetadataList } from "../content/articles";
@@ -176,16 +176,10 @@ export default function HomePage() {
 					</div>
 
 					<section
-						className="homepage-projects"
-						aria-labelledby="homepage-projects-heading"
+						className="homepage-skills"
+						aria-labelledby="homepage-skills-heading"
 					>
-						<h2
-							id="homepage-projects-heading"
-							className="sr-only"
-						>
-							Projects
-						</h2>
-						<AllProjects />
+						<Skills />
 					</section>
 
 					<div className="homepage-after-title">

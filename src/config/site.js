@@ -1,4 +1,4 @@
-export const SITE_NAME = "Stanley Shen";
+export const SITE_NAME = "Stanley's Page";
 export const SITE_ORIGIN = "https://stanleyshen2003.github.io";
 export const SITE_BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "/me";
 export const SITE_URL = `${SITE_ORIGIN}${SITE_BASE}`;

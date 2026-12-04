@@ -1,7 +1,7 @@
 const SEO = [
 	{
 		page: "home",
-		title: "Stanley Shen (Yu-Hong Shen) — Software Engineer & NYCU CS Researcher",
+		title: "Stanley's Page",
 		description:
 			"Personal portfolio of Yu-Hong (Stanley) Shen — M.S. Computer Science at NYCU (Wireless Internet Lab), Product Development Engineer at Synology, former intern at Microsoft, AMD, TSMC, ASML, and CloudMile, and researcher published at ACM SIGCOMM, USENIX NSDI, IEEE ICASI, and CoRL Workshop.",
 		keywords: [

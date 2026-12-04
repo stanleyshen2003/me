@@ -1,0 +1,221 @@
+.skill-anim-coding .coding-head {
+	transform-box: fill-box;
+	transform-origin: 50% 90%;
+}
+
+.skill-anim-coding .coding-hand-left {
+	transform-box: fill-box;
+	transform-origin: 15% 30%;
+}
+
+.skill-anim-coding .coding-hand-right {
+	transform-box: fill-box;
+	transform-origin: 12% 35%;
+}
+
+.skill-anim-coding .coding-screen-glow {
+	opacity: 0.72;
+}
+
+.skill-anim-coding .coding-steam {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	opacity: 0.55;
+}
+
+.skill-anim-coding .coding-sym,
+.skill-anim-coding .coding-spark {
+	transform-box: fill-box;
+	transform-origin: 50% 50%;
+	opacity: 0;
+}
+
+.skill-card:hover .skill-anim-coding .coding-head,
+.skill-card:focus-within .skill-anim-coding .coding-head {
+	animation: coding-head-bob 0.84s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-hand-right,
+.skill-card:focus-within .skill-anim-coding .coding-hand-right {
+	animation: coding-paw-tap 0.42s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-hand-left,
+.skill-card:focus-within .skill-anim-coding .coding-hand-left {
+	animation: coding-paw-tap 0.42s ease-in-out 0.21s infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-screen-glow,
+.skill-card:focus-within .skill-anim-coding .coding-screen-glow {
+	animation: coding-glow-pulse 1.2s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-cursor,
+.skill-card:focus-within .skill-anim-coding .coding-cursor {
+	animation: coding-cursor-blink 0.68s steps(2, start) infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-sym-1,
+.skill-card:focus-within .skill-anim-coding .coding-sym-1 {
+	animation: coding-symbol-float-left 1.5s ease-out infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-sym-2,
+.skill-card:focus-within .skill-anim-coding .coding-sym-2 {
+	animation: coding-symbol-float-right 1.5s ease-out 0.45s infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-spark-1,
+.skill-card:focus-within .skill-anim-coding .coding-spark-1 {
+	animation: coding-spark-pop 1.35s ease-out 0.18s infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-spark-2,
+.skill-card:focus-within .skill-anim-coding .coding-spark-2 {
+	animation: coding-spark-pop 1.35s ease-out 0.72s infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-steam-1,
+.skill-card:focus-within .skill-anim-coding .coding-steam-1 {
+	animation: coding-steam-curl 1.4s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-steam-2,
+.skill-card:focus-within .skill-anim-coding .coding-steam-2 {
+	animation: coding-steam-curl 1.4s ease-in-out 0.7s infinite;
+}
+
+@keyframes coding-head-bob {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	25% {
+		transform: translateY(-1.6px) rotate(-2.4deg);
+	}
+	50% {
+		transform: translateY(0.8px) rotate(1.8deg);
+	}
+	75% {
+		transform: translateY(-1.2px) rotate(2.8deg);
+	}
+}
+
+@keyframes coding-paw-tap {
+	0%,
+	100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	30% {
+		transform: translateY(-2.2px) rotate(-7deg);
+	}
+	60% {
+		transform: translateY(0.6px) rotate(2.8deg);
+	}
+	80% {
+		transform: translateY(-0.4px) rotate(-1.2deg);
+	}
+}
+
+@keyframes coding-glow-pulse {
+	0%,
+	100% {
+		opacity: 0.72;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+@keyframes coding-cursor-blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.15;
+	}
+}
+
+@keyframes coding-symbol-float-left {
+	0% {
+		opacity: 0;
+		transform: translate(0, 11px) scale(0.55);
+	}
+	22% {
+		opacity: 1;
+		transform: translate(-0.6px, 2px) scale(1.06);
+	}
+	74% {
+		opacity: 0.92;
+		transform: translate(-1.8px, -8px) scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(-2.6px, -13px) scale(0.85);
+	}
+}
+
+@keyframes coding-symbol-float-right {
+	0% {
+		opacity: 0;
+		transform: translate(0, 9px) scale(0.55);
+	}
+	22% {
+		opacity: 1;
+		transform: translate(0.6px, 1px) scale(1.06);
+	}
+	74% {
+		opacity: 0.92;
+		transform: translate(1.8px, -9px) scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(2.5px, -14px) scale(0.85);
+	}
+}
+
+@keyframes coding-spark-pop {
+	0% {
+		opacity: 0;
+		transform: translateY(6px) scale(0.35) rotate(-18deg);
+	}
+	28% {
+		opacity: 1;
+		transform: translateY(0) scale(1.12) rotate(10deg);
+	}
+	72% {
+		opacity: 0.85;
+		transform: translateY(-5px) scale(0.92) rotate(28deg);
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(-9px) scale(0.4) rotate(45deg);
+	}
+}
+
+@keyframes coding-steam-curl {
+	0% {
+		opacity: 0;
+		transform: translate(0, 2px) scaleY(0.85);
+	}
+	25% {
+		opacity: 0.78;
+		transform: translate(-1px, -2px) scaleY(1);
+	}
+	65% {
+		opacity: 0.65;
+		transform: translate(1.1px, -6.5px) scaleY(1.08);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(-0.6px, -10.5px) scaleY(1.12);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.skill-card:hover .skill-anim-coding *,
+	.skill-card:focus-within .skill-anim-coding * {
+		animation: none !important;
+	}
+}
