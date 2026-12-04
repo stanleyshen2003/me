@@ -52,7 +52,7 @@ export default function CareerPage() {
 				</div>
 
 				<main id="main-content" className="career-container">
-					<h1 className="title career-title">Career</h1>
+					<h1 className="title career-title">Career Timeline</h1>
 
 					<AboutTimeline items={INFO.timeline} />
 				</main>
