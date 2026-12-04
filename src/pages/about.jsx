@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 
-import NavBar from "../components/common/navBar";
 import Footer from "../components/common/footer";
 import Logo from "../components/common/logo";
 import Socials from "../components/about/socials";
@@ -31,7 +30,6 @@ const About = () => {
 			</Helmet>
 
 			<div className="page-content">
-				<NavBar active="about" />
 				<div className="content-wrapper">
 					<div className="about-logo-container">
 						<div className="about-logo">
@@ -39,15 +37,19 @@ const About = () => {
 						</div>
 					</div>
 
-					<div className="about-container">
+					<main id="main-content" className="about-container">
 						<div className="about-main">
 							<div className="about-right-side">
-								<div className="title about-title">
+								<h1 className="title about-title">
 									{INFO.about.title}
-								</div>
+								</h1>
 
 								<div className="subtitle about-subtitle">
-									{INFO.about.description}
+									{INFO.about.description
+										.split(/\n\s*\n/)
+										.map((paragraph, index) => (
+											<p key={index}>{paragraph.trim()}</p>
+										))}
 								</div>
 							</div>
 
@@ -56,7 +58,7 @@ const About = () => {
 									<div className="about-image-wrapper">
 										<img
 											src={withBase("about.webp")}
-											alt="about"
+											alt="Stanley Shen"
 											className="about-image"
 										/>
 									</div>
@@ -70,7 +72,7 @@ const About = () => {
 						<div className="about-socials-mobile">
 							<Socials />
 						</div>
-					</div>
+					</main>
 					<div className="page-footer">
 						<Footer />
 					</div>

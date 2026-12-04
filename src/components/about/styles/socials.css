@@ -1,36 +1,50 @@
 @import "../../../data/styles.css";
+
 .social,
 .email-wrapper {
 	display: flex;
-	padding-bottom: 20px;
+	padding-bottom: 16px;
 }
 
 .social a,
 .email-wrapper a {
+	display: inline-flex;
+	align-items: center;
+	gap: 14px;
 	text-decoration: none;
+	color: var(--secondary-color);
+	transition: color 0.2s ease;
+}
+
+.social a:hover,
+.email-wrapper a:hover {
+	color: var(--link-color);
 }
 
 .social-icon {
-	font-size: 15px;
-	color: var(--secondary-color);
+	font-size: 16px;
+	width: 18px;
+	display: inline-flex;
+	justify-content: center;
+	color: inherit;
 }
 
 .social-text {
-	color: var(--secondary-color);
-	padding-left: 30px;
-	margin-top: -22px;
+	color: inherit;
 	font-weight: 600;
 	font-size: 14px;
+	word-break: break-word;
 }
 
 .email::before {
 	content: "";
 	display: block;
-	padding-top: 20px;
-	border-top: 3px solid #f4f4f5;
-	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid var(--quaternary-color);
+	margin-top: 12px;
 }
 
 .email-wrapper {
-	padding-top: 20px;
+	padding-top: 8px;
 }
+

@@ -27,20 +27,24 @@
 }
 
 .albums-wrapper {
-	padding-top: 50px;
+	padding-top: 40px;
 	padding-bottom: 50px;
 	display: flex;
 	flex-direction: column;
+	gap: 20px;
 }
 
 .albums-album {
-	padding-top: 0px;
-	/* padding-left: 35px; */
-	padding-bottom: 20px;
-	border-left: 4px solid #f6f6f6;
-	/* border-right: 4px solid #f6f6f6; */
+	padding-left: 24px;
+	border-left: 4px solid #f4f4f5;
 	width: 100%;
-	/* display: flex; */
+	box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+	.albums-album {
+		padding-left: 14px;
+	}
 }
 
 @media (max-width: 1024px) {

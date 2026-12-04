@@ -6,58 +6,47 @@
 	margin-top: 50px;
 	padding-bottom: 25px;
 	align-items: center;
-}
-
-.footer-links,
-.footer-credits {
-	flex-basis: 50%;
+	justify-content: space-between;
 }
 
 .footer-links {
-	margin-left: -40px;
+	width: 100%;
 }
 
 .footer-nav-link-list {
 	display: flex;
+	flex-wrap: wrap;
 	list-style: none;
-	justify-content: space-between;
 	align-items: center;
+	gap: 12px 28px;
+	margin: 0;
+	padding: 0;
 }
 
 .footer-nav-link-item {
-	font-weight: bold;
-	font-size: 80%;
+	font-weight: 600;
+	font-size: 14px;
 }
 
 .footer-nav-link-list a {
 	text-decoration: none;
 	color: var(--secondary-color);
+	padding: 4px 0;
+	transition: color 0.2s ease;
 }
 
 .footer-nav-link-list a:hover {
 	color: var(--link-color);
 }
 
-.footer-credits-text {
-	justify-content: flex-end;
-	color: var(--tertiary-color);
-	font-size: 14px;
-	text-align: right;
-}
-
 @media (max-width: 600px) {
 	.footer {
-		flex-direction: column;
-		height: 85px;
-	}
-
-	.footer-links {
-		display: flex;
-		width: 100%;
 		justify-content: center;
 	}
 
 	.footer-nav-link-list {
-		width: 100%;
+		justify-content: center;
+		gap: 10px 20px;
 	}
 }
+

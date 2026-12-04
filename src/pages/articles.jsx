@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 
-import NavBar from "../components/common/navBar";
 import Footer from "../components/common/footer";
 import Logo from "../components/common/logo";
 import Article from "../components/articles/article";
 
 import INFO from "../data/user";
-import myArticles from "../content/articles";
+import myArticles, { getArticleCategories } from "../content/articles";
 import { getSeoForPage } from "../config/seo";
 
 import "./styles/articles.css";
@@ -20,15 +19,25 @@ const Articles = () => {
 	const currentSEO = getSeoForPage("articles");
 	const [selectedCategory, setSelectedCategory] = useState("All");
 
-	const categories = ["All", "Family", "School", "Work", "Others"];
+	const categories = useMemo(() => getArticleCategories(), []);
 
-	const categoryColors = {
-		All: "#acddde",
-		Family: "#caf1de",
-		School: "#e1f8dc",
-		Work: "#fef8dd",
-		Others: "#ffe7c7",
-	};
+	const categoryCounts = useMemo(() => {
+		const counts = { All: myArticles.length };
+		for (const article of myArticles) {
+			counts[article.category] = (counts[article.category] || 0) + 1;
+		}
+		return counts;
+	}, []);
+
+	const filteredArticles = useMemo(
+		() =>
+			selectedCategory === "All"
+				? myArticles
+				: myArticles.filter(
+						(article) => article.category === selectedCategory
+					),
+		[selectedCategory]
+	);
 
 	return (
 		<React.Fragment>
@@ -42,7 +51,6 @@ const Articles = () => {
 			</Helmet>
 
 			<div className="page-content">
-				<NavBar active="articles" />
 				<div className="content-wrapper">
 					<div className="articles-logo-container">
 						<div className="articles-logo">
@@ -50,54 +58,87 @@ const Articles = () => {
 						</div>
 					</div>
 
-					<div className="articles-main-container">
-						<div className="title articles-title">
+					<main id="main-content" className="articles-main-container">
+						<h1 className="title articles-title">
 							{INFO.articles.title}
-						</div>
+						</h1>
 
-						<div className="subtitle articles-subtitle">
+						<p className="subtitle articles-subtitle">
 							{INFO.articles.description}
-						</div>
+						</p>
 
-						<div className="category-row">
-							{categories.map((category) => (
-								<button
-									key={category}
-									style={ selectedCategory === category ? {} : {backgroundColor: categoryColors[category], border: `4px solid ${categoryColors[category]}` }}
-									className={`category-button ${selectedCategory === category ? "selected" : ""}`}
-									onClick={() => setSelectedCategory(category)}
-								>
-									{category}
-								</button>
-							))}
+						<div
+							className="category-row"
+							role="group"
+							aria-label="Filter articles by category"
+						>
+							{categories.map((category) => {
+								const isSelected =
+									selectedCategory === category;
+								return (
+									<button
+										key={category}
+										type="button"
+										aria-pressed={isSelected}
+										className={`category-button ${
+											isSelected ? "selected" : ""
+										}`}
+										onClick={() =>
+											setSelectedCategory(category)
+										}
+									>
+										<span>{category}</span>
+										<span className="category-count">
+											{categoryCounts[category] || 0}
+										</span>
+									</button>
+								);
+							})}
 						</div>
 
 						<div className="articles-container">
 							<div className="articles-wrapper">
-								{myArticles
-									.filter((article) =>
-										selectedCategory === "All" || article().type === selectedCategory
-									)
-									.reverse()
-									.map((article) => {
-										return (
-											<div
-												className="articles-article"
-												key={article().slug}
-											>
-												<Article
-													date={article().date}
-													title={article().title}
-													description={article().description}
-													link={`/article/${article().slug}`}
-												/>
-											</div>
-										);
-									})
-								}
+								{filteredArticles.length > 0 ? (
+									filteredArticles.map((article) => (
+										<div
+											className="articles-article"
+											key={article.slug}
+										>
+											<Article
+												date={article.date}
+												category={article.category}
+												readingTime={
+													article.readingTime
+												}
+												title={article.title}
+												description={
+													article.description
+												}
+												link={`/article/${article.slug}`}
+											/>
+										</div>
+									))
+								) : (
+									<div className="articles-empty">
+										<p>
+											No articles in{" "}
+											<strong>{selectedCategory}</strong>{" "}
+											yet.
+										</p>
+										<button
+											type="button"
+											className="articles-empty-reset"
+											onClick={() =>
+												setSelectedCategory("All")
+											}
+										>
+											Show all articles
+										</button>
+									</div>
+								)}
 							</div>
 						</div>
-					</div>
+					</main>
 					<div className="page-footer">
 						<Footer />
 					</div>
@@ -108,3 +149,4 @@ const Articles = () => {
 };
 
 export default Articles;
+

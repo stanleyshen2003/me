@@ -1,10 +1,12 @@
 :root {
 	/* ------- colors ------- */
-	--primary-color: #27272a;
-	--secondary-color: #65656d;
-	--tertiary-color: #acacb4;
+	--primary-color: #18181b;
+	--secondary-color: #52525b;
+	--tertiary-color: #6b7280;
 	--quaternary-color: #e4e4e7;
-	--link-color: #14b8a6;
+	--link-color: #0f766e;
+	--link-hover-color: #115e59;
+	--accent-soft: #f0fdfa;
 	/* ---------------------- */
 
 	/* ------- fonts ------- */

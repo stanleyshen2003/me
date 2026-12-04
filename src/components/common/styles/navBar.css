@@ -12,64 +12,88 @@
 	justify-content: center;
 	align-items: center;
 	position: fixed;
-	top: 3vh;
+	top: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: min(calc(100vw - 24px), 420px);
 	z-index: 999;
 }
 
 .nav-background {
-	width: 380px;
-	height: 40px;
-	padding-left: 0%;
-	padding-right: 0%;
-	background: #fff;
-	box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
-	border-radius: 40px;
-	margin-top: 10px;
+	width: 100%;
+	background: rgba(255, 255, 255, 0.94);
+	backdrop-filter: blur(8px);
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+	border: 1px solid var(--quaternary-color);
+	border-radius: 999px;
+	padding: 4px 8px;
+	box-sizing: border-box;
 }
 
 .nav-list {
 	display: flex;
 	justify-content: space-between;
-	list-style: none;
 	align-items: center;
-	margin-left: -16px;
-	margin-right: 20px;
-	margin-top: 11px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	gap: 2px;
 }
 
 .nav-item {
-	font-weight: bold;
-	font-size: 80%;
-}
-
-.nav-item.active a {
-	color: var(--link-color) !important;
+	flex: 1 1 auto;
+	text-align: center;
+	font-weight: 600;
+	font-size: 14px;
 }
 
 .nav-item a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 36px;
+	padding: 6px 10px;
+	border-radius: 999px;
+	box-sizing: border-box;
 	text-decoration: none;
 	color: var(--primary-color);
+	transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .nav-item a:hover {
 	color: var(--link-color);
-	transition: color 0.3s ease-in-out;
+	background-color: #f4f4f5;
 }
 
-@media (max-width: 600px) {
+.nav-item a:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 2px;
+}
+
+.nav-item.active a {
+	color: var(--link-color);
+	background-color: var(--accent-soft);
+	box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.25);
+}
+
+@media (max-width: 480px) {
 	.navbar {
-		margin-left: 25%;
-		margin-right: 25%;
-		width: 80%;
-		font-size: 80%;
+		top: 12px;
+		width: calc(100vw - 16px);
 	}
 
 	.nav-background {
-		width: 80%;
-		height: 40px;
+		padding: 3px 4px;
 	}
 
 	.nav-item {
-		font-weight: bold;
+		font-size: 13px;
+	}
+
+	.nav-item a {
+		padding: 6px 4px;
+		min-height: 38px;
 	}
 }
+

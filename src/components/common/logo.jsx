@@ -13,12 +13,24 @@ const Logo = (props) => {
 	}
 
 	const imageElement = (
-		<img src={INFO.main.logo} alt="logo" className="logo" width={width} style={link ? { opacity: 0.5 } : {}}/>
+		<img
+			src={INFO.main.logo}
+			alt={link ? `${INFO.main.name} — Home` : INFO.main.name}
+			className="logo"
+			width={width}
+			style={link ? { opacity: 0.75 } : {}}
+		/>
 	);
 
 	return (
 		<React.Fragment>
-			{link ? <Link to="/">{imageElement}</Link> : imageElement}
+			{link ? (
+				<Link to="/" aria-label={`${INFO.main.name} — Home`}>
+					{imageElement}
+				</Link>
+			) : (
+				imageElement
+			)}
 		</React.Fragment>
 	);
 };

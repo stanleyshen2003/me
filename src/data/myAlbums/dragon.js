@@ -1,88 +1,38 @@
+import withBase from "../../shared/utils/asset";
+import dragonPhotosManifest from "./dragon.photos.json";
 
-function dragonPhoto() {
-	const basedir = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+const ALBUM_FOLDER = "dragon";
+const ALBUM_TITLE = "可愛小奶龍";
 
-	const allphotos = [
-		{ src: `${basedir}/albums/dragon/1.webp`, width: 1200, height: 2131 },
-		{ src: `${basedir}/albums/dragon/10.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/11.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/12.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/13.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/14.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/15.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/16.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/17.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/18.webp`, width: 960, height: 1705 },
-		{ src: `${basedir}/albums/dragon/19.webp`, width: 960, height: 1705 },
-		{ src: `${basedir}/albums/dragon/2.webp`, width: 1200, height: 1600 },
-		{ src: `${basedir}/albums/dragon/20.webp`, width: 960, height: 1705 },
-		{ src: `${basedir}/albums/dragon/21.webp`, width: 960, height: 1706 },
-		{ src: `${basedir}/albums/dragon/22.webp`, width: 960, height: 1706 },
-		{ src: `${basedir}/albums/dragon/23.webp`, width: 960, height: 1705 },
-		{ src: `${basedir}/albums/dragon/24.webp`, width: 960, height: 1705 },
-		{ src: `${basedir}/albums/dragon/25.webp`, width: 1108, height: 1477 },
-		{ src: `${basedir}/albums/dragon/26.webp`, width: 960, height: 1705 },
-		{ src: `${basedir}/albums/dragon/27.webp`, width: 960, height: 1705 },
-		{ src: `${basedir}/albums/dragon/28.webp`, width: 960, height: 1706 },
-		{ src: `${basedir}/albums/dragon/29.webp`, width: 960, height: 1706 },
-		{ src: `${basedir}/albums/dragon/3.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/30.webp`, width: 1108, height: 1477 },
-		{ src: `${basedir}/albums/dragon/31.webp`, width: 1108, height: 1477 },
-		{ src: `${basedir}/albums/dragon/32.webp`, width: 1108, height: 1477 },
-		{ src: `${basedir}/albums/dragon/33.webp`, width: 1108, height: 1477 },
-		{ src: `${basedir}/albums/dragon/34.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/35.webp`, width: 563, height: 1000 },
-		{ src: `${basedir}/albums/dragon/36.webp`, width: 459, height: 816 },
-		{ src: `${basedir}/albums/dragon/37.webp`, width: 459, height: 816 },
-		{ src: `${basedir}/albums/dragon/38.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/39.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/4.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/40.webp`, width: 1075, height: 806 },
-		{ src: `${basedir}/albums/dragon/41.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/42.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/43.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/44.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/45.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/46.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/47.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/48.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/49.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/5.webp`, width: 1200, height: 1600 },
-		{ src: `${basedir}/albums/dragon/50.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/51.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/52.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/53.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/54.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/55.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/56.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/57.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/58.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/59.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/6.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/60.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/61.webp`, width: 1080, height: 1920 },
-		{ src: `${basedir}/albums/dragon/62.webp`, width: 1108, height: 1477 },
-		{ src: `${basedir}/albums/dragon/63.webp`, width: 960, height: 1706 },
-		{ src: `${basedir}/albums/dragon/7.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/8.webp`, width: 1200, height: 2133 },
-		{ src: `${basedir}/albums/dragon/9.webp`, width: 1200, height: 2134 },
-	];
-	
+const photos = dragonPhotosManifest.map((item, index) => {
+	const fullSrc = withBase(`albums/${ALBUM_FOLDER}/${item.file}`);
+	const thumbSrc = withBase(`albums/${ALBUM_FOLDER}/thumbs/${item.file}`);
+
 	return {
-		date: "Last Update: 24 June 2025",
-		title: "可愛小奶龍",
-		description:
-			"這是我的舒壓小夥伴奶龍，他陪我過了 N 個壓力大的夜晚，這是一些他的可愛照片 (歐洲龍)。",
-		type: "Others",
-		style: "",
-		keywords: [
-			"Little Dragon",
-			"Stanley",
-			"Stanley Shen",
-		],
-		photos: allphotos,
-		representative: `${basedir}/albums/representative/dragon.webp`,
+		key: `${ALBUM_FOLDER}-${item.file}`,
+		src: thumbSrc,
+		width: item.thumbWidth,
+		height: item.thumbHeight,
+		fullSrc,
+		fullWidth: item.width,
+		fullHeight: item.height,
+		thumbSrc,
+		alt: item.alt || `${ALBUM_TITLE} — photo ${index + 1}`,
 	};
-}
+});
 
-export default dragonPhoto;
+const dragonAlbum = {
+	slug: "little-dragon",
+	date: "Last Update: 24 June 2025",
+	title: ALBUM_TITLE,
+	description:
+		"這是我的舒壓小夥伴奶龍，他陪我過了 N 個壓力大的夜晚，這是一些他的可愛照片 (歐洲龍)。",
+	type: "Others",
+	keywords: ["Little Dragon", "Stanley", "Stanley Shen"],
+	photos,
+	representative: withBase("albums/representative/dragon.webp"),
+	representativeThumb: withBase("albums/representative/thumbs/dragon.webp"),
+};
+
+export default dragonAlbum;
+

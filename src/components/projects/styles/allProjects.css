@@ -4,8 +4,8 @@
 	align-items: stretch;
 	padding-top: 30px;
 	padding-bottom: 30px;
-	margin-left: -35px;
-	margin-right: -35px;
+	margin-left: -10px;
+	margin-right: -10px;
 }
 
 .all-projects-project {
@@ -16,21 +16,32 @@
 }
 
 .projects-subtitle {
-    width: 100% !important;
-    text-align: justify;
+	width: 100% !important;
+	text-align: left;
 }
 
 .projects-title {
-    width: 100% !important;
-    text-align: justify;
+	width: 100% !important;
+	text-align: left;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1024px) {
 	.all-projects-project {
-		width: calc(99% / 2);
+		width: 50%;
 	}
 	.all-projects-container {
-		margin-left: 0px;
-		margin-right: 0px;
+		margin-left: -8px;
+		margin-right: -8px;
+	}
+}
+
+@media (max-width: 640px) {
+	.all-projects-project {
+		width: 100%;
+		padding: 6px 0;
+	}
+	.all-projects-container {
+		margin-left: 0;
+		margin-right: 0;
 	}
 }

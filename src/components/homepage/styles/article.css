@@ -4,13 +4,11 @@
 	width: 90%;
 	mix-blend-mode: normal;
 	border-radius: 20px;
-	opacity: 0.8;
+	transition: background-color 0.25s ease;
 }
 
 .homepage-article:hover {
 	background: #fafafa;
-	opacity: 1;
-	transition: background-color 0.3s ease-in-out;
 }
 
 .homepage-article-content {

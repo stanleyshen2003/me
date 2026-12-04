@@ -12,7 +12,6 @@ import {
 
 import Logo from "../components/common/logo";
 import Footer from "../components/common/footer";
-import NavBar from "../components/common/navBar";
 import Article from "../components/homepage/article";
 import Works from "../components/homepage/works";
 import AllProjects from "../components/projects/allProjects";
@@ -82,24 +81,33 @@ const Homepage = () => {
 			</Helmet>
 
 			<div className="page-content">
-				<NavBar active="home" />
 				<div className="content-wrapper">
 					<div className="homepage-logo-container">
-						<div style={logoStyle}>
-							<Logo width={stayLogo? '40px':logoSize} link={false} />
+						<div
+							className={
+								stayLogo
+									? "homepage-floating-logo is-fixed"
+									: "homepage-floating-logo"
+							}
+							style={logoStyle}
+						>
+							<Logo
+								width={stayLogo ? "40px" : logoSize}
+								link={false}
+							/>
 						</div>
 					</div>
 
-					<div className="homepage-container">
+					<main id="main-content" className="homepage-container">
 						<div className="homepage-first-area">
 							<div className="homepage-first-area-left-side">
-								<div className="title homepage-title">
+								<h1 className="title homepage-title">
 									{INFO.homepage.title}
-								</div>
+								</h1>
 
-								<div className="subtitle homepage-subtitle">
+								<p className="subtitle homepage-subtitle">
 									{INFO.homepage.description}
-								</div>
+								</p>
 							</div>
 
 							<div className="homepage-first-area-right-side">
@@ -107,7 +115,7 @@ const Homepage = () => {
 									<div className="homepage-image-wrapper">
 										<img
 											src={withBase("homepage.webp")}
-											alt="about"
+											alt="Stanley Shen portrait"
 											className="homepage-image"
 										/>
 									</div>
@@ -116,26 +124,18 @@ const Homepage = () => {
 						</div>
 
 						<div className="homepage-socials">
-							{/* <a
-								href={INFO.socials.twitter}
-								target="_blank"
-								rel="noreferrer"
-							>
-								<FontAwesomeIcon
-									icon={faTwitter}
-									className="homepage-social-icon"
-								/>
-							</a> */}
 							<a
 								href={withBase("CV_20260203.pdf")}
 								target="_blank"
 								rel="noreferrer"
-								download={`stanleyCV.pdf`}
+								download="stanleyCV.pdf"
+								aria-label="Download Stanley Shen's CV"
 							>
 								<img
 									src={withBase("cv.svg")}
-									alt="cv"
-									style={{width:"24px", height:"24px"}}
+									alt=""
+									aria-hidden="true"
+									style={{ width: "24px", height: "24px" }}
 									className="svg-inline--fa fa-envelopes-bulk homepage-social-icon"
 								/>
 							</a>
@@ -143,26 +143,18 @@ const Homepage = () => {
 								href={INFO.socials.github}
 								target="_blank"
 								rel="noreferrer"
+								aria-label="GitHub profile"
 							>
 								<FontAwesomeIcon
 									icon={faGithub}
 									className="homepage-social-icon"
 								/>
 							</a>
-							{/* <a
-								href={INFO.socials.stackoverflow}
-								target="_blank"
-								rel="noreferrer"
-							>
-								<FontAwesomeIcon
-									icon={faStackOverflow}
-									className="homepage-social-icon"
-								/>
-							</a> */}
 							<a
 								href={INFO.socials.instagram}
 								target="_blank"
 								rel="noreferrer"
+								aria-label="Instagram profile"
 							>
 								<FontAwesomeIcon
 									icon={faInstagram}
@@ -173,13 +165,13 @@ const Homepage = () => {
 								href={`mailto:${INFO.main.email}`}
 								target="_blank"
 								rel="noreferrer"
+								aria-label={`Email ${INFO.main.email}`}
 							>
 								<FontAwesomeIcon
 									icon={faMailBulk}
 									className="homepage-social-icon"
 								/>
 							</a>
-							
 						</div>
 
 						<div className="homepage-projects">
@@ -191,13 +183,13 @@ const Homepage = () => {
 								{myArticles.map((article) => (
 									<div
 										className="homepage-article"
-										key={article().slug}
+										key={article.slug}
 									>
 										<Article
-											date={article().date}
-											title={article().title}
-											description={article().description}
-											link={`/article/${article().slug}`}
+											date={article.date}
+											title={article.title}
+											description={article.description}
+											link={`/article/${article.slug}`}
 										/>
 									</div>
 								))}
@@ -211,7 +203,7 @@ const Homepage = () => {
 						<div className="page-footer">
 							<Footer />
 						</div>
-					</div>
+					</main>
 				</div>
 			</div>
 		</React.Fragment>

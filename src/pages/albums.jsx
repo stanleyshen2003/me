@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 
-import NavBar from "../components/common/navBar";
 import Footer from "../components/common/footer";
 import Logo from "../components/common/logo";
 import Album from "../components/albums/album";
@@ -19,7 +18,6 @@ const Albums = () => {
 
 	const currentSEO = getSeoForPage("albums");
 
-
 	return (
 		<React.Fragment>
 			<Helmet>
@@ -32,7 +30,6 @@ const Albums = () => {
 			</Helmet>
 
 			<div className="page-content">
-				<NavBar active="albums" />
 				<div className="content-wrapper">
 					<div className="albums-logo-container">
 						<div className="albums-logo">
@@ -40,35 +37,43 @@ const Albums = () => {
 						</div>
 					</div>
 
-					<div className="albums-main-container">
-						<div className="title albums-title">
+					<main id="main-content" className="albums-main-container">
+						<h1 className="title albums-title">
 							{INFO.albums.title}
-						</div>
+						</h1>
 
-						<div className="subtitle albums-subtitle">
+						<p className="subtitle albums-subtitle">
 							{INFO.albums.description}
-						</div>
+						</p>
 
 						<div className="albums-container">
 							<div className="albums-wrapper">
-								{myAlbums
-									.map((album) => (
-										<div
-											className="albums-album"
-											key={album().slug}
-										>
-											<Album
-												title={album().title}
-												description={album().description}
-												link={`/album/${album().slug}`}
-												representativeImage={album().representative}
-											/>
-										</div>
-									))
-								}
+								{myAlbums.map((album) => (
+									<div
+										className="albums-album"
+										key={album.slug}
+									>
+										<Album
+											title={album.title}
+											description={album.description}
+											date={album.date}
+											photoCount={album.photos.length}
+											link={`/album/${album.slug}`}
+											representativeImage={
+												album.representative
+											}
+											representativeThumb={
+												album.representativeThumb
+											}
+											previewPhotos={album.photos
+												.slice(0, 6)
+												.map((p) => p.src)}
+										/>
+									</div>
+								))}
 							</div>
 						</div>
-					</div>
+					</main>
 					<div className="page-footer">
 						<Footer />
 					</div>

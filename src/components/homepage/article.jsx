@@ -4,10 +4,14 @@ import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 
+import { preloadRoute } from "../../app/router/routes";
+
 import "./styles/article.css";
 
 const Article = (props) => {
 	const { title, description, date, link } = props;
+
+	const handlePreload = () => preloadRoute(link);
 
 	return (
 		<React.Fragment>
@@ -21,7 +25,11 @@ const Article = (props) => {
 						{description}
 					</div>
 					<div className="homepage-article-link">
-						<Link to={link}>
+						<Link
+							to={link}
+							onMouseEnter={handlePreload}
+							onFocus={handlePreload}
+						>
 							Read article{" "}
 							<FontAwesomeIcon
 								style={{ fontSize: "10px" }}
