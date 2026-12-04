@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
 	faArrowUpRightFromSquare,
@@ -19,8 +19,124 @@ const CATEGORY_ICONS = {
 	Publications: faBookOpen,
 };
 
+const BRANCH_COLORS = {
+	Main: "#cbd5e1",
+	Education: "#4f46e5",
+	Work: "#0f766e",
+	WorkAlt: "#0d9488",
+	Publications: "#d97706",
+};
+
+const parseYM = (ym) => {
+	if (!ym) return 0;
+	const [yearStr, monthStr] = ym.split("-");
+	return Number(yearStr) * 12 + (Number(monthStr) - 1);
+};
+
+const formatYM = (ym) => (ym ? ym.replace("-", ".") : "");
+
+const formatDuration = (start, end, ongoing) => {
+	if (ongoing) return "Ongoing";
+	const months = parseYM(end) - parseYM(start) + 1;
+	if (months <= 0) return "";
+	const yrs = Math.floor(months / 12);
+	const rem = months % 12;
+	if (yrs === 0) return `${rem} ${rem === 1 ? "mo" : "mos"}`;
+	if (rem === 0) return `${yrs} ${yrs === 1 ? "yr" : "yrs"}`;
+	return `${yrs}y ${rem}m`;
+};
+
+const getAnchorYM = (item) => (item.type === "point" ? item.date : item.start);
+
+const buildGraphLayout = (items) => {
+	const anchors = items.map((item) => parseYM(getAnchorYM(item)));
+	const hasEducation = items.some(
+		(item) => item.type === "interval" && item.category === "Education"
+	);
+
+	// Compute span row indices [topIdx, bottomIdx] for each interval item
+	const spans = items.map((item, idx) => {
+		if (item.type !== "interval") {
+			return { idx, lane: 0, topIdx: idx, bottomIdx: idx };
+		}
+		if (item.ongoing) {
+			return { idx, lane: -1, topIdx: -1, bottomIdx: idx };
+		}
+		const endNum = parseYM(item.end);
+		let topIdx = idx;
+		for (let j = idx - 1; j >= 0; j -= 1) {
+			if (anchors[j] <= endNum) {
+				topIdx = j;
+			} else {
+				break;
+			}
+		}
+		return { idx, lane: -1, topIdx, bottomIdx: idx };
+	});
+
+	const laneOccupancy = new Map();
+	const overlaps = (a, b) =>
+		a.topIdx <= b.bottomIdx && b.topIdx <= a.bottomIdx;
+
+	const placeOnLane = (span, minLane) => {
+		let lane = minLane;
+		while (true) {
+			const existing = laneOccupancy.get(lane) || [];
+			if (!existing.some((other) => overlaps(span, other))) {
+				existing.push(span);
+				laneOccupancy.set(lane, existing);
+				span.lane = lane;
+				return;
+			}
+			lane += 1;
+		}
+	};
+
+	// Education intervals occupy Lane 1 first for a dedicated academic trunk
+	for (let i = items.length - 1; i >= 0; i -= 1) {
+		if (items[i].type === "interval" && items[i].category === "Education") {
+			placeOnLane(spans[i], 1);
+		}
+	}
+
+	// Work intervals branch out to Lane 2 (or Lane 1 when filtered to Work only)
+	const workMinLane = hasEducation ? 2 : 1;
+	for (let i = items.length - 1; i >= 0; i -= 1) {
+		if (items[i].type === "interval" && items[i].category !== "Education") {
+			placeOnLane(spans[i], workMinLane);
+		}
+	}
+
+	const maxLane = spans.reduce((max, s) => Math.max(max, s.lane), 0);
+	const hasOngoing = items.some((item) => item.ongoing);
+
+	return { spans, maxLane, hasOngoing };
+};
+
+const getBranchColor = (item, lane, activeFilter) => {
+	if (item.category === "Education") return BRANCH_COLORS.Education;
+	if (item.category === "Publications") return BRANCH_COLORS.Publications;
+	return lane > 2 || (activeFilter === "Work" && lane > 1)
+		? BRANCH_COLORS.WorkAlt
+		: BRANCH_COLORS.Work;
+};
+
+const useIsomorphicLayoutEffect =
+	typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 const AboutTimeline = ({ items }) => {
 	const [activeFilter, setActiveFilter] = useState("All");
+	const [hoveredId, setHoveredId] = useState(null);
+	const [isCompact, setIsCompact] = useState(false);
+	const [metrics, setMetrics] = useState({
+		height: 0,
+		headY: 14,
+		rows: [],
+	});
+
+	const bodyRef = useRef(null);
+	const headRef = useRef(null);
+	const rowRefs = useRef([]);
 
 	const counts = useMemo(() => {
 		const map = { All: items.length };
@@ -38,130 +154,612 @@ const AboutTimeline = ({ items }) => {
 		[items, activeFilter]
 	);
 
+	const { spans, maxLane, hasOngoing } = useMemo(
+		() => buildGraphLayout(visibleItems),
+		[visibleItems]
+	);
+
+	const ongoingItems = useMemo(
+		() => visibleItems.filter((item) => item.ongoing),
+		[visibleItems]
+	);
+
+	// Track responsive rail geometry
+	useEffect(() => {
+		if (typeof window === "undefined") return undefined;
+		const mq = window.matchMedia("(max-width: 640px)");
+		const update = () => setIsCompact(mq.matches);
+		update();
+		mq.addEventListener("change", update);
+		return () => mq.removeEventListener("change", update);
+	}, []);
+
+	// Measure actual rendered row positions so SVG branches align to exact pixels
+	useIsomorphicLayoutEffect(() => {
+		const bodyEl = bodyRef.current;
+		if (!bodyEl) return undefined;
+
+		const measure = () => {
+			const bodyRect = bodyEl.getBoundingClientRect();
+			const headEl = headRef.current;
+			let headY = 14;
+			if (headEl) {
+				const hRect = headEl.getBoundingClientRect();
+				headY = hRect.top - bodyRect.top + hRect.height / 2;
+			}
+
+			const rows = visibleItems.map((_, idx) => {
+				const el = rowRefs.current[idx];
+				if (!el) return null;
+				const cardEl = el.querySelector(".timeline-card");
+				const targetRect = (cardEl || el).getBoundingClientRect();
+				const top = targetRect.top - bodyRect.top;
+				const bottom = targetRect.bottom - bodyRect.top;
+				return {
+					top,
+					bottom,
+					nodeY: top + 26,
+				};
+			});
+
+			setMetrics({
+				height: Math.ceil(bodyRect.height),
+				headY,
+				rows,
+			});
+		};
+
+		measure();
+
+		let observer;
+		if (typeof ResizeObserver !== "undefined") {
+			observer = new ResizeObserver(measure);
+			observer.observe(bodyEl);
+			visibleItems.forEach((_, idx) => {
+				const el = rowRefs.current[idx];
+				if (el) observer.observe(el);
+			});
+		}
+
+		window.addEventListener("resize", measure);
+		return () => {
+			window.removeEventListener("resize", measure);
+			if (observer) observer.disconnect();
+		};
+	}, [visibleItems, hasOngoing, isCompact]);
+
+	// Lane X coordinates inside the SVG rail
+	const laneStep = isCompact ? 13 : 18;
+	const xMain = isCompact ? 10 : 12;
+	const railWidth = xMain + maxLane * laneStep + (isCompact ? 14 : 18);
+
+	const hasValidMetrics =
+		metrics.height > 0 &&
+		metrics.rows.length === visibleItems.length &&
+		metrics.rows.every(Boolean);
+
+	const firstItem = visibleItems[0];
+	const lastItem = visibleItems[visibleItems.length - 1];
+	const mainLineTop = hasValidMetrics
+		? hasOngoing
+			? metrics.headY
+			: firstItem?.type === "interval"
+				? metrics.rows[0].top + 6
+				: metrics.rows[0].nodeY
+		: 0;
+	const mainLineBottom = hasValidMetrics
+		? lastItem?.type === "interval"
+			? metrics.rows[metrics.rows.length - 1].bottom - 6
+			: metrics.rows[metrics.rows.length - 1].nodeY
+		: 0;
+
+	// Build SVG branch paths for all interval items
+	const branchShapes = useMemo(() => {
+		if (!hasValidMetrics) return [];
+
+		return visibleItems.map((item, idx) => {
+			const span = spans[idx];
+			const row = metrics.rows[idx];
+			const color = getBranchColor(item, span.lane, activeFilter);
+
+			if (item.type !== "interval") {
+				return {
+					id: item.id,
+					type: "point",
+					lane: 0,
+					cx: xMain,
+					cy: row.nodeY,
+					color,
+				};
+			}
+
+			const x = xMain + span.lane * laneStep;
+			const yBottom = row.bottom - 6;
+			const yTop = item.ongoing
+				? metrics.headY
+				: metrics.rows[span.topIdx].top + 6;
+			const nodeY = row.nodeY;
+
+			const hBot = Math.min(18, Math.max(8, yBottom - nodeY - 4));
+			const hTop = item.ongoing
+				? 0
+				: Math.min(18, Math.max(8, nodeY - yTop - 4));
+
+			let d = `M ${xMain} ${yBottom}`;
+			d += ` C ${xMain} ${yBottom - hBot * 0.55}, ${x} ${
+				yBottom - hBot * 0.45
+			}, ${x} ${yBottom - hBot}`;
+
+			if (item.ongoing) {
+				d += ` L ${x} ${yTop}`;
+			} else {
+				d += ` L ${x} ${yTop + hTop}`;
+				d += ` C ${x} ${yTop + hTop * 0.45}, ${xMain} ${
+					yTop + hTop * 0.55
+				}, ${xMain} ${yTop}`;
+			}
+
+			return {
+				id: item.id,
+				type: "interval",
+				ongoing: Boolean(item.ongoing),
+				lane: span.lane,
+				cx: x,
+				cy: nodeY,
+				yTop,
+				yBottom,
+				d,
+				color,
+			};
+		});
+	}, [hasValidMetrics, visibleItems, spans, metrics, xMain, laneStep, activeFilter]);
+
 	return (
-		<section className="timeline-section" aria-label="Experience timeline">
-			<div
-				className="timeline-filters"
-				role="group"
-				aria-label="Filter timeline by category"
-			>
-				{FILTER_OPTIONS.map((filter) => {
-					const isSelected = activeFilter === filter;
-					return (
-						<button
-							key={filter}
-							type="button"
-							aria-pressed={isSelected}
-							className={`timeline-filter-btn ${
-								isSelected ? "selected" : ""
-							}`}
-							onClick={() => setActiveFilter(filter)}
-						>
-							<span>{filter}</span>
-							<span className="timeline-filter-count">
-								{counts[filter] || 0}
-							</span>
-						</button>
-					);
-				})}
+		<section
+			className="timeline-section"
+			aria-label="Experience and publication git-branch timeline"
+		>
+			<div className="timeline-toolbar">
+				<div
+					className="timeline-filters"
+					role="group"
+					aria-label="Filter timeline by category"
+				>
+					{FILTER_OPTIONS.map((filter) => {
+						const isSelected = activeFilter === filter;
+						return (
+							<button
+								key={filter}
+								type="button"
+								aria-pressed={isSelected}
+								className={`timeline-filter-btn ${
+									isSelected ? "selected" : ""
+								}`}
+								onClick={() => {
+									setHoveredId(null);
+									setActiveFilter(filter);
+								}}
+							>
+								<span>{filter}</span>
+								<span className="timeline-filter-count">
+									{counts[filter] || 0}
+								</span>
+							</button>
+						);
+					})}
+				</div>
+
+				<div className="timeline-legend" aria-label="Branch legend">
+					<span className="timeline-legend-item">
+						<span
+							className="timeline-legend-line timeline-legend-edu"
+							aria-hidden="true"
+						/>
+						<span>Education</span>
+					</span>
+					<span className="timeline-legend-item">
+						<span
+							className="timeline-legend-line timeline-legend-work"
+							aria-hidden="true"
+						/>
+						<span>Work</span>
+					</span>
+					<span className="timeline-legend-item">
+						<span
+							className="timeline-legend-dot timeline-legend-pub"
+							aria-hidden="true"
+						/>
+						<span>Publication</span>
+					</span>
+				</div>
 			</div>
 
-			<ol className="timeline-list">
-				{visibleItems.map((item) => {
-					const categoryKey = item.category.toLowerCase();
-					const icon = CATEGORY_ICONS[item.category] || faBriefcase;
+			<div
+				className="timeline-graph-body"
+				ref={bodyRef}
+				style={{ "--git-rail-width": `${railWidth}px` }}
+			>
+				{/* Continuous SVG Git Branch Graph overlaid precisely on the rail column */}
+				{hasValidMetrics && (
+					<svg
+						className="timeline-git-svg"
+						width={railWidth}
+						height={metrics.height}
+						viewBox={`0 0 ${railWidth} ${metrics.height}`}
+						aria-hidden="true"
+					>
+						{/* Subtle horizontal connector ticks from commit nodes to cards */}
+						{branchShapes.map((shape) => {
+							const isHovered = hoveredId === shape.id;
+							const isDimmed = hoveredId && !isHovered;
+							return (
+								<line
+									key={`conn-${shape.id}`}
+									x1={shape.cx}
+									y1={shape.cy}
+									x2={railWidth}
+									y2={shape.cy}
+									stroke={shape.color}
+									strokeWidth={isHovered ? 2 : 1.25}
+									strokeDasharray={
+										shape.type === "point" ? "none" : "2 2"
+									}
+									opacity={
+										isHovered ? 0.85 : isDimmed ? 0.14 : 0.35
+									}
+								/>
+							);
+						})}
 
-					return (
-						<li
-							key={item.id}
-							className={`timeline-item timeline-cat-${categoryKey}`}
-						>
-							<div
-								className="timeline-marker"
-								aria-hidden="true"
-							>
-								{item.logo ? (
-									<img
-										src={item.logo}
-										alt=""
-										loading="lazy"
-										decoding="async"
-										className="timeline-marker-logo"
-									/>
-								) : (
-									<FontAwesomeIcon
-										icon={icon}
-										className="timeline-marker-icon"
-									/>
-								)}
-							</div>
+						{/* Main vertical chronological trunk */}
+						<line
+							x1={xMain}
+							y1={mainLineTop}
+							x2={xMain}
+							y2={mainLineBottom}
+							stroke={BRANCH_COLORS.Main}
+							strokeWidth="2"
+							strokeLinecap="round"
+						/>
 
-							<article className="timeline-card">
-								<div className="timeline-card-top">
-									<span
-										className={`timeline-badge timeline-badge-${categoryKey}`}
+						{/* White casing + colored Bézier branch paths for intervals */}
+						{branchShapes
+							.filter((s) => s.type === "interval")
+							.map((shape) => {
+								const isHovered = hoveredId === shape.id;
+								const isDimmed = hoveredId && !isHovered;
+								return (
+									<g
+										key={`branch-${shape.id}`}
+										className="git-branch-group"
+										opacity={isDimmed ? 0.25 : 1}
 									>
-										{item.category}
-									</span>
-									<span className="timeline-period">
-										{item.period}
-									</span>
+										<path
+											d={shape.d}
+											fill="none"
+											stroke="#ffffff"
+											strokeWidth={isHovered ? 7 : 5.5}
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										/>
+										<path
+											d={shape.d}
+											fill="none"
+											stroke={shape.color}
+											strokeWidth={isHovered ? 3.5 : 2.5}
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										/>
+										{isHovered && (
+											<>
+												<circle
+													cx={xMain}
+													cy={shape.yBottom}
+													r="3"
+													fill={shape.color}
+													stroke="#ffffff"
+													strokeWidth="1.5"
+												/>
+												{!shape.ongoing && (
+													<circle
+														cx={xMain}
+														cy={shape.yTop}
+														r="3"
+														fill={shape.color}
+														stroke="#ffffff"
+														strokeWidth="1.5"
+													/>
+												)}
+											</>
+										)}
+									</g>
+								);
+							})}
+
+						{/* Ongoing HEAD caps at the top of active branches */}
+						{hasOngoing && (
+							<circle
+								cx={xMain}
+								cy={metrics.headY}
+								r="3"
+								fill="#94a3b8"
+								stroke="#ffffff"
+								strokeWidth="1.5"
+							/>
+						)}
+						{branchShapes
+							.filter((s) => s.type === "interval" && s.ongoing)
+							.map((shape) => {
+								const isHovered = hoveredId === shape.id;
+								const isDimmed = hoveredId && !isHovered;
+								return (
+									<g
+										key={`head-${shape.id}`}
+										opacity={isDimmed ? 0.3 : 1}
+									>
+										<circle
+											cx={shape.cx}
+											cy={shape.yTop}
+											r="7.5"
+											fill={shape.color}
+											opacity="0.18"
+											className="git-head-pulse"
+										/>
+										<circle
+											cx={shape.cx}
+											cy={shape.yTop}
+											r="4.25"
+											fill="#ffffff"
+											stroke={shape.color}
+											strokeWidth="2.5"
+										/>
+									</g>
+								);
+							})}
+
+						{/* Exact commit dots centered on their branch / main trunk */}
+						{branchShapes.map((shape) => {
+							const isHovered = hoveredId === shape.id;
+							const isDimmed = hoveredId && !isHovered;
+							const isPub = shape.type === "point";
+							const radius = isPub
+								? isHovered
+									? 6.25
+									: 5.25
+								: isHovered
+									? 5.75
+									: 4.75;
+
+							return (
+								<g
+									key={`node-${shape.id}`}
+									opacity={isDimmed ? 0.3 : 1}
+								>
+									{isPub && (
+										<circle
+											cx={shape.cx}
+											cy={shape.cy}
+											r={isHovered ? 10 : 8.5}
+											fill={shape.color}
+											opacity={isHovered ? 0.24 : 0.14}
+										/>
+									)}
+									<circle
+										cx={shape.cx}
+										cy={shape.cy}
+										r={radius}
+										fill={shape.color}
+										stroke="#ffffff"
+										strokeWidth="2.25"
+									/>
+								</g>
+							);
+						})}
+					</svg>
+				)}
+
+				{/* HEAD / Present row when any active branch is ongoing */}
+				{hasOngoing && (
+					<div className="timeline-head-row" ref={headRef}>
+						<div className="timeline-date-col timeline-head-date">
+							<span className="timeline-head-label">Present</span>
+						</div>
+						<div
+							className="timeline-rail-spacer"
+							aria-hidden="true"
+						/>
+						<div className="timeline-head-tags">
+							<span className="timeline-git-ref timeline-git-ref-head">
+								HEAD
+							</span>
+							{ongoingItems.map((item) => (
+								<span
+									key={item.id}
+									className={`timeline-git-ref timeline-git-ref-${item.category.toLowerCase()}`}
+								>
+									{item.shortLabel || item.title}
+								</span>
+							))}
+						</div>
+					</div>
+				)}
+
+				<ol className="timeline-list">
+					{visibleItems.map((item, idx) => {
+						const categoryKey = item.category.toLowerCase();
+						const icon = CATEGORY_ICONS[item.category] || faBriefcase;
+						const isPoint = item.type === "point";
+						const anchorYM = formatYM(getAnchorYM(item));
+						const endYM = item.ongoing
+							? "Present"
+							: formatYM(item.end);
+						const durationLabel =
+							item.type === "interval"
+								? formatDuration(
+										item.start,
+										item.end,
+										item.ongoing
+									)
+								: "";
+						const isHovered = hoveredId === item.id;
+
+						return (
+							<li
+								key={item.id}
+								ref={(el) => {
+									rowRefs.current[idx] = el;
+								}}
+								className={`timeline-item timeline-cat-${categoryKey} ${
+									isPoint
+										? "timeline-kind-point"
+										: "timeline-kind-interval"
+								} ${isHovered ? "is-hovered" : ""}`}
+								onMouseEnter={() => setHoveredId(item.id)}
+								onMouseLeave={() => setHoveredId(null)}
+							>
+								<div className="timeline-date-col">
+									<time
+										className={`timeline-ym-anchor timeline-ym-${categoryKey}`}
+										dateTime={getAnchorYM(item)}
+									>
+										{anchorYM}
+									</time>
+									{!isPoint && (
+										<span className="timeline-ym-range">
+											{endYM === anchorYM
+												? "– Present"
+												: `– ${endYM}`}
+										</span>
+									)}
 								</div>
 
-								<h2 className="timeline-title">
-									{item.link ? (
-										<a
-											href={item.link}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											{item.title}
-										</a>
-									) : (
-										item.title
-									)}
-								</h2>
+								<div
+									className="timeline-rail-spacer"
+									aria-hidden="true"
+								/>
 
-								<div className="timeline-subtitle">
-									{item.subtitle}
-								</div>
-
-								{item.highlights &&
-									item.highlights.length > 0 && (
-										<ul className="timeline-highlights">
-											{item.highlights.map(
-												(point, idx) => (
-													<li key={idx}>{point}</li>
-												)
-											)}
-										</ul>
-									)}
-
-								{item.link && (
-									<div className="timeline-link-row">
-										<a
-											href={item.link}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="timeline-ext-link"
-										>
-											<span>
-												{item.linkLabel || "View"}
+								<article className="timeline-card">
+									<div className="timeline-card-top">
+										<div className="timeline-card-badges">
+											<span
+												className={`timeline-badge timeline-badge-${categoryKey}`}
+											>
+												{item.category}
 											</span>
-											<FontAwesomeIcon
-												icon={faArrowUpRightFromSquare}
-												className="timeline-ext-icon"
-											/>
-										</a>
+											{durationLabel && (
+												<span
+													className={`timeline-duration ${
+														item.ongoing
+															? "timeline-duration-ongoing"
+															: ""
+													}`}
+												>
+													{durationLabel}
+												</span>
+											)}
+										</div>
+
+										<span className="timeline-period">
+											{isPoint ? (
+												<>
+													<strong>{item.period}</strong>
+													{item.exactDate && (
+														<span className="timeline-exact-date">
+															{" "}
+															· {item.exactDate}
+														</span>
+													)}
+												</>
+											) : (
+												item.period
+											)}
+										</span>
 									</div>
-								)}
-							</article>
-						</li>
-					);
-				})}
-			</ol>
+
+									<div className="timeline-card-header">
+										<div
+											className={`timeline-card-avatar timeline-avatar-${categoryKey}`}
+											aria-hidden="true"
+										>
+											{item.logo ? (
+												<img
+													src={item.logo}
+													alt=""
+													loading="lazy"
+													decoding="async"
+													className="timeline-card-logo"
+												/>
+											) : (
+												<FontAwesomeIcon
+													icon={icon}
+													className="timeline-card-icon"
+												/>
+											)}
+										</div>
+
+										<div className="timeline-card-heading">
+											<h2 className="timeline-title">
+												{item.link ? (
+													<a
+														href={item.link}
+														target="_blank"
+														rel="noopener noreferrer"
+													>
+														{item.title}
+													</a>
+												) : (
+													item.title
+												)}
+											</h2>
+
+											<div className="timeline-subtitle">
+												{item.subtitle}
+											</div>
+										</div>
+									</div>
+
+									{item.highlights &&
+										item.highlights.length > 0 && (
+											<ul className="timeline-highlights">
+												{item.highlights.map(
+													(point, pointIdx) => (
+														<li key={pointIdx}>
+															{point}
+														</li>
+													)
+												)}
+											</ul>
+										)}
+
+									{item.link && (
+										<div className="timeline-link-row">
+											<a
+												href={item.link}
+												target="_blank"
+												rel="noopener noreferrer"
+												className="timeline-ext-link"
+											>
+												<span>
+													{item.linkLabel || "View"}
+												</span>
+												<FontAwesomeIcon
+													icon={
+														faArrowUpRightFromSquare
+													}
+													className="timeline-ext-icon"
+												/>
+											</a>
+										</div>
+									)}
+								</article>
+							</li>
+						);
+					})}
+				</ol>
+			</div>
 		</section>
 	);
 };
 
 export default AboutTimeline;
+

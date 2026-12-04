@@ -10,6 +10,7 @@ import {
 import Footer from "../components/common/footer";
 import JsonLd from "../components/common/JsonLd";
 import HomepageLogo from "../components/homepage/HomepageLogo";
+import SquishyHero from "../components/homepage/SquishyHero";
 import Article from "../components/homepage/article";
 import Works from "../components/homepage/works";
 import Highlights from "../components/homepage/highlights";
@@ -89,13 +90,7 @@ export default function HomePage() {
 
 						<div className="homepage-first-area-right-side">
 							<div className="homepage-image-container">
-								<div className="homepage-image-wrapper">
-									<img
-										src={withBase("homepage.webp")}
-										alt="Stanley Shen portrait"
-										className="homepage-image"
-									/>
-								</div>
+								<SquishyHero />
 							</div>
 						</div>
 					</div>

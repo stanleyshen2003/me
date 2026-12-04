@@ -40,7 +40,10 @@ const Publications = () => {
 									{pub.venue}
 								</span>
 								{pub.year && (
-									<span className="publication-year">
+									<span
+										className="publication-year"
+										title={pub.conferenceDate || pub.year}
+									>
 										{pub.year}
 									</span>
 								)}
