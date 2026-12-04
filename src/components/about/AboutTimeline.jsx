@@ -356,6 +356,42 @@ const AboutTimeline = ({ items }) => {
 		});
 	}, [hasValidMetrics, visibleItems, spans, metrics, xMain, laneStep, activeFilter]);
 
+	// Deduplicated ending-point YYYY.MM ticks aligned with finished branch merge points
+	const endTicks = useMemo(() => {
+		if (!hasValidMetrics) return [];
+
+		const rowNodeYs = metrics.rows.map((r) => r.nodeY);
+		const ticks = [];
+
+		branchShapes.forEach((shape, idx) => {
+			if (shape.type !== "interval" || shape.ongoing) return;
+			const item = visibleItems[idx];
+			const ym = formatYM(item.end);
+			if (!ym) return;
+
+			const y = shape.yTop;
+			if (rowNodeYs.some((ny) => Math.abs(ny - y) < 16)) return;
+			if (hasOngoing && Math.abs(metrics.headY - y) < 16) return;
+
+			const existing = ticks.find(
+				(t) => t.ym === ym || Math.abs(t.y - y) < 14
+			);
+			if (existing) {
+				existing.entries.push({ id: shape.id, color: shape.color });
+			} else {
+				ticks.push({
+					id: shape.id,
+					ym,
+					y,
+					color: shape.color,
+					entries: [{ id: shape.id, color: shape.color }],
+				});
+			}
+		});
+
+		return ticks;
+	}, [hasValidMetrics, branchShapes, visibleItems, metrics, hasOngoing]);
+
 	return (
 		<section
 			className="timeline-section"
@@ -588,6 +624,35 @@ const AboutTimeline = ({ items }) => {
 					</svg>
 				)}
 
+				{/* Ending-point YYYY.MM ticks aligned on the left column with finished branch merges */}
+				{hasValidMetrics && endTicks.length > 0 && (
+					<div className="timeline-end-ticks" aria-hidden="true">
+						{endTicks.map((tick) => {
+							const hoveredEntry = hoveredId
+								? tick.entries.find((e) => e.id === hoveredId)
+								: null;
+							const isHovered = Boolean(hoveredEntry);
+							const isDimmed = Boolean(hoveredId) && !isHovered;
+							return (
+								<span
+									key={`end-tick-${tick.id}`}
+									className={`timeline-end-tick${
+										isHovered ? " is-hovered" : ""
+									}${isDimmed ? " is-dimmed" : ""}`}
+									style={{
+										top: `${tick.y}px`,
+										color: isHovered
+											? hoveredEntry.color
+											: undefined,
+									}}
+								>
+									{tick.ym}
+								</span>
+							);
+						})}
+					</div>
+				)}
+
 				{/* HEAD / Present row when any active branch is ongoing */}
 				{hasOngoing && (
 					<div className="timeline-head-row" ref={headRef}>
@@ -620,9 +685,6 @@ const AboutTimeline = ({ items }) => {
 						const icon = CATEGORY_ICONS[item.category] || faBriefcase;
 						const isPoint = item.type === "point";
 						const anchorYM = formatYM(getAnchorYM(item));
-						const endYM = item.ongoing
-							? "Present"
-							: formatYM(item.end);
 						const durationLabel =
 							item.type === "interval"
 								? formatDuration(
@@ -654,13 +716,6 @@ const AboutTimeline = ({ items }) => {
 									>
 										{anchorYM}
 									</time>
-									{!isPoint && (
-										<span className="timeline-ym-range">
-											{endYM === anchorYM
-												? "– Present"
-												: `– ${endYM}`}
-										</span>
-									)}
 								</div>
 
 								<div
@@ -691,15 +746,7 @@ const AboutTimeline = ({ items }) => {
 
 										<span className="timeline-period">
 											{isPoint ? (
-												<>
-													<strong>{item.period}</strong>
-													{item.exactDate && (
-														<span className="timeline-exact-date">
-															{" "}
-															· {item.exactDate}
-														</span>
-													)}
-												</>
+												<strong>{item.period}</strong>
 											) : (
 												item.period
 											)}

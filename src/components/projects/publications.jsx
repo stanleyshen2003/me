@@ -90,13 +90,6 @@ const Publications = () => {
 		};
 	}, [selectedPub, closeModal]);
 
-	const formatModalDate = (pub) => {
-		if (pub.year && pub.conferenceDate) {
-			return `${pub.year} · ${pub.conferenceDate}`;
-		}
-		return pub.conferenceDate || pub.year || "";
-	};
-
 	return (
 		<section
 			className="publications-section"
@@ -174,9 +167,9 @@ const Publications = () => {
 								<span className="publication-venue">
 									{selectedPub.venue}
 								</span>
-								{formatModalDate(selectedPub) && (
+								{selectedPub.year && (
 									<span className="publication-modal-date">
-										{formatModalDate(selectedPub)}
+										{selectedPub.year}
 									</span>
 								)}
 							</div>

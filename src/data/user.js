@@ -83,7 +83,6 @@ const INFO = {
 			venue: "ACM SIGCOMM 2026 (Poster)",
 			year: "Aug. 2026",
 			date: "2026-08",
-			conferenceDate: "Aug. 17–21, 2026",
 			summary:
 				"Extended 5G network slicing with GPU-side scheduling to enforce end-to-end latency guarantees for edge AI.",
 			link: "https://dl.acm.org/doi/10.1145/3789240.3830291",
@@ -96,7 +95,6 @@ const INFO = {
 			venue: "USENIX NSDI '26 (Poster)",
 			year: "May 2026",
 			date: "2026-05",
-			conferenceDate: "May 4–6, 2026",
 			summary:
 				"Designed a hybrid L7/eBPF proxy that achieves near kernel-level performance with full L7 visibility.",
 		},
@@ -107,7 +105,6 @@ const INFO = {
 			venue: "IEEE ICASI 2026",
 			year: "Apr. 2026",
 			date: "2026-04",
-			conferenceDate: "Apr. 14–17, 2026",
 			summary:
 				"Designed a Kubernetes-based framework decoupling agent artifacts for independent CI/CD and observability.",
 		},
@@ -118,7 +115,6 @@ const INFO = {
 			venue: "CoRL 2025 Workshop iCARE",
 			year: "Sep. 2025",
 			date: "2025-09",
-			conferenceDate: "Sep. 27, 2025",
 			summary:
 				"Developed an affordance-guided, self-consistent MLLM planner to reduce cross-modal distraction and enforce geometric feasibility.",
 			link: "https://hcis-lab.github.io/Affordance-Guided-Self-Consistent-MLLM/",
@@ -128,25 +124,18 @@ const INFO = {
 
 	openSource: [
 		{
-			repo: "apache/airflow",
-			pr: "#64300",
-			title: "Fix Starlette 1.0.0 compatibility in TemplateResponse calls",
-			tag: "Python",
-			link: "https://github.com/apache/airflow/pull/64300",
-		},
-		{
-			repo: "argoproj/argo-workflows",
-			pr: "#15827",
-			title: "Delete stale TaskGroup children on retry with parameter override",
-			tag: "Go / K8s",
-			link: "https://github.com/argoproj/argo-workflows/pull/15827",
-		},
-		{
 			repo: "dotnet/machinelearning",
 			pr: "#7761",
 			title: "Preserve LightGBM validation groups after dataset loading",
 			tag: "C# / ML",
 			link: "https://github.com/dotnet/machinelearning/pull/7761",
+		},
+		{
+			repo: "nodejs/userland-migrations",
+			pr: "#417",
+			title: "Add codemod for DEP0159 ERR_INVALID_CALLBACK replacement",
+			tag: "Node.js",
+			link: "https://github.com/nodejs/userland-migrations/pull/417",
 		},
 		{
 			repo: "Effect-TS/effect",
@@ -156,11 +145,18 @@ const INFO = {
 			link: "https://github.com/Effect-TS/effect/pull/6147",
 		},
 		{
-			repo: "nodejs/userland-migrations",
-			pr: "#417",
-			title: "Add codemod for DEP0159 ERR_INVALID_CALLBACK replacement",
-			tag: "Node.js",
-			link: "https://github.com/nodejs/userland-migrations/pull/417",
+			repo: "argoproj/argo-workflows",
+			pr: "#15827",
+			title: "Delete stale TaskGroup children on retry with parameter override",
+			tag: "Go / K8s",
+			link: "https://github.com/argoproj/argo-workflows/pull/15827",
+		},
+		{
+			repo: "apache/airflow",
+			pr: "#64300",
+			title: "Fix Starlette 1.0.0 compatibility in TemplateResponse calls",
+			tag: "Python",
+			link: "https://github.com/apache/airflow/pull/64300",
 		},
 	],
 
@@ -202,7 +198,6 @@ const INFO = {
 			category: "Publications",
 			type: "point",
 			date: "2026-08",
-			exactDate: "Aug. 17–21, 2026",
 			period: "Aug. 2026",
 			shortLabel: "ACM SIGCOMM 2026 (Poster)",
 			title: "Rate-Assured GPU Inference for 5G AI Slices",
@@ -235,7 +230,6 @@ const INFO = {
 			category: "Publications",
 			type: "point",
 			date: "2026-05",
-			exactDate: "May 4–6, 2026",
 			period: "May 2026",
 			shortLabel: "USENIX NSDI '26 (Poster)",
 			title: "Hybrid L7/eBPF Proxy: User Space Classification with Kernel-Space Socket Splicing",
@@ -249,7 +243,6 @@ const INFO = {
 			category: "Publications",
 			type: "point",
 			date: "2026-04",
-			exactDate: "Apr. 14–17, 2026",
 			period: "Apr. 2026",
 			shortLabel: "IEEE ICASI 2026",
 			title: "AgentOps: A Kubernetes-based DevOps Framework for Managing Agentic AI Lifecycle",
@@ -263,7 +256,6 @@ const INFO = {
 			category: "Publications",
 			type: "point",
 			date: "2025-09",
-			exactDate: "Sep. 27, 2025",
 			period: "Sep. 2025",
 			shortLabel: "CoRL 2025 Workshop iCARE",
 			title: "Mitigating Cross-Modal Distraction and Ensuring Geometric Feasibility via Affordance-Guided and Self-Consistent MLLMs for Task Planning in Instruction-Following Manipulation",

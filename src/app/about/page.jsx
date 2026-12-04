@@ -60,27 +60,6 @@ export default function AboutPage() {
 								{INFO.about.title}
 							</h1>
 
-							<div
-								className="about-quick-badges"
-								aria-label="Credentials and certificates"
-							>
-								<span className="about-quick-badge">
-									M.S. CS @ NYCU
-								</span>
-								<span className="about-quick-badge">
-									Synology PDE (Full-Stack)
-								</span>
-								{INFO.certificates.map((cert) => (
-									<span
-										key={cert.name}
-										className="about-quick-badge"
-										title={cert.detail}
-									>
-										{cert.name}
-									</span>
-								))}
-							</div>
-
 							<AboutTimeline items={INFO.timeline} />
 						</div>
 

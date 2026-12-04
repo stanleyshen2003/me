@@ -3,7 +3,7 @@ title: "快樂組電腦"
 date: "2025-06-18"
 category: "Others"
 description: "第一次組電腦，感謝老闆的贊助。"
-keywords: ["Computer Assembly", "Stanley", "Stanley Shen"]
+keywords: ["Computer Assembly"]
 lang: "zh-Hant"
 legacyId: 1
 ---

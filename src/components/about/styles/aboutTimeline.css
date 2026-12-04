@@ -263,14 +263,40 @@
 	color: #0f766e;
 }
 
-.timeline-ym-range {
-	margin-top: 2px;
+.timeline-end-ticks {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: var(--git-date-width);
+	height: 100%;
+	text-align: right;
+	padding-right: 8px;
+	box-sizing: border-box;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.timeline-end-tick {
+	position: absolute;
+	left: 0;
+	right: 8px;
+	transform: translateY(-50%);
 	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-	font-size: 10.5px;
-	font-weight: 500;
-	line-height: 1.3;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 14px;
+	font-variant-numeric: tabular-nums;
 	color: var(--tertiary-color);
 	white-space: nowrap;
+	transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.timeline-end-tick.is-hovered {
+	font-weight: 700;
+}
+
+.timeline-end-tick.is-dimmed {
+	opacity: 0.35;
 }
 
 .timeline-rail-spacer {
@@ -376,11 +402,6 @@
 .timeline-period strong {
 	color: #b45309;
 	font-weight: 700;
-}
-
-.timeline-exact-date {
-	color: var(--tertiary-color);
-	font-weight: 500;
 }
 
 .timeline-card-header {
@@ -510,8 +531,13 @@
 		font-size: 11px;
 	}
 
-	.timeline-ym-range {
-		font-size: 9.5px;
+	.timeline-end-ticks {
+		padding-right: 4px;
+	}
+
+	.timeline-end-tick {
+		right: 4px;
+		font-size: 10px;
 	}
 
 	.timeline-head-label {
@@ -546,7 +572,8 @@
 @media (prefers-reduced-motion: reduce) {
 	.timeline-filter-btn,
 	.timeline-card,
-	.git-branch-group {
+	.git-branch-group,
+	.timeline-end-tick {
 		transition: none !important;
 	}
 

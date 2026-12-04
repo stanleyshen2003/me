@@ -28,11 +28,17 @@ export async function generateMetadata({ params }) {
 		return { title: "Article Not Found" };
 	}
 
+	const seoKeywords = article.keywords.some(
+		(kw) => kw.toLowerCase() === "stanley shen"
+	)
+		? article.keywords
+		: [...article.keywords, "Stanley Shen"];
+
 	return buildPageMetadata({
 		title: article.title,
 		description: article.description,
 		path: `/article/${article.slug}`,
-		keywords: article.keywords,
+		keywords: seoKeywords,
 		type: "article",
 		publishedTime: article.isoDate || undefined,
 	});

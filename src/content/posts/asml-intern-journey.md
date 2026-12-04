@@ -3,7 +3,7 @@ title: "ASML Intern 之旅"
 date: "2025-06-26"
 category: "Work"
 description: "這算是真外商初體驗，公司內部的氣氛真的很好~ 有機會的話會想回來正職😍"
-keywords: ["Internship", "ASML", "Stanley", "Stanley Shen"]
+keywords: ["Internship", "ASML"]
 lang: "zh-Hant"
 legacyId: 2
 ---

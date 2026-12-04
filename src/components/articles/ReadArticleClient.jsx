@@ -9,6 +9,7 @@ import "highlight.js/styles/github-dark.css";
 import MarkdownRenderer from "./MarkdownRenderer";
 
 const ImageZoomLightbox = lazy(() => import("./ArticleImageLightbox"));
+const HIDDEN_ARTICLE_TAGS = new Set(["stanley", "stanley shen", "stanleyshen"]);
 
 const ReadArticleClient = ({ article, adjacentArticles }) => {
 	const articleBodyRef = useRef(null);
@@ -129,6 +130,12 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 
 	const activeHeading =
 		headings.find((item) => item.id === activeHeadingId) || headings[0];
+	const visibleTags = (article.keywords || []).filter(
+		(tag) =>
+			!HIDDEN_ARTICLE_TAGS.has(
+				String(tag).trim().replace(/\s+/g, " ").toLowerCase()
+			)
+	);
 
 	return (
 		<main id="main-content" className="read-article-shell">
@@ -179,12 +186,12 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 							</p>
 						)}
 
-						{article.keywords.length > 0 && (
+						{visibleTags.length > 0 && (
 							<div
 								className="read-article-tags"
 								aria-label="Article tags"
 							>
-								{article.keywords.map((tag) => (
+								{visibleTags.map((tag) => (
 									<span
 										key={tag}
 										className="read-article-tag"

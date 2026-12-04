@@ -3,7 +3,7 @@ title: "大專生 & Paper"
 date: "2025-07-08"
 category: "School"
 description: "大專生研究計畫 & Paper in HCIS Lab 的一些小心得。"
-keywords: ["Paper", "大專生", "Research", "Stanley", "Stanley Shen"]
+keywords: ["Paper", "大專生", "Research"]
 lang: "zh-Hant"
 legacyId: 3
 ---
