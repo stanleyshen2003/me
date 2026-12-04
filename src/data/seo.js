@@ -59,7 +59,7 @@ const SEO = [
 		page: "projects",
 		title: "Projects",
 		description:
-			"Open-source projects and research by Stanley Shen spanning Multimodal LLM robotics (CoRL 2025 Workshop), Diffusion Policy Optimization, Reinforcement Learning, and Cloud Native systems.",
+			"Research publications (ACM SIGCOMM, USENIX NSDI, IEEE ICASI, CoRL Workshop), merged open-source contributions (Apache Airflow, Argo Workflows, Effect-TS, Pyrefly, ML.NET), and engineering projects by Stanley Shen.",
 		keywords: [
 			"Stanley Shen Projects",
 			"Robotics Research",

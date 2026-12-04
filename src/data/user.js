@@ -402,7 +402,7 @@ const INFO = {
 	pj: {
 		title: "Lines of Code, Layers of Effort",
 		description:
-			"I've worked on a variety of projects over the years and I'm proud of the progress I've made. Many of these projects are open-source and available for others to explore and contribute to. If you're interested in any of the projects I've worked on, please feel free to check out the code and suggest any improvements or enhancements you might have in mind. Collaborating with others is a great way to learn and grow, and I'm always open to new ideas and feedback.",
+			"Here's a collection of my research publications, open-source contributions, and engineering projects. My work spans networking and cloud-native systems (5G/GPU scheduling, eBPF proxies, and Kubernetes AgentOps), machine learning and robotics, as well as merged pull requests to community tools like Apache Airflow, Argo Workflows, Effect-TS, Pyrefly, and ML.NET. Feel free to explore the papers, PRs, and repositories below — feedback and collaborations are always welcome!",
 	},
 
 	projects: [
