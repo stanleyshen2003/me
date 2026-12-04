@@ -141,7 +141,7 @@ const SquishyHero = () => {
 							hasInteracted ? "is-faded" : ""
 						}`}
 					>
-						Click or drag to squish
+						Play my face?
 					</span>
 				</div>
 			)}

@@ -1,5 +1,6 @@
 import React from "react";
 
+import ChibiStanleyHead from "./ChibiStanleyHead";
 import "./coding.css";
 
 const CodingArt = () => (
@@ -263,78 +264,13 @@ const CodingArt = () => (
 			/>
 		</g>
 
-		{/* Chibi bean head */}
-		<g className="coding-head">
-			<circle
-				cx="41.5"
-				cy="36.5"
-				r="12"
-				fill="#fff7ed"
-				stroke="#18181b"
-				strokeWidth="2.2"
-			/>
-			{/* Soft rosy cheeks */}
-			<ellipse
-				cx="38.2"
-				cy="40.6"
-				rx="2.2"
-				ry="1.25"
-				fill="#fda4af"
-				opacity="0.75"
-			/>
-			<ellipse
-				cx="50"
-				cy="40.6"
-				rx="1.9"
-				ry="1.15"
-				fill="#fda4af"
-				opacity="0.75"
-			/>
-			{/* Focused happy smile */}
-			<path
-				d="M43.2 41.1 Q45 42.9 46.8 41.1"
-				fill="none"
-				stroke="#18181b"
-				strokeWidth="1.7"
-				strokeLinecap="round"
-			/>
-			{/* Adorable dot eyes */}
-			<circle cx="41.2" cy="36.6" r="1.35" fill="#18181b" />
-			<circle cx="48.2" cy="36.6" r="1.35" fill="#18181b" />
-			{/* Subtle cute glasses */}
-			<circle
-				cx="40.8"
-				cy="36.5"
-				r="3"
-				fill="#ccfbf1"
-				fillOpacity="0.3"
-				stroke="#18181b"
-				strokeWidth="1.15"
-			/>
-			<circle
-				cx="47.8"
-				cy="36.5"
-				r="3"
-				fill="#ccfbf1"
-				fillOpacity="0.3"
-				stroke="#18181b"
-				strokeWidth="1.15"
-			/>
-			<path
-				d="M43.8 36.4 Q44.3 35.9 44.8 36.4"
-				fill="none"
-				stroke="#18181b"
-				strokeWidth="1.15"
-				strokeLinecap="round"
-			/>
-			<line
-				x1="37.8"
-				y1="36"
-				x2="30.6"
-				y2="34.8"
-				stroke="#18181b"
-				strokeWidth="1.15"
-				strokeLinecap="round"
+		{/* Chibi Stanley head */}
+		<g transform="translate(41.5, 36.5)">
+			<ChibiStanleyHead
+				className="coding-head"
+				expression="focused"
+				glasses={true}
+				facing="right"
 			/>
 		</g>
 

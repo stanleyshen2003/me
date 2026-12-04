@@ -26,7 +26,6 @@ const Skills = () => {
 				<h2 id="homepage-skills-heading" className="skills-heading">
 					Skills
 				</h2>
-				<span className="skills-hint">Hover to play</span>
 			</div>
 
 			<div className="skills-grid">

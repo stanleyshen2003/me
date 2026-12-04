@@ -1,6 +1,6 @@
 .skill-anim-cello .cello-head {
 	transform-box: fill-box;
-	transform-origin: 50% 92%;
+	transform-origin: 50% 94%;
 }
 
 .skill-anim-cello .cello-torso {
@@ -65,13 +65,13 @@
 @keyframes celloHeadSway {
 	0%,
 	100% {
-		transform: rotate(0deg) translate3d(0, 0, 0);
+		transform: translate3d(0, 0, 0) rotate(0deg);
 	}
 	25% {
-		transform: rotate(5deg) translate3d(0.6px, 0.3px, 0);
+		transform: translate3d(0.6px, 0.3px, 0) rotate(4.5deg);
 	}
 	75% {
-		transform: rotate(-4.5deg) translate3d(-0.5px, 0.2px, 0);
+		transform: translate3d(-0.5px, 0.2px, 0) rotate(-4.2deg);
 	}
 }
 

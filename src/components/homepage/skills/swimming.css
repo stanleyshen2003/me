@@ -5,6 +5,11 @@
 	transform-origin: 55% 55%;
 }
 
+.skill-anim-swimming .swim-head {
+	transform-box: fill-box;
+	transform-origin: 40% 60%;
+}
+
 .skill-anim-swimming .swim-arm-front {
 	transform-box: fill-box;
 	transform-origin: 16% 50%;
@@ -69,6 +74,11 @@
 .skill-card:hover .skill-anim-swimming .swim-swimmer,
 .skill-card:focus-within .skill-anim-swimming .swim-swimmer {
 	animation: swim-body-bob 1.5s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-swimming .swim-head,
+.skill-card:focus-within .skill-anim-swimming .swim-head {
+	animation: swim-head-bob 1.5s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-swimming .swim-arm-front,
@@ -163,6 +173,19 @@
 	}
 	70% {
 		transform: translate(-1.5px, 2px) rotate(2deg);
+	}
+}
+
+@keyframes swim-head-bob {
+	0%,
+	100% {
+		transform: translate(0px, 0px) rotate(0deg);
+	}
+	35% {
+		transform: translate(0.5px, -0.8px) rotate(-4deg);
+	}
+	70% {
+		transform: translate(-0.3px, 0.5px) rotate(2.5deg);
 	}
 }
 

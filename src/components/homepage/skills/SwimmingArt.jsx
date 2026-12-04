@@ -1,5 +1,7 @@
 import React from "react";
 
+import ChibiStanleyHead from "./ChibiStanleyHead";
+
 import "./swimming.css";
 
 const SwimmingArt = () => (
@@ -21,12 +23,6 @@ const SwimmingArt = () => (
 			<linearGradient id="swim-wave-front-grad" x1="0" y1="0" x2="0" y2="1">
 				<stop offset="0%" stopColor="#5eead4" stopOpacity="0.88" />
 				<stop offset="100%" stopColor="#14b8a6" stopOpacity="0.84" />
-			</linearGradient>
-
-			<linearGradient id="swim-goggle-grad" x1="0" y1="0" x2="0" y2="1">
-				<stop offset="0%" stopColor="#e0f2fe" />
-				<stop offset="65%" stopColor="#bae6fd" />
-				<stop offset="100%" stopColor="#38bdf8" />
 			</linearGradient>
 		</defs>
 
@@ -167,118 +163,12 @@ const SwimmingArt = () => (
 					/>
 				</g>
 
-				{/* Soft round chibi head with teal swim cap & cyan goggles */}
-				<g className="swim-head">
-					<circle
-						cx="77"
-						cy="39.5"
-						r="12.5"
-						fill="#fff7ed"
-						stroke="#18181b"
-						strokeWidth="2.2"
-					/>
-
-					{/* Teal swim cap */}
-					<path
-						d="M 65.1 43.4 A 12.5 12.5 0 0 1 88.6 34.8 Q 76.5 34.2 65.1 43.4 Z"
-						fill="#0f766e"
-						stroke="#18181b"
-						strokeWidth="2.2"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-					/>
-					<path
-						d="M 70.8 31.8 Q 76.5 29.4 82.2 31.2"
-						fill="none"
-						stroke="#5eead4"
-						strokeWidth="1.6"
-						strokeLinecap="round"
-						opacity="0.75"
-					/>
-
-					{/* Goggle strap */}
-					<path
-						d="M 65.3 41.3 Q 68.8 40.9 72 40.5"
-						fill="none"
-						stroke="#18181b"
-						strokeWidth="2"
-						strokeLinecap="round"
-					/>
-
-					{/* Cyan-tinted swimming goggles */}
-					<path
-						d="M 79.4 40.3 Q 80.5 39.4 81.4 40.3"
-						fill="none"
-						stroke="#18181b"
-						strokeWidth="1.6"
-						strokeLinecap="round"
-					/>
-					<ellipse
-						cx="75.8"
-						cy="40.6"
-						rx="4"
-						ry="3.4"
-						fill="url(#swim-goggle-grad)"
-						stroke="#18181b"
-						strokeWidth="1.8"
-					/>
-					<ellipse
-						cx="84.4"
-						cy="40.5"
-						rx="3.5"
-						ry="3.3"
-						fill="url(#swim-goggle-grad)"
-						stroke="#18181b"
-						strokeWidth="1.8"
-					/>
-
-					{/* Lens specular glints */}
-					<path
-						d="M 73.6 39 L 74.9 38.2"
-						fill="none"
-						stroke="#ffffff"
-						strokeWidth="1.2"
-						strokeLinecap="round"
-						opacity="0.95"
-					/>
-					<path
-						d="M 82.6 38.9 L 83.7 38.2"
-						fill="none"
-						stroke="#ffffff"
-						strokeWidth="1.2"
-						strokeLinecap="round"
-						opacity="0.95"
-					/>
-
-					{/* Adorable dot eyes */}
-					<circle cx="76.3" cy="40.9" r="1.45" fill="#18181b" />
-					<circle cx="84.7" cy="40.8" r="1.45" fill="#18181b" />
-
-					{/* Soft rosy pink cheeks */}
-					<ellipse
-						cx="73.1"
-						cy="45.8"
-						rx="2.4"
-						ry="1.4"
-						fill="#fda4af"
-						opacity="0.75"
-					/>
-					<ellipse
-						cx="85.2"
-						cy="45.6"
-						rx="1.9"
-						ry="1.3"
-						fill="#fda4af"
-						opacity="0.75"
-					/>
-
-					{/* Cute tiny smile */}
-					<path
-						d="M 78.2 46.2 Q 80.4 48.2 82.6 46"
-						fill="none"
-						stroke="#18181b"
-						strokeWidth="1.75"
-						strokeLinecap="round"
+				{/* Cute chibi Stanley head with teal swim cap, peeking black bangs & goggles */}
+				<g transform="translate(77.5, 39.5) scale(1.04)">
+					<ChibiStanleyHead
+						swimCap
+						facing="right"
+						className="swim-head"
 					/>
 				</g>
 

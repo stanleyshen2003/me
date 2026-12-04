@@ -1,18 +1,30 @@
-.skill-anim-table-tennis .tt-player-body {
+.skill-anim-table-tennis .tt-stanley-body {
 	transform-box: fill-box;
-	transform-origin: 34% 98%;
+	transform-origin: 38% 98%;
 	will-change: transform;
 }
 
-.skill-anim-table-tennis .tt-head {
+.skill-anim-table-tennis .tt-stanley-head {
 	transform-box: fill-box;
-	transform-origin: 50% 96%;
+	transform-origin: 50% 92%;
 	will-change: transform;
 }
 
-.skill-anim-table-tennis .tt-paddle-arm {
+.skill-anim-table-tennis .tt-stanley-arm {
 	transform-box: fill-box;
-	transform-origin: 8% 82%;
+	transform-origin: 2% 83%;
+	will-change: transform;
+}
+
+.skill-anim-table-tennis .tt-dragon-body {
+	transform-box: fill-box;
+	transform-origin: 59% 98%;
+	will-change: transform;
+}
+
+.skill-anim-table-tennis .tt-dragon-arm {
+	transform-box: fill-box;
+	transform-origin: 98% 98%;
 	will-change: transform;
 }
 
@@ -35,7 +47,8 @@
 
 .skill-anim-table-tennis .tt-bounce-right,
 .skill-anim-table-tennis .tt-bounce-left,
-.skill-anim-table-tennis .tt-hit-spark {
+.skill-anim-table-tennis .tt-hit-spark-left,
+.skill-anim-table-tennis .tt-hit-spark-right {
 	transform-box: fill-box;
 	transform-origin: center;
 	opacity: 0;
@@ -43,268 +56,317 @@
 }
 
 /* Hover & focus-within triggers */
-.skill-card:hover .skill-anim-table-tennis .tt-player-body,
-.skill-card:focus-within .skill-anim-table-tennis .tt-player-body {
-	animation: tt-body-lean 1.5s ease-in-out infinite;
+.skill-card:hover .skill-anim-table-tennis .tt-stanley-body,
+.skill-card:focus-within .skill-anim-table-tennis .tt-stanley-body {
+	animation: tt-stanley-lean 1.6s ease-in-out infinite;
 }
 
-.skill-card:hover .skill-anim-table-tennis .tt-head,
-.skill-card:focus-within .skill-anim-table-tennis .tt-head {
-	animation: tt-head-track 1.5s ease-in-out infinite;
+.skill-card:hover .skill-anim-table-tennis .tt-stanley-head,
+.skill-card:focus-within .skill-anim-table-tennis .tt-stanley-head {
+	animation: tt-stanley-head-track 1.6s ease-in-out infinite;
 }
 
-.skill-card:hover .skill-anim-table-tennis .tt-paddle-arm,
-.skill-card:focus-within .skill-anim-table-tennis .tt-paddle-arm {
-	animation: tt-paddle-flick 1.5s ease-in-out infinite;
+.skill-card:hover .skill-anim-table-tennis .tt-stanley-arm,
+.skill-card:focus-within .skill-anim-table-tennis .tt-stanley-arm {
+	animation: tt-stanley-swing 1.6s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-table-tennis .tt-dragon-body,
+.skill-card:focus-within .skill-anim-table-tennis .tt-dragon-body {
+	animation: tt-dragon-lean 1.6s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-table-tennis .tt-dragon-arm,
+.skill-card:focus-within .skill-anim-table-tennis .tt-dragon-arm {
+	animation: tt-dragon-swing 1.6s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-table-tennis .tt-ball-x,
 .skill-card:focus-within .skill-anim-table-tennis .tt-ball-x {
-	animation: tt-ball-rally-x 1.5s linear infinite;
+	animation: tt-ball-rally-x 1.6s linear infinite;
 }
 
 .skill-card:hover .skill-anim-table-tennis .tt-ball-y,
 .skill-card:focus-within .skill-anim-table-tennis .tt-ball-y {
-	animation: tt-ball-rally-y 1.5s linear infinite;
+	animation: tt-ball-rally-y 1.6s linear infinite;
 }
 
 .skill-card:hover .skill-anim-table-tennis .tt-ball-shape,
 .skill-card:focus-within .skill-anim-table-tennis .tt-ball-shape {
-	animation: tt-ball-squash 1.5s linear infinite;
+	animation: tt-ball-squash 1.6s linear infinite;
 }
 
 .skill-card:hover .skill-anim-table-tennis .tt-ball-shadow,
 .skill-card:focus-within .skill-anim-table-tennis .tt-ball-shadow {
-	animation: tt-shadow-track 1.5s linear infinite;
+	animation: tt-shadow-track 1.6s linear infinite;
 }
 
 .skill-card:hover .skill-anim-table-tennis .tt-bounce-right,
 .skill-card:focus-within .skill-anim-table-tennis .tt-bounce-right {
-	animation: tt-ring-right 1.5s ease-out infinite;
+	animation: tt-ring-right 1.6s ease-out infinite;
 }
 
 .skill-card:hover .skill-anim-table-tennis .tt-bounce-left,
 .skill-card:focus-within .skill-anim-table-tennis .tt-bounce-left {
-	animation: tt-ring-left 1.5s ease-out infinite;
+	animation: tt-ring-left 1.6s ease-out infinite;
 }
 
-.skill-card:hover .skill-anim-table-tennis .tt-hit-spark,
-.skill-card:focus-within .skill-anim-table-tennis .tt-hit-spark {
-	animation: tt-spark-pop 1.5s ease-out infinite;
+.skill-card:hover .skill-anim-table-tennis .tt-hit-spark-left,
+.skill-card:focus-within .skill-anim-table-tennis .tt-hit-spark-left {
+	animation: tt-spark-left 1.6s ease-out infinite;
 }
 
-/* Player rhythmic lean */
-@keyframes tt-body-lean {
+.skill-card:hover .skill-anim-table-tennis .tt-hit-spark-right,
+.skill-card:focus-within .skill-anim-table-tennis .tt-hit-spark-right {
+	animation: tt-spark-right 1.6s ease-out infinite;
+}
+
+/* Chibi Stanley rhythmic lean (swings at ~0-12%) */
+@keyframes tt-stanley-lean {
 	0% {
-		transform: translateY(-0.5px) rotate(3deg);
+		transform: translateY(-0.6px) rotate(4deg);
 	}
-	24% {
-		transform: translateY(0.8px) rotate(-1.5deg);
-	}
-	48% {
-		transform: translateY(-0.4px) rotate(1.5deg);
-	}
-	75% {
-		transform: translateY(1.2px) rotate(-6deg);
-	}
-	91% {
+	10% {
 		transform: translateY(-1px) rotate(6deg);
 	}
-	100% {
-		transform: translateY(-0.5px) rotate(3deg);
-	}
-}
-
-/* Subtle head tracking across the table */
-@keyframes tt-head-track {
-	0% {
-		transform: rotate(1deg);
-	}
 	28% {
-		transform: rotate(3.5deg);
+		transform: translateY(0.4px) rotate(0deg);
 	}
 	55% {
-		transform: rotate(-1.5deg);
+		transform: translateY(0.6px) rotate(-1.5deg);
 	}
-	78% {
+	86% {
+		transform: translateY(1px) rotate(-5.5deg);
+	}
+	100% {
+		transform: translateY(-0.6px) rotate(4deg);
+	}
+}
+
+/* Subtle Stanley head tracking across the table */
+@keyframes tt-stanley-head-track {
+	0% {
+		transform: rotate(2deg);
+	}
+	25% {
+		transform: rotate(4deg);
+	}
+	52% {
+		transform: rotate(1.5deg);
+	}
+	82% {
 		transform: rotate(-3deg);
 	}
-	92% {
-		transform: rotate(2.5deg);
-	}
 	100% {
-		transform: rotate(1deg);
+		transform: rotate(2deg);
 	}
 }
 
-/* Crisp paddle wind-up and forehand flick */
-@keyframes tt-paddle-flick {
+/* Stanley forehand swing (~0-12%) and wind-up (~80-94%) */
+@keyframes tt-stanley-swing {
 	0% {
-		transform: rotate(8deg);
+		transform: rotate(10deg);
 	}
-	24% {
-		transform: rotate(-4deg);
+	8% {
+		transform: rotate(20deg);
 	}
-	48% {
-		transform: rotate(3deg);
+	22% {
+		transform: rotate(2deg);
 	}
-	74% {
+	50% {
+		transform: rotate(-2deg);
+	}
+	80% {
+		transform: rotate(-18deg);
+	}
+	93% {
 		transform: rotate(-22deg);
 	}
-	91% {
-		transform: rotate(16deg);
-	}
 	100% {
-		transform: rotate(8deg);
+		transform: rotate(10deg);
 	}
 }
 
-/* Ball horizontal rally motion (rest center: x=65) */
+/* Mini Nailong energetic lean & return hop (~48-60%) */
+@keyframes tt-dragon-lean {
+	0% {
+		transform: translateY(0px) rotate(0deg);
+	}
+	24% {
+		transform: translateY(0.5px) rotate(1.5deg);
+	}
+	42% {
+		transform: translateY(1.2px) rotate(5.5deg);
+	}
+	50% {
+		transform: translateY(-1.4px) rotate(-4.5deg);
+	}
+	58% {
+		transform: translateY(-1.8px) rotate(-6deg);
+	}
+	74% {
+		transform: translateY(0.6px) rotate(0.5deg);
+	}
+	100% {
+		transform: translateY(0px) rotate(0deg);
+	}
+}
+
+/* Mini Nailong paddle wind-up and return swing (~48-60%) */
+@keyframes tt-dragon-swing {
+	0% {
+		transform: rotate(2deg);
+	}
+	26% {
+		transform: rotate(12deg);
+	}
+	42% {
+		transform: rotate(22deg);
+	}
+	50% {
+		transform: rotate(-12deg);
+	}
+	58% {
+		transform: rotate(-22deg);
+	}
+	74% {
+		transform: rotate(-2deg);
+	}
+	100% {
+		transform: rotate(2deg);
+	}
+}
+
+/* Ball horizontal rally motion (rest center: x=60) */
 @keyframes tt-ball-rally-x {
 	0% {
-		transform: translateX(0px);
+		transform: translateX(-22px);
 		animation-timing-function: linear;
 	}
-	11% {
+	18% {
+		transform: translateX(-2px);
+		animation-timing-function: linear;
+	}
+	34% {
 		transform: translateX(13px);
 		animation-timing-function: linear;
 	}
-	28% {
-		transform: translateX(31px);
-		animation-timing-function: cubic-bezier(0.2, 0.55, 0.4, 1);
-	}
-	44% {
-		transform: translateX(43px);
-		animation-timing-function: cubic-bezier(0.35, 0.05, 0.55, 0.95);
-	}
-	60% {
-		transform: translateX(18px);
+	50% {
+		transform: translateX(22px);
 		animation-timing-function: linear;
 	}
-	77% {
-		transform: translateX(-1px);
-		animation-timing-function: cubic-bezier(0.2, 0.55, 0.45, 1);
+	68% {
+		transform: translateX(2px);
+		animation-timing-function: linear;
 	}
-	91% {
-		transform: translateX(-11px);
-		animation-timing-function: cubic-bezier(0.25, 0.1, 0.5, 1);
+	84% {
+		transform: translateX(-13px);
+		animation-timing-function: linear;
 	}
 	100% {
-		transform: translateX(0px);
+		transform: translateX(-22px);
 	}
 }
 
-/* Ball vertical parabolic arcs (rest center: y=32) */
+/* Ball vertical parabolic arcs (rest center: y=34) */
 @keyframes tt-ball-rally-y {
 	0% {
-		transform: translateY(0px);
-		animation-timing-function: cubic-bezier(0.25, 0.65, 0.5, 1);
+		transform: translateY(13.5px);
+		animation-timing-function: cubic-bezier(0.22, 0.65, 0.42, 1);
 	}
-	11% {
+	18% {
 		transform: translateY(-6px);
-		animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.42);
+		animation-timing-function: cubic-bezier(0.55, 0.05, 0.82, 0.45);
 	}
-	28% {
+	34% {
 		transform: translateY(24px);
-		animation-timing-function: cubic-bezier(0.18, 0.74, 0.42, 1);
+		animation-timing-function: cubic-bezier(0.2, 0.72, 0.42, 1);
 	}
-	44% {
-		transform: translateY(6px);
-		animation-timing-function: cubic-bezier(0.22, 0.68, 0.45, 1);
+	50% {
+		transform: translateY(14.5px);
+		animation-timing-function: cubic-bezier(0.22, 0.65, 0.42, 1);
 	}
-	60% {
-		transform: translateY(-8px);
-		animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.42);
+	68% {
+		transform: translateY(-7px);
+		animation-timing-function: cubic-bezier(0.55, 0.05, 0.82, 0.45);
 	}
-	77% {
+	84% {
 		transform: translateY(24px);
-		animation-timing-function: cubic-bezier(0.18, 0.74, 0.45, 1);
-	}
-	91% {
-		transform: translateY(12px);
-		animation-timing-function: cubic-bezier(0.25, 0.45, 0.45, 0.85);
+		animation-timing-function: cubic-bezier(0.2, 0.72, 0.42, 1);
 	}
 	100% {
-		transform: translateY(0px);
+		transform: translateY(13.5px);
 	}
 }
 
-/* Playful squash-and-stretch on bounces and strikes */
+/* Playful squash-and-stretch on bounces and paddle strikes */
 @keyframes tt-ball-squash {
 	0%,
-	25%,
-	34%,
-	41%,
-	49%,
-	74%,
-	83%,
-	88%,
-	96%,
 	100% {
+		transform: scale(0.84, 1.16);
+	}
+	6%,
+	31%,
+	39%,
+	47%,
+	56%,
+	81%,
+	89%,
+	97% {
 		transform: scale(1, 1);
 	}
-	28% {
-		transform: scale(1.2, 0.8);
+	34% {
+		transform: scale(1.22, 0.78);
 	}
-	44% {
-		transform: scale(0.88, 1.14);
-	}
-	77% {
-		transform: scale(1.2, 0.8);
-	}
-	91% {
+	50% {
 		transform: scale(0.84, 1.16);
+	}
+	84% {
+		transform: scale(1.22, 0.78);
 	}
 }
 
 /* Grounded ball shadow moving along the table surface */
 @keyframes tt-shadow-track {
-	0% {
-		transform: translateX(0px) scale(0.85);
-		opacity: 0.28;
+	0%,
+	100% {
+		transform: translateX(-21px) scale(0.55);
+		opacity: 0.08;
 	}
-	11% {
-		transform: translateX(13px) scale(0.62);
+	18% {
+		transform: translateX(-2px) scale(0.62);
 		opacity: 0.16;
 	}
-	28% {
-		transform: translateX(31px) scale(1.18);
-		opacity: 0.46;
+	34% {
+		transform: translateX(13px) scale(1.2);
+		opacity: 0.48;
 	}
-	44% {
-		transform: translateX(41px) scale(0.6);
-		opacity: 0.14;
+	50% {
+		transform: translateX(21px) scale(0.55);
+		opacity: 0.08;
 	}
-	60% {
-		transform: translateX(18px) scale(0.58);
-		opacity: 0.15;
+	68% {
+		transform: translateX(2px) scale(0.62);
+		opacity: 0.16;
 	}
-	77% {
-		transform: translateX(-1px) scale(1.18);
-		opacity: 0.46;
-	}
-	91% {
-		transform: translateX(-11px) scale(0.75);
-		opacity: 0.2;
-	}
-	100% {
-		transform: translateX(0px) scale(0.85);
-		opacity: 0.28;
+	84% {
+		transform: translateX(-13px) scale(1.2);
+		opacity: 0.48;
 	}
 }
 
-/* Crisp bounce ring on the right table surface */
+/* Crisp bounce ring on Nailong's half of the table (34%) */
 @keyframes tt-ring-right {
 	0%,
-	27% {
+	32% {
 		opacity: 0;
 		transform: scale(0.25);
 	}
-	29% {
+	35% {
 		opacity: 0.95;
-		transform: scale(0.55);
+		transform: scale(0.6);
 	}
-	47% {
+	52% {
 		opacity: 0;
 		transform: scale(1.45);
 	}
@@ -314,39 +376,57 @@
 	}
 }
 
-/* Crisp bounce ring on the left table surface */
+/* Crisp bounce ring on Stanley's half of the table (84%) */
 @keyframes tt-ring-left {
 	0%,
-	76% {
+	82% {
 		opacity: 0;
 		transform: scale(0.25);
 	}
-	78% {
+	85% {
 		opacity: 0.95;
-		transform: scale(0.55);
+		transform: scale(0.6);
 	}
-	96% {
-		opacity: 0;
-		transform: scale(1.45);
-	}
+	99%,
 	100% {
 		opacity: 0;
 		transform: scale(1.45);
 	}
 }
 
-/* Crisp paddle-hit spark lines */
-@keyframes tt-spark-pop {
+/* Crisp paddle-hit spark lines for Stanley (0-12%) */
+@keyframes tt-spark-left {
 	0%,
-	89% {
+	100% {
+		opacity: 0.9;
+		transform: scale(0.9);
+	}
+	4% {
+		opacity: 1;
+		transform: scale(1.1);
+	}
+	13% {
 		opacity: 0;
-		transform: scale(0.4);
+		transform: scale(1.35);
 	}
-	92% {
-		opacity: 0.95;
-		transform: scale(1.05);
+	97% {
+		opacity: 0;
+		transform: scale(0.45);
 	}
-	99%,
+}
+
+/* Crisp paddle-hit spark lines for Nailong (50-62%) */
+@keyframes tt-spark-right {
+	0%,
+	48% {
+		opacity: 0;
+		transform: scale(0.45);
+	}
+	52% {
+		opacity: 1;
+		transform: scale(1.1);
+	}
+	62%,
 	100% {
 		opacity: 0;
 		transform: scale(1.35);
@@ -354,26 +434,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.skill-card:hover .skill-anim-table-tennis .tt-player-body,
-	.skill-card:focus-within .skill-anim-table-tennis .tt-player-body,
-	.skill-card:hover .skill-anim-table-tennis .tt-head,
-	.skill-card:focus-within .skill-anim-table-tennis .tt-head,
-	.skill-card:hover .skill-anim-table-tennis .tt-paddle-arm,
-	.skill-card:focus-within .skill-anim-table-tennis .tt-paddle-arm,
-	.skill-card:hover .skill-anim-table-tennis .tt-ball-x,
-	.skill-card:focus-within .skill-anim-table-tennis .tt-ball-x,
-	.skill-card:hover .skill-anim-table-tennis .tt-ball-y,
-	.skill-card:focus-within .skill-anim-table-tennis .tt-ball-y,
-	.skill-card:hover .skill-anim-table-tennis .tt-ball-shape,
-	.skill-card:focus-within .skill-anim-table-tennis .tt-ball-shape,
-	.skill-card:hover .skill-anim-table-tennis .tt-ball-shadow,
-	.skill-card:focus-within .skill-anim-table-tennis .tt-ball-shadow,
-	.skill-card:hover .skill-anim-table-tennis .tt-bounce-right,
-	.skill-card:focus-within .skill-anim-table-tennis .tt-bounce-right,
-	.skill-card:hover .skill-anim-table-tennis .tt-bounce-left,
-	.skill-card:focus-within .skill-anim-table-tennis .tt-bounce-left,
-	.skill-card:hover .skill-anim-table-tennis .tt-hit-spark,
-	.skill-card:focus-within .skill-anim-table-tennis .tt-hit-spark {
+	.skill-card:hover .skill-anim-table-tennis *,
+	.skill-card:focus-within .skill-anim-table-tennis * {
 		animation: none !important;
 	}
 }

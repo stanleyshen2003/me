@@ -1,276 +1,423 @@
-/* Badminton skill hover/focus animations (canonical Chibi Bean style) */
+/* Badminton skill hover/focus rally animations (Chibi Stanley vs Mini Nailong) */
 
-.skill-anim-badminton .badminton-player {
+.skill-anim-badminton .badminton-stanley {
 	transform-box: fill-box;
-	transform-origin: 30% 100%;
+	transform-origin: 42% 100%;
 }
 
-.skill-anim-badminton .badminton-shadow {
+.skill-anim-badminton .badminton-dragon {
+	transform-box: fill-box;
+	transform-origin: 58% 100%;
+}
+
+.skill-anim-badminton .badminton-shadow-stanley,
+.skill-anim-badminton .badminton-shadow-dragon {
 	transform-box: fill-box;
 	transform-origin: center;
 }
 
-.skill-anim-badminton .badminton-racket-arm {
-	transform-box: fill-box;
-	transform-origin: 7% 93%;
-}
-
-.skill-anim-badminton .badminton-arm-back {
-	transform-box: fill-box;
-	transform-origin: 90% 25%;
+.skill-anim-badminton .badminton-stanley-arm,
+.skill-anim-badminton .badminton-stanley-backarm,
+.skill-anim-badminton .badminton-dragon-arm {
+	transform-box: view-box;
+	transform-origin: 0px 0px;
 }
 
 .skill-anim-badminton .badminton-shuttle {
 	transform-box: fill-box;
 	transform-origin: center;
-	transform: rotate(-18deg);
+	transform: rotate(-12deg);
 }
 
-.skill-anim-badminton .badminton-swoosh,
-.skill-anim-badminton .badminton-sparkle,
-.skill-anim-badminton .badminton-trail,
-.skill-anim-badminton .badminton-bounce-pop {
+.skill-anim-badminton .badminton-swoosh-left,
+.skill-anim-badminton .badminton-swoosh-right,
+.skill-anim-badminton .badminton-sparkle-left,
+.skill-anim-badminton .badminton-sparkle-right,
+.skill-anim-badminton .badminton-trail-right,
+.skill-anim-badminton .badminton-trail-left {
 	transform-box: fill-box;
 	transform-origin: center;
 	opacity: 0;
 }
 
-/* Hover / focus-within active animations */
+/* Hover / focus-within synchronized counter-phase rally */
 
-.skill-card:hover .skill-anim-badminton .badminton-player,
-.skill-card:focus-within .skill-anim-badminton .badminton-player {
-	animation: badminton-player-jump 1.6s ease-in-out infinite;
+.skill-card:hover .skill-anim-badminton .badminton-stanley,
+.skill-card:focus-within .skill-anim-badminton .badminton-stanley {
+	animation: badminton-stanley-hop 1.8s ease-in-out infinite;
 }
 
-.skill-card:hover .skill-anim-badminton .badminton-shadow,
-.skill-card:focus-within .skill-anim-badminton .badminton-shadow {
-	animation: badminton-shadow-pulse 1.6s ease-in-out infinite;
+.skill-card:hover .skill-anim-badminton .badminton-shadow-stanley,
+.skill-card:focus-within .skill-anim-badminton .badminton-shadow-stanley {
+	animation: badminton-shadow-stanley-pulse 1.8s ease-in-out infinite;
 }
 
-.skill-card:hover .skill-anim-badminton .badminton-racket-arm,
-.skill-card:focus-within .skill-anim-badminton .badminton-racket-arm {
-	animation: badminton-racket-swing 1.6s ease-in-out infinite;
+.skill-card:hover .skill-anim-badminton .badminton-stanley-arm,
+.skill-card:focus-within .skill-anim-badminton .badminton-stanley-arm {
+	animation: badminton-stanley-swing 1.8s ease-in-out infinite;
 }
 
-.skill-card:hover .skill-anim-badminton .badminton-arm-back,
-.skill-card:focus-within .skill-anim-badminton .badminton-arm-back {
-	animation: badminton-back-arm-balance 1.6s ease-in-out infinite;
+.skill-card:hover .skill-anim-badminton .badminton-stanley-backarm,
+.skill-card:focus-within .skill-anim-badminton .badminton-stanley-backarm {
+	animation: badminton-stanley-balance 1.8s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-badminton .badminton-dragon,
+.skill-card:focus-within .skill-anim-badminton .badminton-dragon {
+	animation: badminton-dragon-hop 1.8s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-badminton .badminton-shadow-dragon,
+.skill-card:focus-within .skill-anim-badminton .badminton-shadow-dragon {
+	animation: badminton-shadow-dragon-pulse 1.8s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-badminton .badminton-dragon-arm,
+.skill-card:focus-within .skill-anim-badminton .badminton-dragon-arm {
+	animation: badminton-dragon-swing 1.8s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-shuttle,
 .skill-card:focus-within .skill-anim-badminton .badminton-shuttle {
-	animation: badminton-shuttle-rally 1.6s ease-in-out infinite;
+	animation: badminton-shuttle-rally 1.8s linear infinite;
 }
 
-.skill-card:hover .skill-anim-badminton .badminton-swoosh,
-.skill-card:focus-within .skill-anim-badminton .badminton-swoosh {
-	animation: badminton-swoosh-flash 1.6s ease-out infinite;
+.skill-card:hover .skill-anim-badminton .badminton-swoosh-left,
+.skill-card:focus-within .skill-anim-badminton .badminton-swoosh-left {
+	animation: badminton-swoosh-left-flash 1.8s ease-out infinite;
 }
 
-.skill-card:hover .skill-anim-badminton .badminton-sparkle,
-.skill-card:focus-within .skill-anim-badminton .badminton-sparkle {
-	animation: badminton-sparkle-pop 1.6s ease-out infinite;
+.skill-card:hover .skill-anim-badminton .badminton-swoosh-right,
+.skill-card:focus-within .skill-anim-badminton .badminton-swoosh-right {
+	animation: badminton-swoosh-right-flash 1.8s ease-out infinite;
 }
 
-.skill-card:hover .skill-anim-badminton .badminton-trail,
-.skill-card:focus-within .skill-anim-badminton .badminton-trail {
-	animation: badminton-trail-glide 1.6s ease-in-out infinite;
+.skill-card:hover .skill-anim-badminton .badminton-sparkle-left,
+.skill-card:focus-within .skill-anim-badminton .badminton-sparkle-left {
+	animation: badminton-sparkle-left-pop 1.8s ease-out infinite;
 }
 
-.skill-card:hover .skill-anim-badminton .badminton-bounce-pop,
-.skill-card:focus-within .skill-anim-badminton .badminton-bounce-pop {
-	animation: badminton-bounce-flash 1.6s ease-out infinite;
+.skill-card:hover .skill-anim-badminton .badminton-sparkle-right,
+.skill-card:focus-within .skill-anim-badminton .badminton-sparkle-right {
+	animation: badminton-sparkle-right-pop 1.8s ease-out infinite;
+}
+
+.skill-card:hover .skill-anim-badminton .badminton-trail-right,
+.skill-card:focus-within .skill-anim-badminton .badminton-trail-right {
+	animation: badminton-trail-right-glide 1.8s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-badminton .badminton-trail-left,
+.skill-card:focus-within .skill-anim-badminton .badminton-trail-left {
+	animation: badminton-trail-left-glide 1.8s ease-in-out infinite;
 }
 
 /* Keyframes (GPU-friendly transform & opacity only) */
 
-@keyframes badminton-player-jump {
+@keyframes badminton-stanley-hop {
 	0%,
 	100% {
+		transform: translateY(-2.4px) scaleX(0.98) scaleY(1.03) rotate(1deg);
+	}
+	6% {
+		transform: translateY(-5.5px) scaleX(0.95) scaleY(1.06) rotate(2.5deg);
+	}
+	15% {
+		transform: translateY(1px) scaleX(1.04) scaleY(0.95) rotate(-0.8deg);
+	}
+	25% {
 		transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg);
 	}
-	14% {
-		transform: translateY(1.4px) scaleX(1.04) scaleY(0.95) rotate(-2deg);
+	52% {
+		transform: translateY(0.8px) scaleX(1.02) scaleY(0.98) rotate(-0.8deg);
 	}
-	29% {
-		transform: translateY(-6.5px) scaleX(0.96) scaleY(1.05) rotate(2.5deg);
-	}
-	46% {
-		transform: translateY(1px) scaleX(1.03) scaleY(0.96) rotate(-0.5deg);
-	}
-	58% {
+	72% {
 		transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg);
+	}
+	93% {
+		transform: translateY(1.5px) scaleX(1.05) scaleY(0.94) rotate(-2deg);
 	}
 }
 
-@keyframes badminton-shadow-pulse {
+@keyframes badminton-shadow-stanley-pulse {
 	0%,
 	100% {
+		transform: scaleX(0.86);
+		opacity: 0.78;
+	}
+	6% {
+		transform: scaleX(0.7);
+		opacity: 0.55;
+	}
+	15% {
+		transform: scaleX(1.06);
+		opacity: 0.96;
+	}
+	25%,
+	72% {
 		transform: scaleX(1);
 		opacity: 1;
 	}
-	14% {
+	93% {
 		transform: scaleX(1.08);
 		opacity: 1;
 	}
-	29% {
-		transform: scaleX(0.72);
-		opacity: 0.55;
+}
+
+@keyframes badminton-stanley-swing {
+	0%,
+	100% {
+		transform: rotate(-14deg);
 	}
-	46% {
-		transform: scaleX(1.05);
-		opacity: 0.95;
+	6% {
+		transform: rotate(3deg);
 	}
-	58% {
+	13% {
+		transform: rotate(24deg);
+	}
+	28% {
+		transform: rotate(2deg);
+	}
+	54% {
+		transform: rotate(-4deg);
+	}
+	82% {
+		transform: rotate(-10deg);
+	}
+	93% {
+		transform: rotate(-28deg);
+	}
+}
+
+@keyframes badminton-stanley-balance {
+	0%,
+	100% {
+		transform: rotate(-4deg);
+	}
+	8% {
+		transform: rotate(14deg);
+	}
+	28%,
+	78% {
+		transform: rotate(0deg);
+	}
+	93% {
+		transform: rotate(-12deg);
+	}
+}
+
+@keyframes badminton-dragon-hop {
+	0%,
+	100% {
+		transform: translateY(0.8px) scaleX(1.02) scaleY(0.98) rotate(0.8deg);
+	}
+	24% {
+		transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg);
+	}
+	44% {
+		transform: translateY(1.5px) scaleX(1.05) scaleY(0.94) rotate(2deg);
+	}
+	52% {
+		transform: translateY(-5.5px) scaleX(0.95) scaleY(1.06) rotate(-2.5deg);
+	}
+	61% {
+		transform: translateY(1px) scaleX(1.04) scaleY(0.95) rotate(0.8deg);
+	}
+	72% {
+		transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg);
+	}
+}
+
+@keyframes badminton-shadow-dragon-pulse {
+	0%,
+	100% {
+		transform: scaleX(1.02);
+		opacity: 1;
+	}
+	24%,
+	72% {
 		transform: scaleX(1);
 		opacity: 1;
 	}
-}
-
-@keyframes badminton-racket-swing {
-	0%,
-	100% {
-		transform: rotate(0deg);
-	}
-	16% {
-		transform: rotate(-42deg);
-	}
-	27% {
-		transform: rotate(8deg);
-	}
-	34% {
-		transform: rotate(22deg);
-	}
-	52% {
-		transform: rotate(4deg);
-	}
-	64% {
-		transform: rotate(0deg);
-	}
-}
-
-@keyframes badminton-back-arm-balance {
-	0%,
-	100% {
-		transform: rotate(0deg);
-	}
-	16% {
-		transform: rotate(-10deg);
-	}
-	29% {
-		transform: rotate(16deg);
-	}
-	52% {
-		transform: rotate(0deg);
-	}
-}
-
-@keyframes badminton-shuttle-rally {
-	0% {
-		transform: translate(0px, 0px) rotate(-18deg);
-	}
-	14% {
-		transform: translate(-5px, -1px) rotate(-24deg);
-	}
-	26% {
-		transform: translate(-8.5px, -3.5px) rotate(-24deg);
-	}
-	33% {
-		transform: translate(-1px, -11px) rotate(148deg);
-	}
-	46% {
-		transform: translate(13px, -16.5px) rotate(180deg);
-	}
-	60% {
-		transform: translate(29px, -1.5px) rotate(214deg);
-	}
-	68% {
-		transform: translate(26px, -7.5px) rotate(382deg);
-	}
-	82% {
-		transform: translate(12px, -13px) rotate(360deg);
-	}
-	100% {
-		transform: translate(0px, 0px) rotate(342deg);
-	}
-}
-
-@keyframes badminton-swoosh-flash {
-	0%,
-	19% {
-		transform: rotate(-16deg) scale(0.85);
-		opacity: 0;
-	}
-	26% {
-		transform: rotate(0deg) scale(1.04);
-		opacity: 0.9;
-	}
-	38% {
-		transform: rotate(8deg) scale(1.08);
-		opacity: 0;
-	}
-	100% {
-		transform: rotate(8deg) scale(1.08);
-		opacity: 0;
-	}
-}
-
-@keyframes badminton-sparkle-pop {
-	0%,
-	24% {
-		transform: scale(0.4) rotate(-20deg);
-		opacity: 0;
-	}
-	29% {
-		transform: scale(1.16) rotate(6deg);
+	44% {
+		transform: scaleX(1.08);
 		opacity: 1;
 	}
-	42% {
-		transform: scale(0.85) rotate(22deg);
+	52% {
+		transform: scaleX(0.7);
+		opacity: 0.55;
+	}
+	61% {
+		transform: scaleX(1.06);
+		opacity: 0.96;
+	}
+}
+
+@keyframes badminton-dragon-swing {
+	0%,
+	100% {
+		transform: rotate(4deg);
+	}
+	32% {
+		transform: rotate(10deg);
+	}
+	44% {
+		transform: rotate(26deg);
+	}
+	52% {
+		transform: rotate(-2deg);
+	}
+	59% {
+		transform: rotate(-24deg);
+	}
+	74% {
+		transform: rotate(-2deg);
+	}
+}
+
+/* Shuttlecock rests at (60, 20); Stanley hits at (36.5, 33.5), Nailong hits at (81.8, 35) */
+@keyframes badminton-shuttle-rally {
+	0% {
+		transform: translate(-23.5px, 13.5px) rotate(146deg) scale(1, 1);
+	}
+	5% {
+		transform: translate(-23.5px, 13.5px) rotate(146deg) scale(0.9, 1.08);
+	}
+	9% {
+		transform: translate(-20px, 7.5px) rotate(-38deg) scale(1, 1);
+	}
+	18% {
+		transform: translate(-11.5px, -1.5px) rotate(-24deg) scale(1, 1);
+	}
+	29% {
+		transform: translate(-0.5px, -6.5px) rotate(0deg) scale(1, 1);
+	}
+	40% {
+		transform: translate(10.8px, -0.8px) rotate(26deg) scale(1, 1);
+	}
+	50% {
+		transform: translate(21.8px, 15px) rotate(38deg) scale(1, 1);
+	}
+	52% {
+		transform: translate(21.8px, 15px) rotate(38deg) scale(0.9, 1.08);
+	}
+	56% {
+		transform: translate(18.5px, 8.5px) rotate(218deg) scale(1, 1);
+	}
+	65% {
+		transform: translate(10.2px, 0px) rotate(204deg) scale(1, 1);
+	}
+	76% {
+		transform: translate(-0.5px, -5px) rotate(180deg) scale(1, 1);
+	}
+	87% {
+		transform: translate(-12px, 0.5px) rotate(154deg) scale(1, 1);
+	}
+	96% {
+		transform: translate(-22px, 12px) rotate(146deg) scale(1, 1);
+	}
+	100% {
+		transform: translate(-23.5px, 13.5px) rotate(146deg) scale(1, 1);
+	}
+}
+
+@keyframes badminton-swoosh-left-flash {
+	0% {
+		transform: rotate(-14deg) scale(0.85);
 		opacity: 0;
 	}
+	6% {
+		transform: rotate(0deg) scale(1.05);
+		opacity: 0.9;
+	}
+	15%,
+	100% {
+		transform: rotate(10deg) scale(1.08);
+		opacity: 0;
+	}
+}
+
+@keyframes badminton-swoosh-right-flash {
+	0%,
+	46% {
+		transform: rotate(14deg) scale(0.85);
+		opacity: 0;
+	}
+	52% {
+		transform: rotate(0deg) scale(1.05);
+		opacity: 0.9;
+	}
+	61%,
+	100% {
+		transform: rotate(-10deg) scale(1.08);
+		opacity: 0;
+	}
+}
+
+@keyframes badminton-sparkle-left-pop {
+	0%,
+	3% {
+		transform: scale(0.4) rotate(-18deg);
+		opacity: 0;
+	}
+	7% {
+		transform: scale(1.15) rotate(8deg);
+		opacity: 1;
+	}
+	17%,
 	100% {
 		transform: scale(0.85) rotate(22deg);
 		opacity: 0;
 	}
 }
 
-@keyframes badminton-trail-glide {
+@keyframes badminton-sparkle-right-pop {
 	0%,
-	31% {
+	49% {
+		transform: scale(0.4) rotate(18deg);
+		opacity: 0;
+	}
+	53% {
+		transform: scale(1.15) rotate(-8deg);
+		opacity: 1;
+	}
+	63%,
+	100% {
+		transform: scale(0.85) rotate(-22deg);
+		opacity: 0;
+	}
+}
+
+@keyframes badminton-trail-right-glide {
+	0%,
+	10% {
 		transform: translateX(-4px);
 		opacity: 0;
 	}
-	44% {
+	26% {
 		transform: translateX(0px);
-		opacity: 0.85;
+		opacity: 0.8;
 	}
-	60% {
-		transform: translateX(4px);
-		opacity: 0;
-	}
+	45%,
 	100% {
 		transform: translateX(4px);
 		opacity: 0;
 	}
 }
 
-@keyframes badminton-bounce-flash {
+@keyframes badminton-trail-left-glide {
 	0%,
 	57% {
-		transform: scale(0.5);
+		transform: translateX(4px);
 		opacity: 0;
 	}
-	63% {
-		transform: scale(1.1);
-		opacity: 0.95;
+	74% {
+		transform: translateX(0px);
+		opacity: 0.8;
 	}
-	75% {
-		transform: scale(0.85);
-		opacity: 0;
-	}
+	92%,
 	100% {
-		transform: scale(0.85);
+		transform: translateX(-4px);
 		opacity: 0;
 	}
 }

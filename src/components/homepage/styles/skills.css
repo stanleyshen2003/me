@@ -19,12 +19,6 @@
 	margin: 0;
 }
 
-.skills-hint {
-	font-size: 13px;
-	font-weight: 500;
-	color: var(--tertiary-color);
-}
-
 .skills-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));

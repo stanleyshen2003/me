@@ -1,5 +1,7 @@
 import React from "react";
 
+import ChibiStanleyHead from "./ChibiStanleyHead";
+
 import "./cello.css";
 
 const CelloArt = () => (
@@ -120,53 +122,13 @@ const CelloArt = () => (
 			/>
 		</g>
 
-		{/* Chibi bean head */}
-		<g className="cello-head" strokeLinecap="round" strokeLinejoin="round">
-			<circle
-				cx="37"
-				cy="30"
-				r="12"
-				fill="#fff7ed"
-				stroke="#18181b"
-				strokeWidth="2.2"
-			/>
-			{/* Soft highlight */}
-			<path
-				d="M29.2 24.4 A9 9 0 0 1 35 21"
-				fill="none"
-				stroke="#ffffff"
-				strokeWidth="1.8"
-				opacity="0.85"
-			/>
-			{/* Rosy pink cheeks */}
-			<ellipse cx="33" cy="33" rx="2.6" ry="1.6" fill="#fda4af" opacity="0.75" />
-			<ellipse
-				cx="45"
-				cy="33"
-				rx="2.6"
-				ry="1.6"
-				fill="#fda4af"
-				opacity="0.75"
-			/>
-			{/* Serene happy closed eyes */}
-			<path
-				d="M33.2 29.6 Q35.2 27.3 37.2 29.6"
-				fill="none"
-				stroke="#18181b"
-				strokeWidth="1.9"
-			/>
-			<path
-				d="M41.2 29.6 Q43.2 27.3 45.2 29.6"
-				fill="none"
-				stroke="#18181b"
-				strokeWidth="1.9"
-			/>
-			{/* Serene smile */}
-			<path
-				d="M37.4 33.4 Q39.4 35.4 41.4 33.4"
-				fill="none"
-				stroke="#18181b"
-				strokeWidth="1.8"
+		{/* Chibi Stanley head */}
+		<g transform="translate(36.5 30.4) scale(0.96)">
+			<ChibiStanleyHead
+				expression="serene"
+				glasses={true}
+				facing="front"
+				className="cello-head"
 			/>
 		</g>
 

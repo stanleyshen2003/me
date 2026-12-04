@@ -1,5 +1,7 @@
 import React from "react";
 
+import ChibiStanleyHead from "./ChibiStanleyHead";
+import MiniDragonBuddy from "./MiniDragonBuddy";
 import "./tableTennis.css";
 
 const TableTennisArt = () => (
@@ -18,550 +20,557 @@ const TableTennisArt = () => (
 				<stop offset="55%" stopColor="#fb923c" />
 				<stop offset="100%" stopColor="#ea580c" />
 			</radialGradient>
-			<clipPath id="tt-head-clip">
-				<circle cx="26" cy="36" r="11" />
-			</clipPath>
 		</defs>
 
 		{/* Soft ground shadows */}
-		<ellipse cx="25.5" cy="79.5" rx="13.5" ry="3" fill="#e2e8f0" />
-		<ellipse cx="80" cy="80" rx="30" ry="3.4" fill="#e2e8f0" />
+		<ellipse cx="18" cy="79.5" rx="11.5" ry="2.6" fill="#e2e8f0" />
+		<ellipse cx="60" cy="80" rx="25" ry="3" fill="#e2e8f0" />
+		<ellipse cx="100.5" cy="79.5" rx="11" ry="2.6" fill="#e2e8f0" />
 
-		{/* Mini Ping-Pong Table */}
+		{/* Sleek Mini Ping-Pong Table (centered at x = 36..84) */}
 		<g className="tt-table">
 			{/* Back table legs */}
 			<line
-				x1="60.5"
-				y1="68.5"
-				x2="58.5"
+				x1="43"
+				y1="69.5"
+				x2="41.5"
 				y2="76.5"
 				stroke="#0f766e"
-				strokeWidth="2.2"
+				strokeWidth="2"
 				strokeLinecap="round"
 			/>
 			<line
-				x1="101.5"
-				y1="68.5"
-				x2="103.5"
+				x1="77"
+				y1="69.5"
+				x2="78.5"
 				y2="76.5"
 				stroke="#0f766e"
-				strokeWidth="2.2"
+				strokeWidth="2"
 				strokeLinecap="round"
 			/>
 			{/* Front table legs */}
 			<line
-				x1="54.5"
-				y1="68.5"
-				x2="51.5"
+				x1="40"
+				y1="69.5"
+				x2="38"
 				y2="79"
 				stroke="#18181b"
-				strokeWidth="2.2"
+				strokeWidth="2.1"
 				strokeLinecap="round"
 			/>
 			<line
-				x1="104.5"
-				y1="68.5"
-				x2="107.5"
+				x1="80"
+				y1="69.5"
+				x2="82"
 				y2="79"
 				stroke="#18181b"
-				strokeWidth="2.2"
+				strokeWidth="2.1"
 				strokeLinecap="round"
 			/>
-			{/* Subtle leg support bar */}
+			{/* Leg support crossbar */}
 			<line
-				x1="53.2"
-				y1="74.5"
-				x2="105.8"
-				y2="74.5"
+				x1="39.2"
+				y1="75"
+				x2="80.8"
+				y2="75"
 				stroke="#94a3b8"
-				strokeWidth="1.4"
+				strokeWidth="1.3"
 				strokeLinecap="round"
 			/>
 
-			{/* Table front apron & side depth */}
-			<polygon
-				points="109,65 111,55 111,58.5 109,69"
-				fill="#0c5953"
-				stroke="#18181b"
-				strokeWidth="2"
-				strokeLinejoin="round"
-			/>
+			{/* Table front apron */}
 			<rect
-				x="48"
-				y="65"
-				width="61"
-				height="4"
+				x="36"
+				y="66"
+				width="48"
+				height="3.6"
 				rx="1"
 				fill="#0f766e"
 				stroke="#18181b"
-				strokeWidth="2.2"
+				strokeWidth="2"
 				strokeLinejoin="round"
 			/>
 
 			{/* Table top surface */}
 			<polygon
-				points="55,55 111,55 109,65 48,65"
+				points="39,58 81,58 84,66 36,66"
 				fill="url(#tt-table-top)"
 				stroke="#18181b"
-				strokeWidth="2.2"
+				strokeWidth="2"
 				strokeLinejoin="round"
 			/>
 
-			{/* Crisp white court trim & center line */}
+			{/* Crisp white court center line & back trim */}
 			<line
-				x1="51.5"
-				y1="60"
-				x2="110"
-				y2="60"
+				x1="37.6"
+				y1="62"
+				x2="82.4"
+				y2="62"
 				stroke="#ffffff"
-				strokeWidth="1.4"
+				strokeWidth="1.3"
 				strokeLinecap="round"
 			/>
 			<line
-				x1="55.5"
-				y1="56.5"
-				x2="109.5"
-				y2="56.5"
+				x1="39.8"
+				y1="59.3"
+				x2="80.2"
+				y2="59.3"
 				stroke="#ccfbf1"
-				strokeWidth="0.9"
+				strokeWidth="0.85"
 				strokeLinecap="round"
-				opacity="0.7"
+				opacity="0.75"
 			/>
 
-			{/* Dynamic ball shadow on table */}
+			{/* Dynamic ball shadow tracking across table surface */}
 			<ellipse
 				className="tt-ball-shadow"
-				cx="65"
-				cy="60"
-				rx="3.4"
-				ry="1.15"
+				cx="60"
+				cy="62"
+				rx="3.1"
+				ry="1.05"
 				fill="#0c5953"
-				opacity="0.28"
+				opacity="0.22"
 			/>
 
-			{/* Crisp bounce rings on the table surface */}
+			{/* Crisp bounce rings on Stanley's half (left) and Nailong's half (right) */}
 			<g className="tt-bounce-left">
 				<ellipse
-					cx="64"
-					cy="60"
-					rx="6.8"
-					ry="2.2"
+					cx="47"
+					cy="62"
+					rx="6.2"
+					ry="2"
 					fill="none"
 					stroke="#ffffff"
-					strokeWidth="1.5"
+					strokeWidth="1.4"
 				/>
 				<ellipse
-					cx="64"
-					cy="60"
-					rx="3.6"
-					ry="1.15"
+					cx="47"
+					cy="62"
+					rx="3.3"
+					ry="1.05"
 					fill="none"
 					stroke="#fde047"
-					strokeWidth="1.2"
+					strokeWidth="1.15"
 				/>
 			</g>
 			<g className="tt-bounce-right">
 				<ellipse
-					cx="96"
-					cy="60"
-					rx="6.8"
-					ry="2.2"
+					cx="73"
+					cy="62"
+					rx="6.2"
+					ry="2"
 					fill="none"
 					stroke="#ffffff"
-					strokeWidth="1.5"
+					strokeWidth="1.4"
 				/>
 				<ellipse
-					cx="96"
-					cy="60"
-					rx="3.6"
-					ry="1.15"
+					cx="73"
+					cy="62"
+					rx="3.3"
+					ry="1.05"
 					fill="none"
 					stroke="#fde047"
-					strokeWidth="1.2"
+					strokeWidth="1.15"
 				/>
 			</g>
 
-			{/* Sleek Mesh Net */}
+			{/* Sleek White Center Net */}
 			<g className="tt-net">
+				{/* Back net post */}
 				<line
-					x1="83.5"
-					y1="47.5"
-					x2="83.5"
-					y2="55"
+					x1="62"
+					y1="50.5"
+					x2="62"
+					y2="58"
 					stroke="#18181b"
-					strokeWidth="2"
+					strokeWidth="1.9"
 					strokeLinecap="round"
 				/>
+				{/* White mesh panel */}
 				<polygon
-					points="83.5,47.5 78.5,56.5 78.5,65 83.5,55"
+					points="62,50.5 58,58.5 58,66 62,58"
 					fill="#ffffff"
-					fillOpacity="0.78"
+					fillOpacity="0.85"
 					stroke="#18181b"
-					strokeWidth="1.6"
+					strokeWidth="1.5"
 					strokeLinejoin="round"
 				/>
 				{/* Mesh grid lines */}
 				<line
-					x1="81"
-					y1="52"
-					x2="81"
-					y2="60"
+					x1="60"
+					y1="54.5"
+					x2="60"
+					y2="62"
 					stroke="#64748b"
-					strokeWidth="0.85"
+					strokeWidth="0.8"
 					opacity="0.7"
 				/>
 				<line
-					x1="83.2"
-					y1="51.2"
-					x2="78.8"
-					y2="60.4"
+					x1="61.8"
+					y1="54.2"
+					x2="58.2"
+					y2="62.2"
 					stroke="#64748b"
-					strokeWidth="0.85"
+					strokeWidth="0.8"
 					opacity="0.7"
 				/>
 				{/* Crisp white top net tape */}
 				<line
-					x1="83.5"
-					y1="47.5"
-					x2="78.5"
-					y2="56.5"
+					x1="62"
+					y1="50.5"
+					x2="58"
+					y2="58.5"
 					stroke="#ffffff"
-					strokeWidth="2"
+					strokeWidth="2.1"
 					strokeLinecap="round"
 				/>
 				<line
-					x1="83.5"
-					y1="47.5"
-					x2="78.5"
-					y2="56.5"
+					x1="62"
+					y1="50.5"
+					x2="58"
+					y2="58.5"
 					stroke="#18181b"
-					strokeWidth="0.9"
+					strokeWidth="0.85"
 					strokeLinecap="round"
 				/>
 				{/* Front net post clamp */}
 				<line
-					x1="78.5"
-					y1="56.5"
-					x2="78.5"
-					y2="66.5"
+					x1="58"
+					y1="58.5"
+					x2="58"
+					y2="67.5"
 					stroke="#18181b"
-					strokeWidth="2.2"
+					strokeWidth="2"
 					strokeLinecap="round"
 				/>
 			</g>
 		</g>
 
-		{/* Chibi Bean Player */}
-		<g className="tt-player">
+		{/* Left Player: Chibi Stanley */}
+		<g className="tt-stanley">
 			{/* Planted legs & sporty sneakers */}
-			<g className="tt-legs">
+			<g className="tt-stanley-legs">
 				<path
-					d="M21 67 L19.5 75.5"
+					d="M 14.5 68 L 13.5 76"
 					fill="none"
 					stroke="#18181b"
-					strokeWidth="2.4"
+					strokeWidth="2.2"
 					strokeLinecap="round"
 				/>
 				<path
-					d="M30 67 L31.5 75.5"
+					d="M 21.5 68 L 22.5 76"
 					fill="none"
 					stroke="#18181b"
-					strokeWidth="2.4"
+					strokeWidth="2.2"
 					strokeLinecap="round"
 				/>
 				<ellipse
-					cx="19"
-					cy="77"
-					rx="4.2"
-					ry="2.3"
+					cx="13.2"
+					cy="77.4"
+					rx="3.8"
+					ry="2.1"
 					fill="#ffffff"
 					stroke="#18181b"
-					strokeWidth="2"
+					strokeWidth="1.9"
 				/>
 				<ellipse
-					cx="32.5"
-					cy="77"
-					rx="4.4"
-					ry="2.3"
+					cx="23.2"
+					cy="77.4"
+					rx="4"
+					ry="2.1"
 					fill="#ffffff"
 					stroke="#18181b"
-					strokeWidth="2"
+					strokeWidth="1.9"
 				/>
 				<path
-					d="M17.2 76.6 Q19.2 75.5 21.4 76.6"
+					d="M 11.6 77 Q 13.3 76 15.2 77"
 					fill="none"
 					stroke="#14b8a6"
-					strokeWidth="1.2"
+					strokeWidth="1.1"
 					strokeLinecap="round"
 				/>
 				<path
-					d="M30.5 76.6 Q32.7 75.5 34.8 76.6"
+					d="M 21.5 77 Q 23.3 76 25.2 77"
 					fill="none"
 					stroke="#14b8a6"
-					strokeWidth="1.2"
+					strokeWidth="1.1"
 					strokeLinecap="round"
 				/>
 			</g>
 
 			{/* Leaning upper body */}
-			<g className="tt-player-body">
+			<g className="tt-stanley-body">
 				{/* Back balance arm */}
 				<path
-					d="M19.5 52.8 Q14.2 54.8 12.8 58.8"
+					d="M 13.2 55.2 Q 8.8 57 7.6 60.5"
 					fill="none"
 					stroke="#18181b"
-					strokeWidth="6.4"
+					strokeWidth="5.8"
 					strokeLinecap="round"
 				/>
 				<path
-					d="M19.5 52.8 Q14.2 54.8 12.8 58.8"
+					d="M 13.2 55.2 Q 8.8 57 7.6 60.5"
 					fill="none"
 					stroke="#14b8a6"
-					strokeWidth="2.6"
+					strokeWidth="2.3"
 					strokeLinecap="round"
 				/>
 				<circle
-					cx="12.5"
-					cy="59.4"
-					r="2.6"
+					cx="7.4"
+					cy="61"
+					r="2.2"
 					fill="#fff7ed"
 					stroke="#18181b"
-					strokeWidth="2.1"
+					strokeWidth="1.9"
 				/>
 
 				{/* Signature teal sporty shirt & shorts */}
 				<path
-					d="M18.5 52 C17.2 59.5 17.8 66.2 21 67.5 L30.5 67.5 C33.5 66.2 34 59.5 32.8 52 C31.6 48.2 19.6 48.2 18.5 52 Z"
+					d="M 12.2 54.4 C 11.2 60.8 11.8 66.8 14.4 68 L 22 68 C 24.4 66.8 25 60.8 24 54.4 C 23 51.2 13.2 51.2 12.2 54.4 Z"
 					fill="#14b8a6"
 					stroke="#18181b"
-					strokeWidth="2.2"
+					strokeWidth="2.1"
 					strokeLinecap="round"
 					strokeLinejoin="round"
 				/>
-				{/* Sporty shirt hem & collar detail */}
 				<path
-					d="M18.6 63.2 L32.6 63.2 L30.5 67.5 L21 67.5 Z"
+					d="M 12.3 64.2 L 23.9 64.2 L 22 68 L 14.4 68 Z"
 					fill="#0f766e"
 					stroke="#18181b"
-					strokeWidth="2"
+					strokeWidth="1.9"
 					strokeLinejoin="round"
 				/>
 				<path
-					d="M22.2 49.4 Q26 53 29.8 49.4"
+					d="M 15.2 52.4 Q 18.1 55.2 21 52.4"
 					fill="none"
 					stroke="#ccfbf1"
-					strokeWidth="2"
+					strokeWidth="1.8"
 					strokeLinecap="round"
 				/>
 				<line
-					x1="20.4"
-					y1="57.5"
-					x2="31.2"
-					y2="57.5"
+					x1="13.8"
+					y1="59.2"
+					x2="22.4"
+					y2="59.2"
 					stroke="#ccfbf1"
-					strokeWidth="1.5"
+					strokeWidth="1.35"
 					strokeLinecap="round"
 					opacity="0.85"
 				/>
 
-				{/* Soft round chibi head */}
-				<g className="tt-head">
-					{/* Tiny headband ribbon tails behind head */}
-					<path
-						d="M15.4 30.8 L11.2 28.8 M15 32.2 L11.4 33.4"
-						fill="none"
-						stroke="#18181b"
-						strokeWidth="3.6"
-						strokeLinecap="round"
-					/>
-					<path
-						d="M15.4 30.8 L11.2 28.8 M15 32.2 L11.4 33.4"
-						fill="none"
-						stroke="#14b8a6"
-						strokeWidth="1.6"
-						strokeLinecap="round"
-					/>
-					<circle
-						cx="26"
-						cy="36"
-						r="12"
-						fill="#fff7ed"
-						stroke="#18181b"
-						strokeWidth="2.2"
-					/>
-					{/* Cute sporty headband clipped cleanly inside head */}
-					<g clipPath="url(#tt-head-clip)">
-						<path
-							d="M14 31.2 Q26 27.4 38 31.2"
-							fill="none"
-							stroke="#18181b"
-							strokeWidth="5.4"
-							strokeLinecap="round"
-						/>
-						<path
-							d="M14 31.2 Q26 27.4 38 31.2"
-							fill="none"
-							stroke="#0f766e"
-							strokeWidth="3.2"
-							strokeLinecap="round"
-						/>
-						<path
-							d="M14 30.9 Q26 27.1 38 30.9"
-							fill="none"
-							stroke="#ccfbf1"
-							strokeWidth="0.95"
-							strokeLinecap="round"
-							opacity="0.9"
-						/>
+				{/* Chibi Stanley Head (fluffy black hair + rectangular glasses) */}
+				<g transform="translate(18, 42.5) scale(0.84)">
+					<g className="tt-stanley-head">
+						<ChibiStanleyHead facing="right" expression="happy" />
 					</g>
-					{/* Crisp head outline re-stroked cleanly */}
-					<circle
-						cx="26"
-						cy="36"
-						r="12"
-						fill="none"
-						stroke="#18181b"
-						strokeWidth="2.2"
-					/>
-					{/* Adorable dot eyes */}
-					<circle cx="24.2" cy="36.8" r="1.55" fill="#18181b" />
-					<circle cx="31.2" cy="36.8" r="1.55" fill="#18181b" />
-					{/* Soft rosy pink cheeks */}
-					<ellipse
-						cx="21.2"
-						cy="39.5"
-						rx="2.3"
-						ry="1.35"
-						fill="#fda4af"
-						opacity="0.75"
-					/>
-					<ellipse
-						cx="33.8"
-						cy="39.5"
-						rx="2.3"
-						ry="1.35"
-						fill="#fda4af"
-						opacity="0.75"
-					/>
-					{/* Cute happy smile */}
-					<path
-						d="M25.8 39.8 Q27.8 42.1 29.9 39.8"
-						fill="none"
-						stroke="#18181b"
-						strokeWidth="1.9"
-						strokeLinecap="round"
-					/>
 				</g>
 
-				{/* Paddle Arm & Coral-Red Ping-Pong Paddle */}
-				<g className="tt-paddle-arm">
-					{/* Forearm */}
+				{/* Stanley's Paddle Arm & Coral-Red Ping-Pong Paddle */}
+				<g className="tt-stanley-arm">
 					<path
-						d="M31.5 53.2 Q36.2 55.2 40.4 51.4"
+						d="M 23 55.2 Q 26.8 57.2 30.6 55.5"
 						fill="none"
 						stroke="#18181b"
-						strokeWidth="6.4"
+						strokeWidth="5.8"
 						strokeLinecap="round"
 					/>
 					<path
-						d="M31.5 53.2 Q36.2 55.2 40.4 51.4"
+						d="M 23 55.2 Q 26.8 57.2 30.6 55.5"
 						fill="none"
 						stroke="#14b8a6"
-						strokeWidth="2.6"
+						strokeWidth="2.3"
 						strokeLinecap="round"
 					/>
 
 					{/* Classic coral-red paddle with warm wood handle */}
-					<g transform="translate(45.5, 43) rotate(28)">
+					<g transform="translate(34.5, 47.5) rotate(26)">
 						<rect
-							x="-1.9"
-							y="5.2"
-							width="3.8"
-							height="7.4"
-							rx="1.5"
+							x="-1.6"
+							y="4.4"
+							width="3.2"
+							height="6.4"
+							rx="1.3"
 							fill="#f59e0b"
 							stroke="#18181b"
-							strokeWidth="2"
+							strokeWidth="1.8"
 						/>
 						<ellipse
 							cx="0"
 							cy="0"
-							rx="5.4"
-							ry="6.5"
+							rx="4.6"
+							ry="5.6"
 							fill="#ef4444"
 							stroke="#18181b"
-							strokeWidth="2.2"
+							strokeWidth="2"
 						/>
-						{/* Glossy coral rubber highlight */}
 						<path
-							d="M-2.2 -3.6 Q0.4 -4.7 2.4 -2"
+							d="M -1.8 -3 Q 0.3 -4 2 -1.7"
 							fill="none"
 							stroke="#f87171"
-							strokeWidth="1.8"
+							strokeWidth="1.5"
 							strokeLinecap="round"
 						/>
 					</g>
 
-					{/* Cute gripping hand */}
+					{/* Gripping hand */}
 					<circle
-						cx="40.8"
-						cy="51.2"
-						r="2.8"
+						cx="30.6"
+						cy="55.5"
+						r="2.4"
 						fill="#fff7ed"
 						stroke="#18181b"
-						strokeWidth="2.1"
+						strokeWidth="1.9"
 					/>
 				</g>
 			</g>
 		</g>
 
-		{/* Crisp paddle-hit spark lines */}
-		<g className="tt-hit-spark">
+		{/* Right Player: Cute Yellow Mini Nailong */}
+		<g className="tt-dragon">
+			<g className="tt-dragon-body">
+				<g transform="translate(100, 57.5) scale(1.05)">
+					<MiniDragonBuddy />
+				</g>
+
+				{/* Nailong's Paddle Arm & Coral/Teal Ping-Pong Paddle */}
+				<g className="tt-dragon-arm">
+					{/* Chubby yellow forearm */}
+					<path
+						d="M 93.8 62.2 Q 91 61 88.8 57.2"
+						fill="none"
+						stroke="#18181b"
+						strokeWidth="6"
+						strokeLinecap="round"
+					/>
+					<path
+						d="M 93.8 62.2 Q 91 61 88.8 57.2"
+						fill="none"
+						stroke="#fde047"
+						strokeWidth="2.8"
+						strokeLinecap="round"
+					/>
+
+					{/* Coral/teal ping-pong paddle */}
+					<g transform="translate(85, 49.5) rotate(-26)">
+						<rect
+							x="-1.6"
+							y="4.4"
+							width="3.2"
+							height="6.4"
+							rx="1.3"
+							fill="#14b8a6"
+							stroke="#18181b"
+							strokeWidth="1.8"
+						/>
+						<ellipse
+							cx="0"
+							cy="0"
+							rx="4.6"
+							ry="5.6"
+							fill="#ef4444"
+							stroke="#18181b"
+							strokeWidth="2"
+						/>
+						<path
+							d="M 1.8 -3 Q -0.3 -4 -2 -1.7"
+							fill="none"
+							stroke="#fca5a5"
+							strokeWidth="1.5"
+							strokeLinecap="round"
+						/>
+					</g>
+
+					{/* Cute gripping yellow paw */}
+					<circle
+						cx="88.8"
+						cy="57.2"
+						r="2.4"
+						fill="#fde047"
+						stroke="#18181b"
+						strokeWidth="1.9"
+					/>
+				</g>
+			</g>
+		</g>
+
+		{/* Stanley paddle-hit spark lines */}
+		<g className="tt-hit-spark-left">
 			<line
-				x1="54.5"
-				y1="38.5"
-				x2="57.5"
-				y2="36.2"
+				x1="40.5"
+				y1="44"
+				x2="43.2"
+				y2="41.8"
 				stroke="#fb923c"
-				strokeWidth="1.7"
+				strokeWidth="1.6"
 				strokeLinecap="round"
 			/>
 			<line
-				x1="56.5"
-				y1="43"
-				x2="60"
-				y2="42.5"
+				x1="42"
+				y1="47.8"
+				x2="45.2"
+				y2="47.2"
 				stroke="#fde047"
-				strokeWidth="1.7"
+				strokeWidth="1.6"
 				strokeLinecap="round"
 			/>
 			<line
-				x1="54.5"
-				y1="47.2"
-				x2="57.5"
-				y2="49"
+				x1="40.5"
+				y1="51.4"
+				x2="43.2"
+				y2="53"
 				stroke="#fb923c"
-				strokeWidth="1.7"
+				strokeWidth="1.6"
 				strokeLinecap="round"
 			/>
 		</g>
 
-		{/* Warm-Orange Ping-Pong Ball (perched mid-rally at rest) */}
+		{/* Nailong paddle-hit spark lines */}
+		<g className="tt-hit-spark-right">
+			<line
+				x1="79.5"
+				y1="45"
+				x2="76.8"
+				y2="42.8"
+				stroke="#fb923c"
+				strokeWidth="1.6"
+				strokeLinecap="round"
+			/>
+			<line
+				x1="78"
+				y1="48.8"
+				x2="74.8"
+				y2="48.2"
+				stroke="#fde047"
+				strokeWidth="1.6"
+				strokeLinecap="round"
+			/>
+			<line
+				x1="79.5"
+				y1="52.4"
+				x2="76.8"
+				y2="54"
+				stroke="#fb923c"
+				strokeWidth="1.6"
+				strokeLinecap="round"
+			/>
+		</g>
+
+		{/* Warm-Orange Ping-Pong Ball (poised above the center net at rest) */}
 		<g className="tt-ball-x">
 			<g className="tt-ball-y">
 				<g className="tt-ball-shape">
 					<circle
-						cx="65"
-						cy="32"
-						r="3.8"
+						cx="60"
+						cy="34"
+						r="3.4"
 						fill="url(#tt-ball-grad)"
 						stroke="#18181b"
-						strokeWidth="1.9"
+						strokeWidth="1.8"
 					/>
 					<circle
-						cx="63.7"
-						cy="30.6"
-						r="1.05"
+						cx="58.8"
+						cy="32.7"
+						r="0.95"
 						fill="#fffbeb"
 						opacity="0.95"
 					/>
