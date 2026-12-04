@@ -9,7 +9,7 @@ import {
 
 import Footer from "../components/common/Footer";
 import JsonLd from "../components/common/JsonLd";
-import HomepageLogo from "../components/homepage/HomepageLogo";
+import Logo from "../components/common/Logo";
 import SquishyHero from "../components/homepage/SquishyHero";
 import HomepageArticle from "../components/homepage/HomepageArticle";
 import Works from "../components/homepage/Works";
@@ -74,7 +74,16 @@ export default function HomePage() {
 		<div className="page-content">
 			<JsonLd data={jsonLd} />
 			<div className="content-wrapper">
-				<HomepageLogo src={INFO.main.logo} name={INFO.main.name} />
+				<div className="homepage-logo-container">
+					<div className="homepage-logo">
+						<Logo
+							width={40}
+							link={false}
+							src={INFO.main.logo}
+							name={INFO.main.name}
+						/>
+					</div>
+				</div>
 
 				<main id="main-content" className="homepage-container">
 					<div className="homepage-first-area">
