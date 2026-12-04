@@ -4,19 +4,22 @@ import React, { useMemo, useState } from "react";
 import Article from "./article";
 
 const ArticlesListClient = ({ articles, categories }) => {
-	const [selectedCategory, setSelectedCategory] = useState("All");
+	const [selectedCategory, setSelectedCategory] = useState(null);
 
 	const categoryCounts = useMemo(() => {
-		const counts = { All: articles.length };
+		const counts = new Map();
 		for (const article of articles) {
-			counts[article.category] = (counts[article.category] || 0) + 1;
+			counts.set(
+				article.category,
+				(counts.get(article.category) ?? 0) + 1
+			);
 		}
 		return counts;
 	}, [articles]);
 
 	const filteredArticles = useMemo(
 		() =>
-			selectedCategory === "All"
+			selectedCategory === null
 				? articles
 				: articles.filter(
 						(article) => article.category === selectedCategory
@@ -31,6 +34,17 @@ const ArticlesListClient = ({ articles, categories }) => {
 				role="group"
 				aria-label="Filter articles by category"
 			>
+				<button
+					type="button"
+					aria-pressed={selectedCategory === null}
+					className={`category-button ${
+						selectedCategory === null ? "selected" : ""
+					}`}
+					onClick={() => setSelectedCategory(null)}
+				>
+					<span>All</span>
+					<span className="category-count">{articles.length}</span>
+				</button>
 				{categories.map((category) => {
 					const isSelected = selectedCategory === category;
 					return (
@@ -45,7 +59,7 @@ const ArticlesListClient = ({ articles, categories }) => {
 						>
 							<span>{category}</span>
 							<span className="category-count">
-								{categoryCounts[category] || 0}
+								{categoryCounts.get(category) ?? 0}
 							</span>
 						</button>
 					);
@@ -66,6 +80,7 @@ const ArticlesListClient = ({ articles, categories }) => {
 									readingTime={article.readingTime}
 									title={article.title}
 									description={article.description}
+									lang={article.lang}
 									link={`/article/${article.slug}/`}
 								/>
 							</div>
@@ -79,7 +94,7 @@ const ArticlesListClient = ({ articles, categories }) => {
 							<button
 								type="button"
 								className="articles-empty-reset"
-								onClick={() => setSelectedCategory("All")}
+								onClick={() => setSelectedCategory(null)}
 							>
 								Show all articles
 							</button>

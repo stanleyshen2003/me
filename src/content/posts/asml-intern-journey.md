@@ -90,9 +90,9 @@ OpenRewrite 算是很好的 refactor 工具，有 support maven，也有負責�
 
 Technical detail 不敢多說，放個圖自己體悟：
 
-![Architecture](/articles/ASML/architecture.webp)
+![System architecture of Performance Insight: Resource Updater updates Resources via the Management Node CLI, while Config Writer/Caller invokes the Performance Analysis Tool and AJTF to interact with Resources and Splunk through the Management Node HTTP Endpoint](/articles/ASML/architecture.webp)
 
-![Pipeline](/articles/ASML/pipeline.webp)
+![Automated two-image comparison pipeline driven by Environment Config: takes two image names, switches each image via DCOS CLI, triggers jobs with AJTF using a config template, and passes the AJTF reports to the Performance Tool to generate the final Job Report](/articles/ASML/pipeline.webp)
 
 這份主要對接人是 Pei-Yi & Jeff，感謝 Pei-Yi 在裝 AJTF 時候給了很多幫助，也感謝其他同事給了很多 tool enhancement 的建議 or feature request。
 

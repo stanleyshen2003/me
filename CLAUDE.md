@@ -17,7 +17,8 @@ npm run build            # Static export to out/
 npm run lint             # Run ESLint across src/
 npm run deploy           # Build (predeploy) and publish out/ via gh-pages -d out -t
 
-# Album image pipeline (requires Python 3 + Pillow):
+# Album image pipeline (requires Python 3.10+ & Pillow 9.1+):
+# Add public/albums/representative/<NAME>.webp first so its cover thumbnail is generated too.
 npm run albums:process -- --album <NAME> [--input <RAW_IMAGES_DIR>]
 # Equivalent to: python3 scripts/albums/process_album.py --album <NAME> [--input <RAW_DIR>]
 ```
@@ -34,9 +35,9 @@ Always run `npm run lint` and `npm run build` before considering changes complet
   - Drop `.md` files into `src/content/posts/` with YAML frontmatter (`title`, `date`, `category`, `description`, `keywords`, `lang`, optional `slug`, `legacyId`, `draft`).
   - `src/content/articles/index.js` & `frontmatter.js` auto-discover posts, skip `draft: true`, preserve numeric legacy routes (e.g. `/article/1/`) via `legacyId`, sort newest-first, derive categories, and estimate reading time.
   - Rendered by `src/components/articles/MarkdownRenderer.jsx` and `ReadArticleClient.jsx`: GFM tables (`remark-gfm`), callouts (`> [!NOTE|TIP|IMPORTANT|WARNING|CAUTION]`), `<details>` (`rehype-raw`), syntax highlighting with copy button (`rehype-highlight` + `github-dark`), heading anchors (`rehype-slug`), lazy `ArticleImageLightbox`, and sticky active-section TOC.
-- **`src/data/myAlbums/` + `public/albums/` + `scripts/albums/`** — Photo album pipeline:
-  - `scripts/albums/process_album.py` (and `rename.sh`) converts images to full-size WebP (default max width 1200px, q=82), generates 640px max-dim WebP grid thumbnails (q=72) in `public/albums/<name>/thumbs/` (plus 480px representative thumbs), and writes naturally sorted `src/data/myAlbums/<name>.photos.json` manifests.
-  - Register albums in `src/data/albums.js` (re-exported by `src/content/albums/index.js`; supports both slug and 1-based numeric legacy slugs). Rendered by `src/components/albums/ReadAlbumClient.jsx` (`react-photo-album`) with lazy-loaded `AlbumLightbox.jsx` (`yet-another-react-lightbox`).
+- **`src/data/myAlbums/` + `public/albums/` + `scripts/albums/`** — Photo album pipeline (requires Python 3.10+ & Pillow 9.1+):
+  - Place a representative cover at `public/albums/representative/<name>.webp` first, then run `scripts/albums/process_album.py` (and optionally `rename.sh`) to convert images to full-size WebP (default max width 1200px, q=82), generate 640px max-dim WebP grid thumbnails (q=72) in `public/albums/<name>/thumbs/` (plus 480px representative thumbs), prune obsolete thumbnails, and write naturally sorted `src/data/myAlbums/<name>.photos.json` manifests (preserving existing `alt` fields).
+  - Register albums in `src/data/albums.js` (re-exported by `src/content/albums/index.js`; supports both `slug` and explicit `legacyId` numeric routes). Rendered by `src/components/albums/ReadAlbumClient.jsx` (`react-photo-album`) with lazy-loaded `AlbumLightbox.jsx` (`yet-another-react-lightbox`).
 - **`src/components/homepage/SquishyHero.jsx`** — Clean-room WebGL 2D damped spring-wave plushie hero (`奶龍`) with reaction expression states, pointer physics, and an SSR `<img>` fallback.
 - **`src/components/about/AboutTimeline.jsx`** — SVG Git Branch Graph timeline with `YYYY.MM` start/end ticks, non-overlapping interval lane placement, and category filters (`All`, `Work`, `Education`, `Publications`).
 - **Assets & SEO Utilities**:

@@ -51,7 +51,7 @@ legacyId: 3
 
 ### 投稿
 
-我們其實最一開始目標只有大 conference 的 workshop，結果不知道為什麼寫著寫著就跑去投 conference 了。投了 [2025 IEEE IROS](https://www.iros25.org/)，算是 IEEE 三大 robotics conference 之一，A 級頂級 conference。
+我們其實最一開始目標只有大 conference 的 workshop，結果不知道為什麼寫著寫著就跑去投 conference 了。投了 [2025 IEEE IROS](https://ras.papercept.net/conferences/conferences/IROS25/program/)，算是 IEEE 三大 robotics conference 之一，A 級頂級 conference。
 
 結果就不意外的被 reject，我只能說我覺得大部分講的點都很有道理，畢竟 limited novelty 好像是投頂級期刊時我們這種小菜雞會面對的問題，只能就繼續投菜一點的會嘍（如果我有空的話）。
 
@@ -60,200 +60,93 @@ legacyId: 3
 <details>
 <summary>Reviewer 1 (IROS 2025 submission 4450)</summary>
 
-```text
-Reviewer 1 of IROS 2025 submission 4450
+<div lang="en">
 
-Comments to the author
+**Reviewer 1 of IROS 2025 submission 4450 — Comments to the author**
 
-This paper focuses on the application of Multimodal Large
-Language Models (MLLMs) in food preparation task planning.
-It addresses challenges like cross-modal distraction and
-geometric feasibility and proposes an effective approach to
-improve MLLM performance.
+This paper focuses on the application of Multimodal Large Language Models (MLLMs) in food preparation task planning. It addresses challenges like cross-modal distraction and geometric feasibility and proposes an effective approach to improve MLLM performance.
 
-### Core Methodology
-The paper's core methodology is centered around a
-three-staged planning pipeline for food preparation task
-planning using MLLMs. First, in the MLLM Planning stage,
-zeroshot CoT prompting is employed to generate subgoal
-explanations and descriptions before deciding on the final
-skill sequence, enhancing its reasoning ability. Next,
-Self-Consistency verification resolve conflicts and
-stabilize skill selection. Finally, Skill Affordance and
-Replanning focus on geometric feasibility. If an infeasible
-skill is chosen, replanning is triggered with the help of
-structured feedback from the affordance module, improving
-the MLLM's awareness of geometric constraints.
+#### Core Methodology
 
-### Core Contributions
-The paper makes several key contributions. It constructs a
-unique dataset for food preparation task planning, which
-includes five categories of tasks. This dataset is used to
-comprehensively evaluate various robotic capabilities such
-as semantic reasoning, quantity estimation, and collision
-avoidance. Secondly, it adapts CoT with Self - Consistency
-to closed - loop task planning. This adaptation mitigates
-the reasoning loss caused by cross - modal distractions,
-making the MLLM more robust. Finally, the paper builds
-action preconditions with predicates. This enables the MLLM
-to consider geometric feasibility during task planning,
-ensuring that the planned actions are physically executable
-in the given environment.
+The paper's core methodology is centered around a three-staged planning pipeline for food preparation task planning using MLLMs. First, in the MLLM Planning stage, zeroshot CoT prompting is employed to generate subgoal explanations and descriptions before deciding on the final skill sequence, enhancing its reasoning ability. Next, Self-Consistency verification resolve conflicts and stabilize skill selection. Finally, Skill Affordance and Replanning focus on geometric feasibility. If an infeasible skill is chosen, replanning is triggered with the help of structured feedback from the affordance module, improving the MLLM's awareness of geometric constraints.
 
-The good part of the paper is that, it provides a good
-figure demonstrating the whole pipeline, and it provides
-prompt examples and skill definitions, but there also exist
-major limitations in this paper:
+#### Core Contributions
 
-1. The paper only work with existing LLMs, without any
-training or even finetuning. This makes the work much less
-useful, as prompt engineering cannot be a novel thing today
-2. The experiment makes me confused. Naive LLM works better
-than naive MLLM? How can an agent accomplish a task without
-perception of the world? The author should further clarify
-what is the experiment setting for evaluating naive LLM
-(input, prompts, etc).
-3. Lack of novelty and generalizability: the paper proposed
-nothing new to solve the task planning in food preparation.
-Self-consistency and skill deconstruction are well-explored
-techniques, geometric feasiblity validation is also basic
-in robotics field. The whole pipeline only works for food
-preparation tasks, and it's only tested in the simulated
-environment in IsaacGym. The author should conduct more
-experiments under more diverse settings.
+The paper makes several key contributions. It constructs a unique dataset for food preparation task planning, which includes five categories of tasks. This dataset is used to comprehensively evaluate various robotic capabilities such as semantic reasoning, quantity estimation, and collision avoidance. Secondly, it adapts CoT with Self-Consistency to closed-loop task planning. This adaptation mitigates the reasoning loss caused by cross-modal distractions, making the MLLM more robust. Finally, the paper builds action preconditions with predicates. This enables the MLLM to consider geometric feasibility during task planning, ensuring that the planned actions are physically executable in the given environment.
 
-Overall, the paper is written with good quality, but it
-lacks novel approach designs or training know-hows. It's
-also short with only around 5 pages of content. It's under
-the borderline of IROS in my opinion.
+The good part of the paper is that, it provides a good figure demonstrating the whole pipeline, and it provides prompt examples and skill definitions, but there also exist major limitations in this paper:
 
-### Pros
-1. Comprehensive Problem Solving: Addresses two key
-challenges, cross-modal distraction and geometric
-feasibility, which are crucial for practical application of
-MLLMs in robotics. The proposed approach combines multiple
-techniques to effectively improve MLLM performance in food
-preparation tasks.
-2. Effective Evaluation: The construction of a
-dedicated dataset with diverse task categories provides a
-comprehensive way to evaluate MLLMs. The comparison with
-multiple baselines clearly demonstrates the superiority of
-the proposed method, offering valuable insights into
-different approaches.
-3. Practical Significance: The research has practical
-implications for real - world applications, such as service
-robots in food - related industries. It helps robots better
-understand and execute natural language instructions in
-complex environments.
+1. The paper only work with existing LLMs, without any training or even finetuning. This makes the work much less useful, as prompt engineering cannot be a novel thing today.
+2. The experiment makes me confused. Naive LLM works better than naive MLLM? How can an agent accomplish a task without perception of the world? The author should further clarify what is the experiment setting for evaluating naive LLM (input, prompts, etc).
+3. Lack of novelty and generalizability: the paper proposed nothing new to solve the task planning in food preparation. Self-consistency and skill deconstruction are well-explored techniques, geometric feasiblity validation is also basic in robotics field. The whole pipeline only works for food preparation tasks, and it's only tested in the simulated environment in IsaacGym. The author should conduct more experiments under more diverse settings.
 
-### Cons
-1. Simplified Control Policies: Relies on simplified
-policies, which limits task diversity. For example, the
-scooping policy cannot specify quantities, restricting the
-scope of tasks the robot can handle.
-2. Dependence on Object Detection: Assumes a reliable
-object detector but does not account for detector failures.
-This may lead to mismatches between semantic input and
-visual observations, affecting the model's performance in
-real - world scenarios.
-3. Limitations in MLLM Understanding: Although MLLMs
-have general image recognition abilities, they still
-misinterpret quantities and spatial relationships. The
-current method enforces consistency verification instead of
-directly improving the MLLM's reasoning ability in these
-aspects.
+Overall, the paper is written with good quality, but it lacks novel approach designs or training know-hows. It's also short with only around 5 pages of content. It's under the borderline of IROS in my opinion.
 
-Comments on the Video Attachment
-================================
+#### Pros
 
-The video is more like a animation of the figure 2, it's
-better to put some query and real responses from LLMs
-```
+1. **Comprehensive Problem Solving:** Addresses two key challenges, cross-modal distraction and geometric feasibility, which are crucial for practical application of MLLMs in robotics. The proposed approach combines multiple techniques to effectively improve MLLM performance in food preparation tasks.
+2. **Effective Evaluation:** The construction of a dedicated dataset with diverse task categories provides a comprehensive way to evaluate MLLMs. The comparison with multiple baselines clearly demonstrates the superiority of the proposed method, offering valuable insights into different approaches.
+3. **Practical Significance:** The research has practical implications for real-world applications, such as service robots in food-related industries. It helps robots better understand and execute natural language instructions in complex environments.
+
+#### Cons
+
+1. **Simplified Control Policies:** Relies on simplified policies, which limits task diversity. For example, the scooping policy cannot specify quantities, restricting the scope of tasks the robot can handle.
+2. **Dependence on Object Detection:** Assumes a reliable object detector but does not account for detector failures. This may lead to mismatches between semantic input and visual observations, affecting the model's performance in real-world scenarios.
+3. **Limitations in MLLM Understanding:** Although MLLMs have general image recognition abilities, they still misinterpret quantities and spatial relationships. The current method enforces consistency verification instead of directly improving the MLLM's reasoning ability in these aspects.
+
+#### Comments on the Video Attachment
+
+The video is more like a animation of the figure 2, it's better to put some query and real responses from LLMs.
+
+</div>
 
 </details>
 
 <details>
 <summary>Reviewer 2 (Reviewer 5 of IROS 2025 submission 4450)</summary>
 
-```text
-Reviewer 5 of IROS 2025 submission 4450
+<div lang="en">
 
-Comments to the author
-======================
+**Reviewer 5 of IROS 2025 submission 4450 — Comments to the author**
 
-This paper focuses on using LLMs for a subtask of robot
-manipulators, which is food preparation. The paper topic is
-quite interesting, however, the paper significantly lacks
-technical novelty and contributions.
+This paper focuses on using LLMs for a subtask of robot manipulators, which is food preparation. The paper topic is quite interesting, however, the paper significantly lacks technical novelty and contributions.
 
-Although presented as a three-fold contribution by the
-authors in the first section, the only contribution is the
-planning pipeline illustrated in Fig. 2, which is an
-ensemble of multiple obvious sub-tasks.
+Although presented as a three-fold contribution by the authors in the first section, the only contribution is the planning pipeline illustrated in Fig. 2, which is an ensemble of multiple obvious sub-tasks.
 
-As for the dataset that the authors developed, limited
-information is shared regarding how readers can access it
-for their research.
+As for the dataset that the authors developed, limited information is shared regarding how readers can access it for their research.
 
-Additionally, the results shown in TABLE I do not include
-any comparisons with any state-of-the-art approaches, which
-seems to be an ablation study instead.
+Additionally, the results shown in TABLE I do not include any comparisons with any state-of-the-art approaches, which seems to be an ablation study instead.
 
 Overall, I do not recommend this paper for acceptance.
 
-Comments on the Video Attachment
-================================
+#### Comments on the Video Attachment
 
 N/A
-```
+
+</div>
 
 </details>
 
 <details>
 <summary>Reviewer 3 (Reviewer 6 of IROS 2025 submission 4450)</summary>
 
-```text
-Reviewer 6 of IROS 2025 submission 4450
+<div lang="en">
 
-Comments to the author
-======================
+**Reviewer 6 of IROS 2025 submission 4450 — Comments to the author**
 
-The authors identity two important gaps in the embodied AI
-area which is cross-modal distraction and inability to
-analysis geometric feasibility. However, the method
-proposed is not promising enough to convince me to that can
-solve these gaps. In addition, the description of each
-module in the pipeline is quite vague, which also weakens
-the plausibility of the approach. Following are some detail
-comments:
+The authors identity two important gaps in the embodied AI area which is cross-modal distraction and inability to analysis geometric feasibility. However, the method proposed is not promising enough to convince me to that can solve these gaps. In addition, the description of each module in the pipeline is quite vague, which also weakens the plausibility of the approach. Following are some detail comments:
 
-1. Related work section: It would be better if the authors
-write a few more sentences to introduce the methods
-addressing those two gaps. MLLM and CoT are cliche.
-2. Method section C. Zero-shot CoT: What do the "J.", "L.",
-"A.", etc. in your demo output stand for?
-3. Method section D. Self-Consistency Verification: You
-write "If the MLLM chooses move_to_white_bowl and it is
-validated by the Skill Affordance module, ...", what if the
-MLLM choose "scoop"? Will you fine tune or somehow punish
-the MLLM so it will improve next time?
-4. Method section E. Skill Affordance and Replan: "To
-enable the MLLM to assess the skill affordance, we design
-predicates [8], ..." so your predicates are from [8], which
-means it is not your novel idea? So what is your
-contribution?
-5. Result and Discussion section: Table 1, you need to cite
-the exact method you choose as baselines in the table, so
-that the readers can understand how your work performs
-compared to other state-of-the-art techniques.
+1. Related work section: It would be better if the authors write a few more sentences to introduce the methods addressing those two gaps. MLLM and CoT are cliche.
+2. Method section C. Zero-shot CoT: What do the "J.", "L.", "A.", etc. in your demo output stand for?
+3. Method section D. Self-Consistency Verification: You write "If the MLLM chooses move_to_white_bowl and it is validated by the Skill Affordance module, ...", what if the MLLM choose "scoop"? Will you fine tune or somehow punish the MLLM so it will improve next time?
+4. Method section E. Skill Affordance and Replan: "To enable the MLLM to assess the skill affordance, we design predicates [8], ..." so your predicates are from [8], which means it is not your novel idea? So what is your contribution?
+5. Result and Discussion section: Table 1, you need to cite the exact method you choose as baselines in the table, so that the readers can understand how your work performs compared to other state-of-the-art techniques.
 
-Comments on the Video Attachment
-================================
+#### Comments on the Video Attachment
 
-The video clearly demonstrate the performance of their
-proposed method following good explanation about the
-details of proposed method.
-```
+The video clearly demonstrate the performance of their proposed method following good explanation about the details of proposed method.
+
+</div>
 
 </details>
 

@@ -1,29 +1,118 @@
+const stripInlineComment = (raw) => {
+	let inQuote = null;
+	for (let i = 0; i < raw.length; i += 1) {
+		const ch = raw[i];
+		if (inQuote) {
+			if (inQuote === '"' && ch === "\\" && i + 1 < raw.length) {
+				i += 1;
+				continue;
+			}
+			if (ch === inQuote) {
+				if (inQuote === "'" && raw[i + 1] === "'") {
+					i += 1;
+					continue;
+				}
+				inQuote = null;
+			}
+			continue;
+		}
+		if (
+			(ch === '"' || ch === "'") &&
+			(i === 0 || /[\s[,]/.test(raw[i - 1]))
+		) {
+			inQuote = ch;
+			continue;
+		}
+		if (ch === "#" && (i === 0 || /\s/.test(raw[i - 1]))) {
+			return raw.slice(0, i).trimEnd();
+		}
+	}
+	return raw;
+};
+
 const unquote = (value) => {
 	const trimmed = value.trim();
 	if (
-		(trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-		(trimmed.startsWith("'") && trimmed.endsWith("'"))
+		trimmed.length >= 2 &&
+		trimmed.startsWith('"') &&
+		trimmed.endsWith('"')
 	) {
-		return trimmed.slice(1, -1);
+		return trimmed.slice(1, -1).replace(/\\(["\\])/g, "$1");
+	}
+	if (
+		trimmed.length >= 2 &&
+		trimmed.startsWith("'") &&
+		trimmed.endsWith("'")
+	) {
+		return trimmed.slice(1, -1).replace(/''/g, "'");
 	}
 	return trimmed;
 };
 
+const parseInlineArray = (inner) => {
+	const items = [];
+	let current = "";
+	let inQuote = null;
+
+	for (let i = 0; i < inner.length; i += 1) {
+		const ch = inner[i];
+		if (inQuote) {
+			if (inQuote === '"' && ch === "\\" && i + 1 < inner.length) {
+				current += ch + inner[i + 1];
+				i += 1;
+				continue;
+			}
+			if (ch === inQuote) {
+				if (inQuote === "'" && inner[i + 1] === "'") {
+					current += "''";
+					i += 1;
+					continue;
+				}
+				inQuote = null;
+			}
+			current += ch;
+			continue;
+		}
+
+		if ((ch === '"' || ch === "'") && current.trim() === "") {
+			inQuote = ch;
+			current += ch;
+			continue;
+		}
+
+		if (ch === ",") {
+			if (current.trim() !== "") {
+				items.push(unquote(current));
+			}
+			current = "";
+			continue;
+		}
+
+		current += ch;
+	}
+
+	if (current.trim() !== "") {
+		items.push(unquote(current));
+	}
+
+	return items;
+};
+
 const parseScalar = (raw) => {
-	const trimmed = raw.trim();
+	const trimmed = stripInlineComment(raw).trim();
 	if (trimmed === "true") return true;
 	if (trimmed === "false") return false;
 	if (/^-?\d+$/.test(trimmed)) return Number(trimmed);
 	if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
 		const inner = trimmed.slice(1, -1).trim();
 		if (!inner) return [];
-		return inner.split(",").map((item) => unquote(item));
+		return parseInlineArray(inner);
 	}
 	return unquote(trimmed);
 };
 
 export const parseFrontmatter = (rawMarkdown) => {
-	const normalized = rawMarkdown.replace(/\r\n/g, "\n");
+	const normalized = rawMarkdown.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
 	const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
 
 	if (!match) {
@@ -53,11 +142,12 @@ export const parseFrontmatter = (rawMarkdown) => {
 		const keyValueMatch = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
 		if (keyValueMatch) {
 			const [, key, rawValue] = keyValueMatch;
-			if (rawValue.trim() === "") {
+			const cleanedValue = stripInlineComment(rawValue).trim();
+			if (cleanedValue === "") {
 				data[key] = [];
 				currentArrayKey = key;
 			} else {
-				data[key] = parseScalar(rawValue);
+				data[key] = parseScalar(cleanedValue);
 				currentArrayKey = null;
 			}
 		}

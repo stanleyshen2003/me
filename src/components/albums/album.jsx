@@ -13,6 +13,7 @@ const Album = (props) => {
 	const {
 		title,
 		description,
+		lang,
 		date,
 		photoCount,
 		link,
@@ -59,8 +60,12 @@ const Album = (props) => {
 							</span>
 						)}
 					</div>
-					<h2 className="album-title">{title}</h2>
-					<p className="album-description">{description}</p>
+					<h2 className="album-title" lang={lang || undefined}>
+						{title}
+					</h2>
+					<p className="album-description" lang={lang || undefined}>
+						{description}
+					</p>
 					<div className="album-link">
 						<span>View Album</span>
 						<FontAwesomeIcon

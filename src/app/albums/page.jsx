@@ -54,6 +54,7 @@ export default function AlbumsPage() {
 									<Album
 										title={album.title}
 										description={album.description}
+										lang={album.lang}
 										date={album.date}
 										photoCount={album.photos.length}
 										link={`/album/${album.slug}/`}

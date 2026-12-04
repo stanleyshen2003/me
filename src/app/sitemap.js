@@ -4,6 +4,12 @@ import myAlbums from "../content/albums";
 
 export const dynamic = "force-static";
 
+const parseValidDate = (value) => {
+	if (!value) return undefined;
+	const parsed = new Date(value);
+	return Number.isNaN(parsed.getTime()) ? undefined : parsed;
+};
+
 export default function sitemap() {
 	const staticPages = [
 		{ url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1.0 },
@@ -29,12 +35,17 @@ export default function sitemap() {
 		},
 	];
 
-	const articlePages = getAllArticles().map((article) => ({
-		url: absoluteUrl(`/article/${article.slug}`),
-		lastModified: article.isoDate ? new Date(article.isoDate) : undefined,
-		changeFrequency: "monthly",
-		priority: 0.85,
-	}));
+	const articlePages = getAllArticles().map((article) => {
+		const lastModified = parseValidDate(
+			article.updatedAt || article.isoDate
+		);
+		return {
+			url: absoluteUrl(`/article/${article.slug}`),
+			...(lastModified ? { lastModified } : {}),
+			changeFrequency: "monthly",
+			priority: 0.85,
+		};
+	});
 
 	const albumPages = myAlbums.map((album) => ({
 		url: absoluteUrl(`/album/${album.slug}`),

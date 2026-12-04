@@ -28,6 +28,7 @@ const ArticleImageLightbox = ({ image, onClose }) => {
 			close={onClose}
 			slides={image ? [image] : []}
 			plugins={[Zoom]}
+			carousel={{ finite: true }}
 			zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true }}
 			render={{
 				buttonPrev: () => null,

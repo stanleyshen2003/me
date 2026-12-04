@@ -71,6 +71,8 @@ export default function AboutPage() {
 									<img
 										src={withBase("about.webp")}
 										alt="Stanley Shen"
+										width={1024}
+										height={1068}
 										className="about-image"
 									/>
 								</div>

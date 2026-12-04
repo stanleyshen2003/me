@@ -4,10 +4,55 @@ import React, { useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import rehypeSlug from "rehype-slug";
 import rehypeHighlight from "rehype-highlight";
 
 import withBase from "../../shared/utils/asset";
+
+const SANITIZE_SCHEMA = {
+	...defaultSchema,
+	tagNames: Array.from(
+		new Set([...(defaultSchema.tagNames || []), "details", "summary"])
+	),
+	attributes: {
+		...defaultSchema.attributes,
+		details: [...(defaultSchema.attributes?.details || []), "open", "lang"],
+		div: [
+			...(defaultSchema.attributes?.div || []).filter(
+				(attr) => (Array.isArray(attr) ? attr[0] : attr) !== "className"
+			),
+			["className", "dev-image-grid"],
+			"lang",
+		],
+		p: [...(defaultSchema.attributes?.p || []), "lang"],
+		blockquote: [...(defaultSchema.attributes?.blockquote || []), "lang"],
+		h1: [...(defaultSchema.attributes?.h1 || []), "id"],
+		h2: [...(defaultSchema.attributes?.h2 || []), "id"],
+		h3: [...(defaultSchema.attributes?.h3 || []), "id"],
+		h4: [...(defaultSchema.attributes?.h4 || []), "id"],
+		h5: [...(defaultSchema.attributes?.h5 || []), "id"],
+		h6: [...(defaultSchema.attributes?.h6 || []), "id"],
+		code: [
+			...(defaultSchema.attributes?.code || []).filter(
+				(attr) => (Array.isArray(attr) ? attr[0] : attr) !== "className"
+			),
+			["className", /^language-./, /^hljs/],
+		],
+		span: [
+			...(defaultSchema.attributes?.span || []).filter(
+				(attr) => (Array.isArray(attr) ? attr[0] : attr) !== "className"
+			),
+			["className", /^hljs/],
+		],
+		pre: [
+			...(defaultSchema.attributes?.pre || []).filter(
+				(attr) => (Array.isArray(attr) ? attr[0] : attr) !== "className"
+			),
+			["className", /^language-./, /^hljs/],
+		],
+	},
+};
 
 const CALLOUT_PATTERN = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i;
 
@@ -139,9 +184,56 @@ const MarkdownRenderer = ({ content, onImageClick }) => {
 				);
 				if (
 					meaningfulChildren.length === 1 &&
+					meaningfulChildren[0].type === "element" &&
 					meaningfulChildren[0].tagName === "img"
 				) {
-					return <React.Fragment>{children}</React.Fragment>;
+					const imgProps = meaningfulChildren[0].properties || {};
+					const resolvedSrc = resolveAssetUrl(
+						typeof imgProps.src === "string" ? imgProps.src : ""
+					);
+					const alt =
+						typeof imgProps.alt === "string" ? imgProps.alt : "";
+					const title =
+						typeof imgProps.title === "string"
+							? imgProps.title
+							: undefined;
+
+					const imageElement = (
+						<img
+							src={resolvedSrc}
+							alt={alt}
+							title={title}
+							width={imgProps.width}
+							height={imgProps.height}
+							loading="lazy"
+							decoding="async"
+							className={onImageClick ? "is-zoomable" : undefined}
+						/>
+					);
+
+					return (
+						<figure className="dev-figure" lang={props.lang}>
+							{onImageClick ? (
+								<button
+									type="button"
+									className="dev-figure-zoom-btn"
+									onClick={() =>
+										onImageClick(resolvedSrc, alt)
+									}
+									aria-label={
+										alt
+											? `Zoom image: ${alt}`
+											: "Zoom image"
+									}
+								>
+									{imageElement}
+								</button>
+							) : (
+								imageElement
+							)}
+							{alt && <figcaption>{alt}</figcaption>}
+						</figure>
+					);
 				}
 				return <p {...props}>{children}</p>;
 			},
@@ -163,43 +255,17 @@ const MarkdownRenderer = ({ content, onImageClick }) => {
 				);
 			},
 			img: ({ src, alt = "", title, ...props }) => {
-				const resolvedSrc = resolveAssetUrl(src);
-				const handleClick = () => {
-					if (onImageClick) {
-						onImageClick(resolvedSrc, alt);
-					}
-				};
-
-				const imageElement = (
+				const imgProps = { ...props };
+				delete imgProps.node;
+				return (
 					<img
-						src={resolvedSrc}
+						src={resolveAssetUrl(src)}
 						alt={alt}
 						title={title}
 						loading="lazy"
 						decoding="async"
-						className={onImageClick ? "is-zoomable" : undefined}
-						{...props}
+						{...imgProps}
 					/>
-				);
-
-				return (
-					<figure className="dev-figure">
-						{onImageClick ? (
-							<button
-								type="button"
-								className="dev-figure-zoom-btn"
-								onClick={handleClick}
-								aria-label={
-									alt ? `Zoom image: ${alt}` : "Zoom image"
-								}
-							>
-								{imageElement}
-							</button>
-						) : (
-							imageElement
-						)}
-						{alt && <figcaption>{alt}</figcaption>}
-					</figure>
 				);
 			},
 			table: ({ children, ...props }) => (
@@ -214,7 +280,12 @@ const MarkdownRenderer = ({ content, onImageClick }) => {
 	return (
 		<ReactMarkdown
 			remarkPlugins={[remarkGfm]}
-			rehypePlugins={[rehypeRaw, rehypeSlug, rehypeHighlight]}
+			rehypePlugins={[
+				rehypeRaw,
+				[rehypeSanitize, SANITIZE_SCHEMA],
+				rehypeSlug,
+				rehypeHighlight,
+			]}
 			components={components}
 		>
 			{content}

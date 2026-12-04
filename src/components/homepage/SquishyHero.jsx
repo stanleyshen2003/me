@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+	useSyncExternalStore,
+} from "react";
 import withBase from "../../shared/utils/asset";
 
 import "./styles/squishyHero.css";
@@ -163,10 +169,37 @@ const computeCoverTransform = (imgWidth, imgHeight) => {
 	return { scaleX: 1, scaleY, offsetX: 0, offsetY: (1 - scaleY) * 0.5 };
 };
 
+const subscribeReducedMotion = (callback) => {
+	const reducedMotionQuery = window.matchMedia?.(
+		"(prefers-reduced-motion: reduce)"
+	);
+	if (!reducedMotionQuery) return () => {};
+	if (reducedMotionQuery.addEventListener) {
+		reducedMotionQuery.addEventListener("change", callback);
+		return () =>
+			reducedMotionQuery.removeEventListener("change", callback);
+	}
+	reducedMotionQuery.addListener?.(callback);
+	return () => reducedMotionQuery.removeListener?.(callback);
+};
+
+const getReducedMotionSnapshot = () =>
+	Boolean(
+		window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
+	);
+
+const getReducedMotionServerSnapshot = () => false;
+
 const SquishyHero = () => {
 	const stageRef = useRef(null);
 	const canvasRef = useRef(null);
 	const engineRef = useRef(null);
+
+	const prefersReducedMotion = useSyncExternalStore(
+		subscribeReducedMotion,
+		getReducedMotionSnapshot,
+		getReducedMotionServerSnapshot
+	);
 
 	const [webglActive, setWebglActive] = useState(false);
 	const [isDragging, setIsDragging] = useState(false);
@@ -175,14 +208,7 @@ const SquishyHero = () => {
 	useEffect(() => {
 		const stageEl = stageRef.current;
 		const canvas = canvasRef.current;
-		if (!stageEl || !canvas) return undefined;
-
-		const reducedMotionQuery = window.matchMedia?.(
-			"(prefers-reduced-motion: reduce)"
-		);
-		if (reducedMotionQuery?.matches) {
-			return undefined;
-		}
+		if (!stageEl || !canvas || prefersReducedMotion) return undefined;
 
 		const attrs = {
 			alpha: true,
@@ -196,7 +222,7 @@ const SquishyHero = () => {
 		const gl =
 			canvas.getContext("webgl", attrs) ||
 			canvas.getContext("experimental-webgl", attrs);
-		if (!gl) return undefined;
+		if (!gl || gl.isContextLost()) return undefined;
 
 		const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
 		const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
@@ -359,9 +385,12 @@ const SquishyHero = () => {
 		let targetTiltY = 0;
 
 		let rafId = null;
+		let initRenderRafId = null;
 		let lastTime = 0;
 		let accumulator = 0;
+		let lastEnergy = Infinity;
 		let quietFrames = 0;
+		let suppressClickUntil = 0;
 
 		// Reaction state machine counters & timers
 		let reactionTimer = 0;
@@ -394,6 +423,7 @@ const SquishyHero = () => {
 		let touchHoldLocked = false;
 		let touchStartClientX = 0;
 		let touchStartClientY = 0;
+		let activeTouchId = null;
 
 		const clearTouchHold = () => {
 			if (touchHoldTimer) {
@@ -748,43 +778,51 @@ const SquishyHero = () => {
 			if (rawDt > MAX_FRAME_DT) rawDt = MAX_FRAME_DT;
 
 			let isCrossfading = false;
+			let crossfadeChanged = false;
 			if (mixProgress < 0.998) {
 				mixProgress = Math.min(
 					1.0,
-					mixProgress + (1.0 - mixProgress) * (1.0 - Math.exp(-rawDt * fadeSpeed))
+					mixProgress +
+						(1.0 - mixProgress) * (1.0 - Math.exp(-rawDt * fadeSpeed))
 				);
 				isCrossfading = true;
-			} else {
+				crossfadeChanged = true;
+			} else if (mixProgress < 1.0 || fromKey !== toKey) {
 				mixProgress = 1.0;
 				fromKey = toKey;
+				crossfadeChanged = true;
 			}
 
 			accumulator += rawDt;
 			let substeps = 0;
-			let energy = 0;
 			while (accumulator >= FIXED_DT && substeps < MAX_SUBSTEPS) {
-				energy = stepPhysicsSubstep(FIXED_DT);
+				lastEnergy = stepPhysicsSubstep(FIXED_DT);
 				accumulator -= FIXED_DT;
 				substeps++;
 			}
-			if (substeps === 0) {
-				energy = stepPhysicsSubstep(Math.max(rawDt, 1e-4));
+			if (substeps === MAX_SUBSTEPS && accumulator > FIXED_DT) {
+				accumulator = 0;
 			}
 
-			stageEl.style.transform =
-				Math.abs(tiltX) > 0.02 || Math.abs(tiltY) > 0.02
-					? `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`
-					: "";
-
-			updateVertexBuffer();
-			renderOnce();
+			if (substeps > 0) {
+				stageEl.style.transform =
+					Math.abs(tiltX) > 0.02 || Math.abs(tiltY) > 0.02
+						? `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`
+						: "";
+				updateVertexBuffer();
+			}
+			if (substeps > 0 || crossfadeChanged) {
+				renderOnce();
+			}
 
 			if (
 				!pointer.dragging &&
 				!isCrossfading &&
-				energy < SLEEP_ENERGY_EPS
+				lastEnergy < SLEEP_ENERGY_EPS
 			) {
-				quietFrames++;
+				if (substeps > 0) {
+					quietFrames++;
+				}
 				if (quietFrames >= QUIET_FRAMES_TO_SLEEP) {
 					stageEl.style.transform = "";
 					return;
@@ -799,6 +837,7 @@ const SquishyHero = () => {
 		function wake() {
 			if (destroyed) return;
 			quietFrames = 0;
+			lastEnergy = Infinity;
 			if (rafId === null) {
 				lastTime = performance.now();
 				accumulator = 0;
@@ -806,7 +845,7 @@ const SquishyHero = () => {
 			}
 		}
 
-		// Load resting face first (high priority), then preload all reaction faces lazily
+		// Load resting face first; defer reaction faces until first interaction/focus
 		const loadFace = (key, src) => {
 			if (destroyed) return;
 			const tex = createPlaceholderTexture(gl);
@@ -823,7 +862,7 @@ const SquishyHero = () => {
 			const img = new window.Image();
 			img.decoding = "async";
 			img.onload = () => {
-				if (destroyed) return;
+				if (destroyed || gl.isContextLost()) return;
 				const cover = computeCoverTransform(
 					img.naturalWidth || img.width,
 					img.naturalHeight || img.height
@@ -847,20 +886,49 @@ const SquishyHero = () => {
 				if (key === "rest") {
 					setWebglActive(true);
 					renderOnce();
+					initRenderRafId = window.requestAnimationFrame(() => {
+						initRenderRafId = null;
+						if (!destroyed && !gl.isContextLost()) {
+							renderOnce();
+						}
+					});
+				} else if (
+					key === "hovered" &&
+					pointer.hoverActive &&
+					!pointer.dragging &&
+					!activeReactionLocked &&
+					toKey === "rest"
+				) {
+					switchFace("hovered", 12.0);
 				}
 			};
 			img.src = src;
 		};
 
-		loadFace("rest", DRAGON_FACES.rest);
-		const preloadTimer = window.setTimeout(() => {
+		let reactionsLoaded = false;
+		const ensureReactionsLoaded = () => {
+			if (destroyed || reactionsLoaded) return;
+			reactionsLoaded = true;
 			for (const [key, src] of Object.entries(DRAGON_FACES)) {
 				if (key !== "rest") loadFace(key, src);
 			}
-		}, 120);
+		};
+
+		loadFace("rest", DRAGON_FACES.rest);
+
+		const onPointerEnter = () => {
+			ensureReactionsLoaded();
+		};
+
+		const onFocus = () => {
+			ensureReactionsLoaded();
+		};
 
 		const onPointerDown = (e) => {
+			if (destroyed) return;
 			if (e.pointerType === "mouse" && e.button !== 0) return;
+			if (pointer.dragging) return;
+			ensureReactionsLoaded();
 			const pt = clientToClip(e.clientX, e.clientY);
 			clearReactionTimer();
 
@@ -884,6 +952,7 @@ const SquishyHero = () => {
 			if (e.pointerType === "touch") {
 				touchStartClientX = e.clientX;
 				touchStartClientY = e.clientY;
+				activeTouchId = null;
 				clearTouchHold();
 				touchHoldTimer = window.setTimeout(() => {
 					touchHoldLocked = true;
@@ -899,6 +968,7 @@ const SquishyHero = () => {
 		};
 
 		const onPointerMove = (e) => {
+			if (destroyed) return;
 			const pt = clientToClip(e.clientX, e.clientY);
 			if (pointer.dragging && e.pointerId === pointer.activeId) {
 				const dmx = pt.x - pointer.curX;
@@ -943,6 +1013,7 @@ const SquishyHero = () => {
 						wake();
 					}
 				} else {
+					ensureReactionsLoaded();
 					pointer.hoverActive = true;
 					if (!activeReactionLocked) {
 						switchFace("hovered", 12.0);
@@ -952,8 +1023,12 @@ const SquishyHero = () => {
 		};
 
 		const endDrag = (e, cancelled = false) => {
+			if (destroyed || !pointer.dragging || e.pointerId !== pointer.activeId) {
+				return;
+			}
 			clearTouchHold();
-			if (!pointer.dragging || e.pointerId !== pointer.activeId) return;
+			activeTouchId = null;
+			suppressClickUntil = performance.now() + 400;
 			const elapsed = performance.now() - pointer.downTime;
 			const wasClick =
 				!cancelled && pointer.movedDist < 0.06 && elapsed < 320;
@@ -1010,78 +1085,174 @@ const SquishyHero = () => {
 		const onPointerUp = (e) => endDrag(e, false);
 		const onPointerCancel = (e) => endDrag(e, true);
 		const onPointerLeave = () => {
+			if (destroyed) return;
 			pointer.hoverActive = false;
 			if (!pointer.dragging && !activeReactionLocked) {
 				switchFace("rest", 9.0);
 			}
 		};
 
+		const onTouchStart = (e) => {
+			if (destroyed || !pointer.dragging || activeTouchId !== null) {
+				return;
+			}
+			const first = e.changedTouches?.[0];
+			if (first) {
+				activeTouchId = first.identifier;
+			}
+		};
+
 		const onTouchMove = (e) => {
-			if (!pointer.dragging || !e.touches.length) return;
-			const t = e.touches[0];
-			const dx = Math.abs(t.clientX - touchStartClientX);
-			const dy = Math.abs(t.clientY - touchStartClientY);
+			if (
+				destroyed ||
+				!pointer.dragging ||
+				pointer.activeId === null ||
+				!e.touches.length
+			) {
+				return;
+			}
+			if (e.pointerId !== undefined && e.pointerId !== pointer.activeId) {
+				return;
+			}
+			const touches = Array.from(e.touches);
+			const activeTouch =
+				activeTouchId !== null
+					? touches.find((touch) => touch.identifier === activeTouchId)
+					: touches[0];
+			if (!activeTouch) return;
+
+			const dx = Math.abs(activeTouch.clientX - touchStartClientX);
+			const dy = Math.abs(activeTouch.clientY - touchStartClientY);
 			if (touchHoldLocked || dx > dy * 1.1) {
 				e.preventDefault();
 			} else if (dy > 14 && !touchHoldLocked) {
-				clearTouchHold();
+				const isActiveTouchMoving =
+					activeTouchId === null ||
+					Array.from(e.changedTouches || []).some(
+						(touch) => touch.identifier === activeTouchId
+					);
+				if (isActiveTouchMoving) {
+					clearTouchHold();
+				}
 			}
 		};
 
 		const onContextLost = (e) => {
 			e.preventDefault();
+			destroyed = true;
+			clearTouchHold();
+			activeTouchId = null;
+			clearReactionTimer();
+			if (streakResetTimer) {
+				window.clearTimeout(streakResetTimer);
+				streakResetTimer = 0;
+			}
+			if (rafId !== null) {
+				window.cancelAnimationFrame(rafId);
+				rafId = null;
+			}
+			if (initRenderRafId !== null) {
+				window.cancelAnimationFrame(initRenderRafId);
+				initRenderRafId = null;
+			}
+			pointer.dragging = false;
+			pointer.activeId = null;
+			pointer.hoverActive = false;
+			stageEl.style.transform = "";
+			engineRef.current = null;
+			setIsDragging(false);
 			setWebglActive(false);
 		};
 
+		canvas.addEventListener("pointerenter", onPointerEnter);
 		canvas.addEventListener("pointerdown", onPointerDown);
 		canvas.addEventListener("pointermove", onPointerMove);
 		canvas.addEventListener("pointerup", onPointerUp);
 		canvas.addEventListener("pointercancel", onPointerCancel);
 		canvas.addEventListener("pointerleave", onPointerLeave);
+		canvas.addEventListener("touchstart", onTouchStart, { passive: true });
 		canvas.addEventListener("touchmove", onTouchMove, { passive: false });
+		canvas.addEventListener("focus", onFocus);
 		canvas.addEventListener("webglcontextlost", onContextLost);
 
 		const resizeObserver =
 			typeof ResizeObserver !== "undefined"
-				? new ResizeObserver(() => resizeCanvas())
+				? new ResizeObserver(() => {
+						if (!destroyed) resizeCanvas();
+					})
 				: null;
 		resizeObserver?.observe(stageEl);
 		resizeCanvas();
 
+		const boop = () => {
+			if (destroyed) return;
+			ensureReactionsLoaded();
+			applyRadialPulse(0, 0, 2.8, 0.36);
+			const tapKey = TAPPED_POOL[tappedCursor % TAPPED_POOL.length];
+			tappedCursor += 1;
+			holdReaction(tapKey, 1050, 22.0);
+		};
+
 		engineRef.current = {
-			boop: () => {
-				applyRadialPulse(0, 0, 2.8, 0.36);
-				const tapKey = TAPPED_POOL[tappedCursor % TAPPED_POOL.length];
-				tappedCursor += 1;
-				holdReaction(tapKey, 1050, 22.0);
+			boop,
+			handleClick: () => {
+				if (destroyed) return;
+				if (performance.now() < suppressClickUntil) {
+					suppressClickUntil = 0;
+					return;
+				}
+				setHasInteracted(true);
+				boop();
 			},
 		};
 
 		return () => {
 			destroyed = true;
 			clearTouchHold();
+			activeTouchId = null;
 			clearReactionTimer();
-			if (preloadTimer) window.clearTimeout(preloadTimer);
-			if (streakResetTimer) window.clearTimeout(streakResetTimer);
-			if (rafId !== null) window.cancelAnimationFrame(rafId);
+			if (streakResetTimer) {
+				window.clearTimeout(streakResetTimer);
+				streakResetTimer = 0;
+			}
+			if (rafId !== null) {
+				window.cancelAnimationFrame(rafId);
+				rafId = null;
+			}
+			if (initRenderRafId !== null) {
+				window.cancelAnimationFrame(initRenderRafId);
+				initRenderRafId = null;
+			}
 			resizeObserver?.disconnect();
+			canvas.removeEventListener("pointerenter", onPointerEnter);
 			canvas.removeEventListener("pointerdown", onPointerDown);
 			canvas.removeEventListener("pointermove", onPointerMove);
 			canvas.removeEventListener("pointerup", onPointerUp);
 			canvas.removeEventListener("pointercancel", onPointerCancel);
 			canvas.removeEventListener("pointerleave", onPointerLeave);
+			canvas.removeEventListener("touchstart", onTouchStart);
 			canvas.removeEventListener("touchmove", onTouchMove);
+			canvas.removeEventListener("focus", onFocus);
 			canvas.removeEventListener("webglcontextlost", onContextLost);
-			faceTextures.forEach((entry) => {
-				if (entry.tex) gl.deleteTexture(entry.tex);
-			});
+			if (!gl.isContextLost()) {
+				faceTextures.forEach((entry) => {
+					if (entry.tex) gl.deleteTexture(entry.tex);
+				});
+				if (fallbackTex.tex) gl.deleteTexture(fallbackTex.tex);
+				if (vertexBuffer) gl.deleteBuffer(vertexBuffer);
+				if (indexBuffer) gl.deleteBuffer(indexBuffer);
+				if (program) gl.deleteProgram(program);
+			}
 			faceTextures.clear();
-			if (fallbackTex.tex) gl.deleteTexture(fallbackTex.tex);
-			if (vertexBuffer) gl.deleteBuffer(vertexBuffer);
-			if (indexBuffer) gl.deleteBuffer(indexBuffer);
-			if (program) gl.deleteProgram(program);
+			stageEl.style.transform = "";
 			engineRef.current = null;
+			setIsDragging(false);
+			setWebglActive(false);
 		};
+	}, [prefersReducedMotion]);
+
+	const handleClick = useCallback(() => {
+		engineRef.current?.handleClick();
 	}, []);
 
 	const handleKeyDown = useCallback((e) => {
@@ -1113,22 +1284,31 @@ const SquishyHero = () => {
 				<canvas
 					ref={canvasRef}
 					className="squishy-canvas"
-					role="button"
-					tabIndex={0}
-					aria-label={`${REST_ALT}. Click or drag to squish and bounce.`}
+					hidden={!webglActive}
+					role={webglActive ? "button" : undefined}
+					tabIndex={webglActive ? 0 : -1}
+					aria-hidden={!webglActive || undefined}
+					aria-label={
+						webglActive
+							? `${REST_ALT}. Click or drag to squish and bounce.`
+							: undefined
+					}
+					onClick={handleClick}
 					onKeyDown={handleKeyDown}
 				/>
 			</div>
 
-			<div className="squishy-controls">
-				<span
-					className={`squishy-hint ${
-						hasInteracted ? "is-faded" : ""
-					}`}
-				>
-					Click or drag to squish
-				</span>
-			</div>
+			{webglActive && (
+				<div className="squishy-controls">
+					<span
+						className={`squishy-hint ${
+							hasInteracted ? "is-faded" : ""
+						}`}
+					>
+						Click or drag to squish
+					</span>
+				</div>
+			)}
 		</div>
 	);
 };

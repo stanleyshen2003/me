@@ -98,8 +98,8 @@ const AlbumPhotoImage = ({
 			)}
 			<img
 				key={retryCount}
-				ref={imgRef}
 				{...imgProps}
+				ref={imgRef}
 				loading={isEager ? "eager" : "lazy"}
 				fetchPriority={fetchPriority}
 				decoding="async"
@@ -129,7 +129,7 @@ const ReadAlbumClient = ({ album }) => {
 	const galleryRef = useRef(null);
 	const pendingFocusIndexRef = useRef(null);
 	const lightboxPreloadedRef = useRef(false);
-	const lastTriggerElRef = useRef(null);
+	const lastTriggerIndexRef = useRef(null);
 	const wasLightboxOpenRef = useRef(false);
 
 	useEffect(() => {
@@ -145,15 +145,18 @@ const ReadAlbumClient = ({ album }) => {
 		const isOpen = lightboxIndex >= 0;
 		let frameId;
 		if (wasLightboxOpenRef.current && !isOpen) {
-			const triggerEl = lastTriggerElRef.current;
-			lastTriggerElRef.current = null;
-			if (
-				triggerEl &&
-				triggerEl.isConnected &&
-				typeof triggerEl.focus === "function"
-			) {
+			const triggerIndex = lastTriggerIndexRef.current;
+			lastTriggerIndexRef.current = null;
+			if (triggerIndex !== null) {
 				frameId = window.requestAnimationFrame(() => {
-					if (triggerEl.isConnected) {
+					const triggerEl = galleryRef.current?.querySelector(
+						`[data-photo-index="${triggerIndex}"]`
+					);
+					if (
+						triggerEl &&
+						triggerEl.isConnected &&
+						typeof triggerEl.focus === "function"
+					) {
 						triggerEl.focus();
 					}
 				});
@@ -282,7 +285,9 @@ const ReadAlbumClient = ({ album }) => {
 	const preloadLightboxChunk = useCallback(() => {
 		if (!lightboxPreloadedRef.current) {
 			lightboxPreloadedRef.current = true;
-			loadLightbox();
+			loadLightbox().catch(() => {
+				lightboxPreloadedRef.current = false;
+			});
 		}
 	}, []);
 
@@ -304,13 +309,7 @@ const ReadAlbumClient = ({ album }) => {
 				return;
 			}
 
-			const activeEl = document.activeElement;
-			lastTriggerElRef.current =
-				activeEl instanceof HTMLElement && activeEl !== document.body
-					? activeEl
-					: galleryRef.current?.querySelector(
-							`[data-photo-index="${index}"]`
-					  ) || activeEl;
+			lastTriggerIndexRef.current = index;
 			setLightboxMounted(true);
 			setLightboxIndex(index);
 		},
@@ -340,9 +339,17 @@ const ReadAlbumClient = ({ album }) => {
 						</span>
 					</div>
 
-					<h1 className="title read-album-title">{album.title}</h1>
+					<h1
+						className="title read-album-title"
+						lang={album.lang || undefined}
+					>
+						{album.title}
+					</h1>
 
-					<p className="subtitle read-album-subtitle">
+					<p
+						className="subtitle read-album-subtitle"
+						lang={album.lang || undefined}
+					>
 						{album.description}
 					</p>
 

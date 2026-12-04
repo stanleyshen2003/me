@@ -15,6 +15,7 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 	const articleBodyRef = useRef(null);
 	const desktopTocRef = useRef(null);
 	const mobileTocRef = useRef(null);
+	const mobileTocSummaryRef = useRef(null);
 	const [headings, setHeadings] = useState([]);
 	const [activeHeadingId, setActiveHeadingId] = useState("");
 	const [lightboxImage, setLightboxImage] = useState(null);
@@ -25,12 +26,31 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 			return undefined;
 		}
 
-		const nodes = Array.from(container.querySelectorAll("h2[id], h3[id]"));
-		const extracted = nodes.map((el) => ({
-			id: el.id,
-			text: el.textContent?.trim() || "",
-			level: el.tagName === "H3" ? 3 : 2,
-		}));
+		const nodes = Array.from(container.querySelectorAll("h2, h3"));
+		const usedIds = new Set(
+			nodes.map((el) => el.id?.trim()).filter(Boolean)
+		);
+		const assignedIds = new Set();
+		const extracted = nodes.map((el, index) => {
+			let id = el.id?.trim() || "";
+			if (!id || assignedIds.has(id)) {
+				let candidate = `section-${index}`;
+				let suffix = 1;
+				while (usedIds.has(candidate) || assignedIds.has(candidate)) {
+					candidate = `section-${index}-${suffix}`;
+					suffix += 1;
+				}
+				id = candidate;
+				el.id = id;
+			}
+			usedIds.add(id);
+			assignedIds.add(id);
+			return {
+				id,
+				text: el.textContent?.trim() || "",
+				level: el.tagName === "H3" ? 3 : 2,
+			};
+		});
 		setHeadings(extracted);
 		setActiveHeadingId(extracted[0]?.id || "");
 
@@ -123,8 +143,13 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 	}, []);
 
 	const handleMobileTocKeyDown = useCallback((event) => {
-		if (event.key === "Escape" && mobileTocRef.current?.open) {
-			mobileTocRef.current.open = false;
+		const details = mobileTocRef.current;
+		if (event.key === "Escape" && details?.open) {
+			const hadFocusInside = details.contains(document.activeElement);
+			details.open = false;
+			if (hadFocusInside) {
+				mobileTocSummaryRef.current?.focus();
+			}
 		}
 	}, []);
 
@@ -209,7 +234,10 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 							className="read-article-toc-mobile"
 							onKeyDown={handleMobileTocKeyDown}
 						>
-							<summary className="read-article-toc-mobile-summary">
+							<summary
+								ref={mobileTocSummaryRef}
+								className="read-article-toc-mobile-summary"
+							>
 								<span className="read-article-toc-mobile-label">
 									On this page
 								</span>
@@ -243,6 +271,11 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 												className={
 													activeHeadingId === item.id
 														? "is-active"
+														: undefined
+												}
+												aria-current={
+													activeHeadingId === item.id
+														? "location"
 														: undefined
 												}
 												onClick={() =>
@@ -334,6 +367,11 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 											className={
 												activeHeadingId === item.id
 													? "is-active"
+													: undefined
+											}
+											aria-current={
+												activeHeadingId === item.id
+													? "location"
 													: undefined
 											}
 											onClick={() =>

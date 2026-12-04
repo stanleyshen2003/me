@@ -47,11 +47,32 @@ def resize_to_max_dim(img: Image.Image, max_dim: int) -> Image.Image:
     return img.resize(new_size, Image.Resampling.LANCZOS)
 
 
+def validate_album_name(album_name: str) -> str:
+    if (
+        not album_name
+        or album_name in {".", ".."}
+        or album_name.lower() == "representative"
+        or "/" in album_name
+        or "\\" in album_name
+        or "\x00" in album_name
+        or Path(album_name).is_absolute()
+        or Path(album_name).name != album_name
+    ):
+        raise SystemExit(
+            f"Invalid --album name '{album_name}': must be a single safe directory name "
+            "(not '.', '..', 'representative', or a path)."
+        )
+    return album_name
+
+
 def save_webp(img: Image.Image, dest: Path, quality: int) -> tuple[int, int]:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    # Preserve alpha if present, otherwise convert to RGB for smaller WebP files
+    # Preserve alpha/palette transparency if present, otherwise convert to RGB for smaller WebP files
+    has_transparency = "A" in img.getbands() or "transparency" in img.info
     if img.mode not in ("RGB", "RGBA"):
-        img = img.convert("RGBA" if "A" in img.getbands() else "RGB")
+        img = img.convert("RGBA" if has_transparency else "RGB")
+    elif img.mode == "RGB" and "transparency" in img.info:
+        img = img.convert("RGBA")
     img.save(dest, "WEBP", quality=quality, method=6)
     return img.width, img.height
 
@@ -59,7 +80,20 @@ def save_webp(img: Image.Image, dest: Path, quality: int) -> tuple[int, int]:
 def import_source_images(
     input_dir: Path, album_dir: Path, max_width: int, quality: int
 ) -> None:
-    album_dir.mkdir(parents=True, exist_ok=True)
+    if not input_dir.is_dir():
+        raise SystemExit(f"Input directory does not exist: {input_dir}")
+
+    input_resolved = input_dir.resolve()
+    album_resolved = album_dir.resolve()
+    if (
+        input_resolved == album_resolved
+        or input_resolved.is_relative_to(album_resolved)
+        or album_resolved.is_relative_to(input_resolved)
+    ):
+        raise SystemExit(
+            f"Input directory ({input_resolved}) must not overlap with album output directory ({album_resolved})."
+        )
+
     sources = sorted(
         (
             p
@@ -71,6 +105,21 @@ def import_source_images(
     if not sources:
         raise SystemExit(f"No supported images found in {input_dir}")
 
+    seen_stems: dict[str, Path] = {}
+    duplicates: list[tuple[str, str]] = []
+    for src in sources:
+        stem_key = src.stem.lower()
+        if stem_key in seen_stems:
+            duplicates.append((seen_stems[stem_key].name, src.name))
+        else:
+            seen_stems[stem_key] = src
+    if duplicates:
+        pairs = ", ".join(f"({a}, {b})" for a, b in duplicates)
+        raise SystemExit(
+            f"Duplicate filename stems in {input_dir}: {pairs}. Rename files so each stem is unique."
+        )
+
+    album_dir.mkdir(parents=True, exist_ok=True)
     for src in sources:
         dest = album_dir / f"{src.stem}.webp"
         with Image.open(src) as img:
@@ -78,6 +127,28 @@ def import_source_images(
             img = resize_to_max_width(img, max_width)
             save_webp(img, dest, quality)
         print(f"Converted {src.name} -> {dest.relative_to(REPO_ROOT)}")
+
+
+def load_existing_alts(manifest_path: Path) -> dict[str, str]:
+    if not manifest_path.is_file():
+        return {}
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"Warning: Could not read existing manifest {manifest_path}: {exc}")
+        return {}
+    if not isinstance(data, list):
+        return {}
+    alts: dict[str, str] = {}
+    for entry in data:
+        if (
+            isinstance(entry, dict)
+            and isinstance(entry.get("file"), str)
+            and isinstance(entry.get("alt"), str)
+            and entry["alt"]
+        ):
+            alts[entry["file"]] = entry["alt"]
+    return alts
 
 
 def process_album(
@@ -88,7 +159,12 @@ def process_album(
     quality: int,
     thumb_quality: int,
 ) -> None:
-    album_dir = REPO_ROOT / "public" / "albums" / album_name
+    album_name = validate_album_name(album_name)
+    albums_root = (REPO_ROOT / "public" / "albums").resolve()
+    album_dir = (albums_root / album_name).resolve()
+    if album_dir.parent != albums_root:
+        raise SystemExit(f"Invalid --album path: {album_name}")
+
     thumbs_dir = album_dir / "thumbs"
     manifest_path = (
         REPO_ROOT / "src" / "data" / "myAlbums" / f"{album_name}.photos.json"
@@ -111,6 +187,8 @@ def process_album(
     if not webp_files:
         raise SystemExit(f"No .webp images found in {album_dir}")
 
+    existing_alts = load_existing_alts(manifest_path)
+
     thumbs_dir.mkdir(parents=True, exist_ok=True)
     manifest = []
 
@@ -123,14 +201,30 @@ def process_album(
             thumb_path = thumbs_dir / webp_path.name
             thumb_w, thumb_h = save_webp(thumb_img, thumb_path, thumb_quality)
 
-        manifest.append(
-            {
-                "file": webp_path.name,
-                "width": orig_w,
-                "height": orig_h,
-                "thumbWidth": thumb_w,
-                "thumbHeight": thumb_h,
-            }
+        entry = {
+            "file": webp_path.name,
+            "width": orig_w,
+            "height": orig_h,
+            "thumbWidth": thumb_w,
+            "thumbHeight": thumb_h,
+        }
+        if webp_path.name in existing_alts:
+            entry["alt"] = existing_alts[webp_path.name]
+        manifest.append(entry)
+
+    valid_names = {p.name for p in webp_files}
+    pruned = 0
+    for thumb_file in thumbs_dir.iterdir():
+        if (
+            thumb_file.is_file()
+            and thumb_file.suffix.lower() == ".webp"
+            and thumb_file.name not in valid_names
+        ):
+            thumb_file.unlink()
+            pruned += 1
+    if pruned:
+        print(
+            f"Pruned {pruned} obsolete thumbnail(s) from {thumbs_dir.relative_to(REPO_ROOT)}"
         )
 
     manifest_path.parent.mkdir(parents=True, exist_ok=True)

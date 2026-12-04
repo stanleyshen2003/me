@@ -74,7 +74,7 @@ export default function HomePage() {
 		<div className="page-content">
 			<JsonLd data={jsonLd} />
 			<div className="content-wrapper">
-				<HomepageLogo />
+				<HomepageLogo src={INFO.main.logo} name={INFO.main.name} />
 
 				<main id="main-content" className="homepage-container">
 					<div className="homepage-first-area">
@@ -209,6 +209,7 @@ export default function HomePage() {
 										title={article.title}
 										description={article.description}
 										link={`/article/${article.slug}/`}
+										lang={article.lang}
 									/>
 								</div>
 							))}
@@ -219,11 +220,11 @@ export default function HomePage() {
 							<Highlights />
 						</div>
 					</div>
-
-					<div className="page-footer">
-						<Footer />
-					</div>
 				</main>
+
+				<div className="page-footer">
+					<Footer />
+				</div>
 			</div>
 		</div>
 	);

@@ -9,7 +9,11 @@ export const withBase = (path = "") => {
 		return path;
 	}
 	const cleanPath = path.startsWith("/") ? path : `/${path}`;
-	if (normalizedBase && cleanPath.startsWith(`${normalizedBase}/`)) {
+	if (
+		normalizedBase &&
+		(cleanPath === normalizedBase ||
+			cleanPath.startsWith(`${normalizedBase}/`))
+	) {
 		return cleanPath;
 	}
 	return `${normalizedBase}${cleanPath}`;

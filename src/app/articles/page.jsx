@@ -58,7 +58,7 @@ export default function ArticlesPage() {
 						{INFO.articles.title}
 					</h1>
 
-					<p className="subtitle articles-subtitle">
+					<p className="subtitle articles-subtitle" lang="zh-Hant">
 						{INFO.articles.description}
 					</p>
 

@@ -50,7 +50,7 @@
 	box-sizing: border-box;
 }
 
-/* Smooth page transition & route progress indicator */
+/* Smooth page transition */
 @keyframes pageEnter {
 	from {
 		opacity: 0;
@@ -62,41 +62,9 @@
 	}
 }
 
-@keyframes routeProgress {
-	0% {
-		transform: translateX(-100%);
-	}
-	100% {
-		transform: translateX(300%);
-	}
-}
-
 main#main-content {
+	scroll-margin-top: 76px;
 	animation: pageEnter 0.18s ease-out backwards;
-}
-
-.route-progress-bar {
-	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 3px;
-	z-index: 1100;
-	overflow: hidden;
-	background-color: rgba(15, 118, 110, 0.12);
-}
-
-.route-progress-bar::after {
-	content: "";
-	display: block;
-	width: 35%;
-	height: 100%;
-	background-color: var(--link-color);
-	animation: routeProgress 0.9s ease-in-out infinite;
-}
-
-.route-loading-shell {
-	min-height: 60vh;
 }
 
 .sr-only {
@@ -222,8 +190,7 @@ main#main-content {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	main#main-content,
-	.route-progress-bar::after {
+	main#main-content {
 		animation: none !important;
 	}
 }

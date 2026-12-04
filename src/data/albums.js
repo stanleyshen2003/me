@@ -7,18 +7,22 @@ export const getAlbumBySlug = (slug) => {
 	const matched = myAlbums.find((album) => album.slug === slug);
 	if (matched) return matched;
 
-	const numericIndex = Number(slug);
-	if (Number.isInteger(numericIndex) && numericIndex >= 1) {
-		return myAlbums[numericIndex - 1] ?? null;
+	if (/^\d+$/.test(slug)) {
+		const numericId = Number(slug);
+		return (
+			myAlbums.find((album) => album.legacyId === numericId) ?? null
+		);
 	}
 	return null;
 };
 
 export const getAlbumStaticSlugs = () => {
 	const slugs = [];
-	myAlbums.forEach((album, index) => {
+	myAlbums.forEach((album) => {
 		slugs.push(album.slug);
-		slugs.push(String(index + 1));
+		if (album.legacyId !== undefined && album.legacyId !== null) {
+			slugs.push(String(album.legacyId));
+		}
 	});
 	return slugs;
 };

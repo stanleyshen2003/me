@@ -149,6 +149,7 @@
 .read-album-photo-shimmer {
 	position: absolute;
 	inset: 0;
+	z-index: 0;
 	pointer-events: none;
 	background: linear-gradient(
 		90deg,
@@ -171,19 +172,13 @@
 }
 
 .read-album-photo-img {
+	position: relative;
+	z-index: 1;
 	display: block;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.read-album-photo-img.is-loading {
-	opacity: 0;
-}
-
-.read-album-photo-img.is-loaded {
-	opacity: 1;
+	transition: transform 0.35s ease;
 }
 
 .read-album-photo-button:hover .read-album-photo-img.is-loaded {

@@ -290,7 +290,7 @@
 	font-weight: 600;
 	line-height: 14px;
 	font-variant-numeric: tabular-nums;
-	color: var(--tertiary-color);
+	color: var(--secondary-color);
 	white-space: nowrap;
 	transition: color 0.18s ease, opacity 0.18s ease;
 }
@@ -300,7 +300,8 @@
 }
 
 .timeline-end-tick.is-dimmed {
-	opacity: 0.35;
+	color: var(--tertiary-color);
+	opacity: 1;
 }
 
 .timeline-rail-spacer {
@@ -386,7 +387,7 @@
 .timeline-duration {
 	font-size: 11px;
 	font-weight: 600;
-	color: var(--tertiary-color);
+	color: var(--secondary-color);
 	background-color: #f4f4f5;
 	padding: 2px 7px;
 	border-radius: 999px;

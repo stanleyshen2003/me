@@ -42,19 +42,6 @@
 	width: 370px;
 }
 
-.homepage-image-wrapper {
-	display: inline-block;
-	overflow: hidden;
-	border-radius: 10%;
-	transform: rotate(3deg);
-	height: 100%;
-}
-
-.homepage-image-wrapper img {
-	display: block;
-	width: 100%;
-}
-
 .homepage-socials {
 	display: flex;
 	flex-wrap: wrap;

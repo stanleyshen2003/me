@@ -64,14 +64,16 @@ It is automatically discovered, sorted newest-first, assigned a `/article/<filen
 
 ## 🏞️ Add a New Album
 
+Requires **Python 3.10+** and **Pillow 9.1+** (`pip install "Pillow>=9.1"`).
+
 To add a new album:
 
-1. Run the asset processor to convert photos to WebP, generate grid thumbnails, and write sorted photo metadata:
+1. Add a representative cover image into `public/albums/representative/<NAME>.webp` (so the processor can also generate its 480px cover thumbnail)
+2. Run the asset processor to convert photos to WebP, generate grid thumbnails, and write sorted photo metadata:
    ```bash
    python3 scripts/albums/process_album.py --album <NAME> --input <RAW_IMAGES_DIR>
    ```
    (If you already have `.webp` files in `public/albums/<NAME>`, omit `--input`. You can also rename photos sequentially first with `bash scripts/albums/rename.sh <NAME>`.)
-2. Add a representative cover image into `public/albums/representative/<NAME>.webp`
 3. Create your album entry in `src/data/myAlbums/<NAME>.js` importing `./<NAME>.photos.json`
 4. Register it in `src/data/albums.js`
 

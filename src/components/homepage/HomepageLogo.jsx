@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Logo from "../common/logo";
 
-const HomepageLogo = () => {
+const HomepageLogo = ({ src, name } = {}) => {
 	const [stayLogo, setStayLogo] = useState(false);
 	const [logoSize, setLogoSize] = useState(80);
 
@@ -49,6 +49,8 @@ const HomepageLogo = () => {
 				<Logo
 					width={stayLogo ? 40 : Math.round(logoSize)}
 					link={false}
+					src={src}
+					name={name}
 				/>
 			</div>
 		</div>

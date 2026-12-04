@@ -14,18 +14,26 @@ const NAV_ITEMS = [
 	{ id: "albums", label: "Albums", to: "/albums/" },
 ];
 
-const getActiveNav = (pathname) => {
-	const normalized = (pathname || "/").replace(/\/+$/, "") || "/";
+const normalizePath = (pathname) =>
+	(pathname || "/").replace(/\/+$/, "") || "/";
+
+const matchesSegment = (normalized, prefix) =>
+	normalized === prefix || normalized.startsWith(`${prefix}/`);
+
+const getActiveNav = (normalized) => {
 	if (normalized === "/") return "home";
-	if (normalized.startsWith("/about")) return "about";
-	if (normalized.startsWith("/projects")) return "projects";
+	if (matchesSegment(normalized, "/about")) return "about";
+	if (matchesSegment(normalized, "/projects")) return "projects";
 	if (
-		normalized.startsWith("/articles") ||
-		normalized.startsWith("/article/")
+		matchesSegment(normalized, "/articles") ||
+		matchesSegment(normalized, "/article")
 	) {
 		return "articles";
 	}
-	if (normalized.startsWith("/albums") || normalized.startsWith("/album/")) {
+	if (
+		matchesSegment(normalized, "/albums") ||
+		matchesSegment(normalized, "/album")
+	) {
 		return "albums";
 	}
 	return "";
@@ -33,7 +41,8 @@ const getActiveNav = (pathname) => {
 
 const NavBar = ({ active }) => {
 	const pathname = usePathname();
-	const currentActive = active ?? getActiveNav(pathname);
+	const normalizedPathname = normalizePath(pathname);
+	const currentActive = active ?? getActiveNav(normalizedPathname);
 
 	return (
 		<React.Fragment>
@@ -46,6 +55,9 @@ const NavBar = ({ active }) => {
 						<ul className="nav-list">
 							{NAV_ITEMS.map((item) => {
 								const isActive = currentActive === item.id;
+								const isCurrentPage =
+									normalizedPathname ===
+									normalizePath(item.to);
 								return (
 									<li
 										key={item.id}
@@ -58,7 +70,9 @@ const NavBar = ({ active }) => {
 										<Link
 											href={item.to}
 											aria-current={
-												isActive ? "page" : undefined
+												isCurrentPage
+													? "page"
+													: undefined
 											}
 										>
 											{item.label}

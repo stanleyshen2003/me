@@ -9,7 +9,10 @@ import "./not-found.css";
 
 export const metadata = {
 	title: "404 — Page Not Found",
+	description: "The requested page could not be found.",
 	robots: { index: false, follow: false },
+	openGraph: null,
+	twitter: null,
 };
 
 export default function NotFound() {

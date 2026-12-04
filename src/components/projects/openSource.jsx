@@ -53,7 +53,7 @@ const OpenSource = () => {
 							rel="noopener noreferrer"
 							className="opensource-card"
 							title={item.title}
-							aria-label={`${item.repo} ${item.pr}: ${item.title}`}
+							aria-label={`${item.repo} ${item.pr} (${item.tag}): ${item.title}`}
 						>
 							<div className="opensource-meta">
 								<div className="opensource-badges">

@@ -1,21 +1,23 @@
 import React from "react";
 import Link from "next/link";
 
-import INFO from "../../data/user";
+import withBase from "../../shared/utils/asset";
 
 import "./styles/logo.css";
 
-const Logo = (props) => {
-	let { width, link } = props;
+const DEFAULT_LOGO_SRC = withBase("logo.webp");
+const DEFAULT_LOGO_NAME = "Stanley Shen";
 
-	if (link === undefined) {
-		link = true;
-	}
-
+const Logo = ({
+	width,
+	link = true,
+	src = DEFAULT_LOGO_SRC,
+	name = DEFAULT_LOGO_NAME,
+}) => {
 	const imageElement = (
 		<img
-			src={INFO.main.logo}
-			alt={link ? `${INFO.main.name} — Home` : INFO.main.name}
+			src={src}
+			alt={link ? `${name} — Home` : name}
 			className="logo"
 			width={width}
 			style={link ? { opacity: 0.78 } : {}}
@@ -25,7 +27,7 @@ const Logo = (props) => {
 	return (
 		<React.Fragment>
 			{link ? (
-				<Link href="/" aria-label={`${INFO.main.name} — Home`}>
+				<Link href="/" aria-label={`${name} — Home`}>
 					{imageElement}
 				</Link>
 			) : (

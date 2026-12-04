@@ -84,4 +84,4 @@ WD 黑標 SN850X 1TB / Gen4 PCIe 4.0 / 讀:7300 / 寫:6300 / TLC / 電競級
 > [!NOTE]
 > 提醒一下自己：
 > - 我的主扇的線插錯洞了，學長對我的 BIOS 一頓操作才不會哀哀叫，再壞掉的話要去拔開…
-> - Ubuntu 24.04 + VirtualBox 的話 NAT 的 port-forwarding 會壞掉，只能開 host-only + 寫 iptable 或用 virt-manager + [iptable](https://wiki.libvirt.org/Networking.html#Forwarding_Incoming_Connections)。
+> - Ubuntu 24.04 + VirtualBox 的話 NAT 的 port-forwarding 會壞掉，只能開 host-only + 寫 iptable 或用 virt-manager + [iptable](https://wiki.libvirt.org/Networking.html#forwarding-incoming-connections)。

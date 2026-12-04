@@ -15,9 +15,6 @@
 		"@fortawesome/free-regular-svg-icons": "^7.2.0",
 		"@fortawesome/free-solid-svg-icons": "^7.2.0",
 		"@fortawesome/react-fontawesome": "^3.3.0",
-		"@testing-library/jest-dom": "^6.6.3",
-		"@testing-library/react": "^16.2.0",
-		"@testing-library/user-event": "^14.6.1",
 		"gh-pages": "^6.3.0",
 		"highlight.js": "^11.12.0",
 		"next": "^16.5.0",
@@ -27,6 +24,7 @@
 		"react-photo-album": "^3.5.1",
 		"rehype-highlight": "^7.0.2",
 		"rehype-raw": "^7.0.0",
+		"rehype-sanitize": "^6.0.0",
 		"rehype-slug": "^6.0.0",
 		"remark-gfm": "^4.0.1",
 		"yet-another-react-lightbox": "^3.33.1"
@@ -38,7 +36,6 @@
 	},
 	"scripts": {
 		"dev": "next dev",
-		"start": "next start",
 		"build": "next build",
 		"lint": "eslint src",
 		"albums:process": "python3 scripts/albums/process_album.py",

@@ -6,14 +6,18 @@ import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import "./styles/article.css";
 
 const Article = (props) => {
-	const { title, description, date, link } = props;
+	const { title, description, date, link, lang } = props;
 
 	return (
 		<Link href={link} className="homepage-article-card">
 			<div className="homepage-article-content">
 				<div className="homepage-article-date">{date}</div>
-				<h3 className="homepage-article-title">{title}</h3>
-				<div className="homepage-article-description">{description}</div>
+				<h3 className="homepage-article-title" lang={lang}>
+					{title}
+				</h3>
+				<div className="homepage-article-description" lang={lang}>
+					{description}
+				</div>
 				<div className="homepage-article-link">
 					<span>Read article</span>
 					<FontAwesomeIcon

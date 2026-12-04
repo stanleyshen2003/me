@@ -6,7 +6,8 @@ import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import "./style/article.css";
 
 const Article = (props) => {
-	const { date, category, readingTime, title, description, link } = props;
+	const { date, category, readingTime, title, description, lang, link } =
+		props;
 
 	return (
 		<Link href={link} className="article-card-link">
@@ -28,8 +29,12 @@ const Article = (props) => {
 							</span>
 						)}
 					</div>
-					<h2 className="article-title">{title}</h2>
-					<p className="article-description">{description}</p>
+					<h2 className="article-title" lang={lang}>
+						{title}
+					</h2>
+					<p className="article-description" lang={lang}>
+						{description}
+					</p>
 					<div className="article-link">
 						<span>Read article</span>
 						<FontAwesomeIcon

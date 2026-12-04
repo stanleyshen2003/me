@@ -5,8 +5,9 @@ const ALBUM_FOLDER = "dragon";
 const ALBUM_TITLE = "可愛小奶龍";
 
 const photos = dragonPhotosManifest.map((item, index) => {
-	const fullSrc = withBase(`albums/${ALBUM_FOLDER}/${item.file}`);
-	const thumbSrc = withBase(`albums/${ALBUM_FOLDER}/thumbs/${item.file}`);
+	const encodedFile = encodeURIComponent(item.file);
+	const fullSrc = withBase(`albums/${ALBUM_FOLDER}/${encodedFile}`);
+	const thumbSrc = withBase(`albums/${ALBUM_FOLDER}/thumbs/${encodedFile}`);
 
 	return {
 		key: `${ALBUM_FOLDER}-${item.file}`,
@@ -23,6 +24,8 @@ const photos = dragonPhotosManifest.map((item, index) => {
 
 const dragonAlbum = {
 	slug: "little-dragon",
+	legacyId: 1,
+	lang: "zh-Hant",
 	date: "Last Update: 24 June 2025",
 	title: ALBUM_TITLE,
 	description:
