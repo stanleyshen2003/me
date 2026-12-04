@@ -1,0 +1,325 @@
+1:"$Sreact.fragment"
+2:"/me/_next/static/chunks/3j90ddzitxcs0.js"
+3:I[24763,["$2"],"default"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:"/me/_next/static/chunks/2_-tkrv42-74q.js"
+7:"/me/_next/static/chunks/3vvmbww7-fgfz.js"
+8:"/me/_next/static/chunks/0091legxyttz3.js"
+9:"/me/_next/static/chunks/0hl_txto9i6sx.js"
+a:I[22016,["$2","$6","$7","$8","$9"],""]
+13:I[26179,["$2","$6","$7","$8","$9"],"default"]
+1f:"ViewportBoundary"
+20:I[97367,["$2"],"$1f"]
+21:"MetadataBoundary"
+22:I[97367,["$2"],"$21"]
+23:"$Sreact.suspense"
+:HL["/me/_next/static/chunks/3y_5bzkjv0qdw.css","style"]
+:HL["/me/_next/static/chunks/4585eo2w0d9f2.css","style"]
+:HL["/me/_next/static/chunks/0yvr3zhixig4b.css","style"]
+:HL["/me/logo.webp","image"]
+:HL["/me/_next/static/chunks/1m0hy92lqr115.css","style"]
+:HL["/me/_next/static/chunks/0_l4v1j_-i2_l.css","style"]
+c:X
+f:X
+f:C
+14:T309d,## 前情提要
+
+我的專題做的是機器人 @ [HCIS LAB](https://sites.google.com/site/yitingchen0524/hcis-lab)，指導教授是陳奕廷教授，以下簡稱 YT。
+
+## Links
+
+- **Source code** — [HCIS-Lab/Affordance-Guided-Self-Consistent-MLLM](https://github.com/HCIS-Lab/Affordance-Guided-Self-Consistent-MLLM)
+- **Project Page & Paper** — [Project Page](https://hcis-lab.github.io/Affordance-Guided-Self-Consistent-MLLM/)
+
+## 時程
+
+| 時間 | 里程碑 |
+| --- | --- |
+| 2023.07 | 開始專題 |
+| 2024.01 | 申請大專生 |
+| 2024.07 | 開始大專生 + 弄論文 |
+| 2025.03 | 投稿 IROS |
+
+## 大專生
+
+國科會大專生計畫算是蠻多專題生會申請的，其實最主要要做的事就是把專題做的事好好整理出計畫和報告。一個月補助 $6,000，但因為我跟我隊友一起申請的，所以一個月就是拿 $3,000。除了補助之外其實還申請了 $10,000 的雜支項，本來想把儲 OpenAI API 的錢報掉，但因為要報帳的時候在忙論文，忙完才發現時間過了 (my bad…)，所以就沒領到。
+
+## 論文
+
+### 起因
+
+那時候 YT 就問我們說我們都花了那麼多時間來做大專生，要不要試著寫 paper 去投 conference or workshop。那時候我們就 say yes，然後開始認真做研究，paper 寫完後就直接拿去交大專生研究計畫。
+
+### 過程
+
+我跟我隊友的分工大概是：
+
+- **我**
+  - 讀 + 寫 paper
+  - implement method
+- **隊友**
+  - 處理各種 env. 的毛病
+  - implement method
+
+這算是大概的分工，其實兩個人大部分都有處理到所有 task，大概是自己的 70% + 隊友的 30% 吧。
+
+### 投稿
+
+我們其實最一開始目標只有大 conference 的 workshop，結果不知道為什麼寫著寫著就跑去投 conference 了。投了 [2025 IEEE IROS](https://www.iros25.org/)，算是 IEEE 三大 robotics conference 之一，A 級頂級 conference。
+
+結果就不意外的被 reject，我只能說我覺得大部分講的點都很有道理，畢竟 limited novelty 好像是投頂級期刊時我們這種小菜雞會面對的問題，只能就繼續投菜一點的會嘍（如果我有空的話）。
+
+順便附上 reviewer 們的指教：
+
+<details>
+<summary>Reviewer 1 (IROS 2025 submission 4450)</summary>
+
+```text
+Reviewer 1 of IROS 2025 submission 4450
+
+Comments to the author
+
+This paper focuses on the application of Multimodal Large
+Language Models (MLLMs) in food preparation task planning.
+It addresses challenges like cross-modal distraction and
+geometric feasibility and proposes an effective approach to
+improve MLLM performance.
+
+### Core Methodology
+The paper's core methodology is centered around a
+three-staged planning pipeline for food preparation task
+planning using MLLMs. First, in the MLLM Planning stage,
+zeroshot CoT prompting is employed to generate subgoal
+explanations and descriptions before deciding on the final
+skill sequence, enhancing its reasoning ability. Next,
+Self-Consistency verification resolve conflicts and
+stabilize skill selection. Finally, Skill Affordance and
+Replanning focus on geometric feasibility. If an infeasible
+skill is chosen, replanning is triggered with the help of
+structured feedback from the affordance module, improving
+the MLLM's awareness of geometric constraints.
+
+### Core Contributions
+The paper makes several key contributions. It constructs a
+unique dataset for food preparation task planning, which
+includes five categories of tasks. This dataset is used to
+comprehensively evaluate various robotic capabilities such
+as semantic reasoning, quantity estimation, and collision
+avoidance. Secondly, it adapts CoT with Self - Consistency
+to closed - loop task planning. This adaptation mitigates
+the reasoning loss caused by cross - modal distractions,
+making the MLLM more robust. Finally, the paper builds
+action preconditions with predicates. This enables the MLLM
+to consider geometric feasibility during task planning,
+ensuring that the planned actions are physically executable
+in the given environment.
+
+The good part of the paper is that, it provides a good
+figure demonstrating the whole pipeline, and it provides
+prompt examples and skill definitions, but there also exist
+major limitations in this paper:
+
+1. The paper only work with existing LLMs, without any
+training or even finetuning. This makes the work much less
+useful, as prompt engineering cannot be a novel thing today
+2. The experiment makes me confused. Naive LLM works better
+than naive MLLM? How can an agent accomplish a task without
+perception of the world? The author should further clarify
+what is the experiment setting for evaluating naive LLM
+(input, prompts, etc).
+3. Lack of novelty and generalizability: the paper proposed
+nothing new to solve the task planning in food preparation.
+Self-consistency and skill deconstruction are well-explored
+techniques, geometric feasiblity validation is also basic
+in robotics field. The whole pipeline only works for food
+preparation tasks, and it's only tested in the simulated
+environment in IsaacGym. The author should conduct more
+experiments under more diverse settings.
+
+Overall, the paper is written with good quality, but it
+lacks novel approach designs or training know-hows. It's
+also short with only around 5 pages of content. It's under
+the borderline of IROS in my opinion.
+
+### Pros
+1. Comprehensive Problem Solving: Addresses two key
+challenges, cross-modal distraction and geometric
+feasibility, which are crucial for practical application of
+MLLMs in robotics. The proposed approach combines multiple
+techniques to effectively improve MLLM performance in food
+preparation tasks.
+2. Effective Evaluation: The construction of a
+dedicated dataset with diverse task categories provides a
+comprehensive way to evaluate MLLMs. The comparison with
+multiple baselines clearly demonstrates the superiority of
+the proposed method, offering valuable insights into
+different approaches.
+3. Practical Significance: The research has practical
+implications for real - world applications, such as service
+robots in food - related industries. It helps robots better
+understand and execute natural language instructions in
+complex environments.
+
+### Cons
+1. Simplified Control Policies: Relies on simplified
+policies, which limits task diversity. For example, the
+scooping policy cannot specify quantities, restricting the
+scope of tasks the robot can handle.
+2. Dependence on Object Detection: Assumes a reliable
+object detector but does not account for detector failures.
+This may lead to mismatches between semantic input and
+visual observations, affecting the model's performance in
+real - world scenarios.
+3. Limitations in MLLM Understanding: Although MLLMs
+have general image recognition abilities, they still
+misinterpret quantities and spatial relationships. The
+current method enforces consistency verification instead of
+directly improving the MLLM's reasoning ability in these
+aspects.
+
+Comments on the Video Attachment
+================================
+
+The video is more like a animation of the figure 2, it's
+better to put some query and real responses from LLMs
+```
+
+</details>
+
+<details>
+<summary>Reviewer 2 (Reviewer 5 of IROS 2025 submission 4450)</summary>
+
+```text
+Reviewer 5 of IROS 2025 submission 4450
+
+Comments to the author
+======================
+
+This paper focuses on using LLMs for a subtask of robot
+manipulators, which is food preparation. The paper topic is
+quite interesting, however, the paper significantly lacks
+technical novelty and contributions.
+
+Although presented as a three-fold contribution by the
+authors in the first section, the only contribution is the
+planning pipeline illustrated in Fig. 2, which is an
+ensemble of multiple obvious sub-tasks.
+
+As for the dataset that the authors developed, limited
+information is shared regarding how readers can access it
+for their research.
+
+Additionally, the results shown in TABLE I do not include
+any comparisons with any state-of-the-art approaches, which
+seems to be an ablation study instead.
+
+Overall, I do not recommend this paper for acceptance.
+
+Comments on the Video Attachment
+================================
+
+N/A
+```
+
+</details>
+
+<details>
+<summary>Reviewer 3 (Reviewer 6 of IROS 2025 submission 4450)</summary>
+
+```text
+Reviewer 6 of IROS 2025 submission 4450
+
+Comments to the author
+======================
+
+The authors identity two important gaps in the embodied AI
+area which is cross-modal distraction and inability to
+analysis geometric feasibility. However, the method
+proposed is not promising enough to convince me to that can
+solve these gaps. In addition, the description of each
+module in the pipeline is quite vague, which also weakens
+the plausibility of the approach. Following are some detail
+comments:
+
+1. Related work section: It would be better if the authors
+write a few more sentences to introduce the methods
+addressing those two gaps. MLLM and CoT are cliche.
+2. Method section C. Zero-shot CoT: What do the "J.", "L.",
+"A.", etc. in your demo output stand for?
+3. Method section D. Self-Consistency Verification: You
+write "If the MLLM chooses move_to_white_bowl and it is
+validated by the Skill Affordance module, ...", what if the
+MLLM choose "scoop"? Will you fine tune or somehow punish
+the MLLM so it will improve next time?
+4. Method section E. Skill Affordance and Replan: "To
+enable the MLLM to assess the skill affordance, we design
+predicates [8], ..." so your predicates are from [8], which
+means it is not your novel idea? So what is your
+contribution?
+5. Result and Discussion section: Table 1, you need to cite
+the exact method you choose as baselines in the table, so
+that the readers can understand how your work performs
+compared to other state-of-the-art techniques.
+
+Comments on the Video Attachment
+================================
+
+The video clearly demonstrate the performance of their
+proposed method following good explanation about the
+details of proposed method.
+```
+
+</details>
+
+Reviewer 1 講的很中肯，反正我是心服口服。Reviewer 2 一副沒認真看 paper。Reviewer 3 看起來有認真看但沒看懂。其實有些東西如果有 rebuttal 的話可以講清楚，但 IROS 沒有…
+
+🥳 ㄝ那個 reviewer 1 說 *"the paper is written with good quality"* ㄝ 🥳
+
+### 心得
+
+- **Research**
+  這是我第一次做研究，過程算是非常坎坷。在專題最一開始的時候，YT 很直白的跟我們說他完全沒做過這個方向，我們會花很多時間自己摸索。LLM 相關研究算是那幾年才有的，所以很大一部分都是我們在看 paper 找方向，偶爾 YT 看到什麼方向才會傳給我們讓我們去試看看（雖然是死路 * n），前中期是真的碰壁碰爛。我們算是很完整的經歷了一個從定方向、定題目、formulate problem、找 solution、寫 paper 的研究過程。雖然最後投稿沒上，但我覺得這已經是一個對我而言很好的經驗 + 訓練了。
+
+- **寫（趕）paper**
+  頂級 paper guideline — [Writing a good scientific paper](https://perceiving-systems.blog/post/writing-a-good-scientific-paper)
+
+  > [!WARNING]
+  > 強調一下，**不要在 deadline 前瘋狂做實驗 + 寫 paper**，很累很操，同時要整理結果 + 寫 paper 真的是一件非常消耗心力的事。
+
+  **整理實驗**結果是一個非常枯燥又考驗觀察力的 task，為了保持 metric 的一致，全部實驗結果都是我整理的，在整理的時候還要看一下 failure case 是不是因為有一些東西是我們沒設好而不是方法本身的問題，還要去分析為什麼會有這些問題（我 discussion 寫得很辛苦 & 我覺得我 evaluation 做得很好，但 reviewer 似乎嫌少…）。
+
+  **寫 paper** 更累，要寫的簡短又明確真的是一件需要多次修修改改的事。對我來說最難的是 introduction，我一開始寫了一版我覺得還算滿意的故事，結果 YT 在最後一天幾乎把他挪成一個我不認識的樣子，而且看起來比我原本寫的邏輯更清晰也更有脈絡，我那時候寫了快一週的 intro 結果 YT 一晚上弄一個比我原本的牛逼的，超挫折笑死，但沒辦法寫 paper 能力輸教授非常正常（感謝 YT 提供面試挫折題素材）。寫完整篇 paper 之後頓時有種這篇 paper 是我兒子的感覺，是真的為了他的誕生沒日沒夜，感謝 YT、嬿玲、奕儒、權祐 for all the support!!!12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"page-content","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"大專生 & Paper\",\"description\":\"大專生研究計畫 & Paper in HCIS Lab 的一些小心得。\",\"datePublished\":\"2025-07-08\",\"inLanguage\":\"zh-Hant\",\"keywords\":\"Paper, 大專生, Research, Stanley, Stanley Shen\",\"url\":\"https://stanleyshen2003.github.io/me/article/hcis-paper-and-research/\",\"image\":\"https://stanleyshen2003.github.io/me/homepage.webp\",\"author\":{\"@type\":\"Person\",\"name\":\"Yu-Hong (Stanley) Shen\",\"url\":\"https://stanleyshen2003.github.io/me/\"},\"publisher\":{\"@type\":\"Person\",\"name\":\"Stanley Shen\"}}"}}],["$","div",null,{"className":"content-wrapper","children":[["$","div",null,{"className":"read-article-logo-container","children":["$","div",null,{"className":"read-article-logo","children":["$","$La",null,{"href":"/","aria-label":"Stanley Shen — Home","children":["$","img",null,{"src":"/me/logo.webp","alt":"Stanley Shen — Home","className":"logo","width":40,"style":{"opacity":0.78}}]}]}]}],["$","$L13",null,{"article":{"slug":"hcis-paper-and-research","legacyId":3,"title":"大專生 & Paper","description":"大專生研究計畫 & Paper in HCIS Lab 的一些小心得。","isoDate":"2025-07-08","date":"08 July 2025","category":"School","type":"School","keywords":["Paper","大專生","Research","Stanley","Stanley Shen"],"lang":"zh-Hant","readingTime":4,"body":"$14","_timestamp":1751932800000},"adjacentArticles":{"newer":null,"older":{"slug":"asml-intern-journey","title":"ASML Intern 之旅"}}}],"$L15"]}]]}],["$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c"],"$L1d"]}],"p":"$@1e","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"slug","t":"d","k":"3","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"article","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/me/_next/static/chunks/3y_5bzkjv0qdw.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/me/_next/static/chunks/4585eo2w0d9f2.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/me/_next/static/chunks/0yvr3zhixig4b.css","precedence":"next"}],["$","script","script-0",{"src":"/me/_next/static/chunks/3j90ddzitxcs0.js","async":true}]],["$","html",null,{"lang":"en","className":"QGHluG_variable AOp2yW_variable","children":["$","body",null,{"children":[["$","$L3",null,{}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","div",null,{"className":"not-found page-content","children":["$","div",null,{"className":"content-wrapper","children":[["$","div",null,{"className":"notfound-logo-container","children":["$","div",null,{"className":"notfound-logo","children":["$","$La",null,{"href":"/","aria-label":"Stanley Shen — Home","children":["$","img",null,{"src":"/me/logo.webp","alt":"Stanley Shen — Home","className":"logo","width":40,"style":{"opacity":0.78}}]}]}]}],["$","main",null,{"id":"main-content","className":"notfound-container","children":["$","div",null,{"className":"notfound-message","children":[["$","h1",null,{"className":"notfound-title","children":["Oops! ",["$","svg",null,{"data-prefix":"far","data-icon":"face-sad-tear","className":"svg-inline--fa fa-face-sad-tear","role":"img","viewBox":"0 0 512 512","aria-hidden":"true","children":["$","path",null,{"fill":"currentColor","d":"M464 256c0-114.9-93.1-208-208-208S48 141.1 48 256c0 41.8 12.3 80.7 33.6 113.3 8.2 44.7 47.3 78.6 94.3 78.7 24.7 10.3 51.7 16 80.1 16 114.9 0 208-93.1 208-208zM288 352c-5.5 0-10.9 .6-16 1.8 0-.6 0-1.2 0-1.8 0-16.2-4-31.5-11.1-44.9 8.7-2 17.8-3.1 27.1-3.1 40.2 0 75.7 19.8 97.5 50 7.7 10.8 5.3 25.8-5.5 33.5s-25.8 5.3-33.5-5.5c-13.1-18.2-34.4-30-58.5-30zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm176-80a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM185.4 276.8c6.5 7.8 12.6 16.1 18.3 24.6 9 13.4 20.3 30.2 20.3 47.4 0 28.3-21.5 51.2-48 51.2s-48-22.9-48-51.2c0-17.2 11.2-34 20.3-47.4 5.7-8.5 11.9-16.7 18.3-24.6 2.4-2.9 5.7-4.8 9.4-4.8s7 1.9 9.4 4.8z"}]}]]}],["$","p",null,{"className":"not-found-message","children":"We can't seem to find the page you're looking for."}],["$","$La",null,{"href":"/","className":"not-found-link","children":"Go back to the home page"}]]}]}]]}]}],[["$","link","0",{"rel":"stylesheet","href":"/me/_next/static/chunks/1m0hy92lqr115.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/me/_next/static/chunks/0_l4v1j_-i2_l.css","precedence":"next"}]]]}]]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$23",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"大專生 & Paper | Stanley Shen"}],["$","meta","1",{"name":"description","content":"大專生研究計畫 & Paper in HCIS Lab 的一些小心得。"}],["$","link","2",{"rel":"author","href":"https://stanleyshen2003.github.io/me/"}],["$","meta","3",{"name":"author","content":"Yu-Hong (Stanley) Shen"}],["$","meta","4",{"name":"keywords","content":"Paper,大專生,Research,Stanley,Stanley Shen"}],["$","meta","5",{"name":"creator","content":"Stanley Shen"}],["$","meta","6",{"name":"robots","content":"index, follow"}],["$","link","7",{"rel":"canonical","href":"https://stanleyshen2003.github.io/me/article/hcis-paper-and-research/"}],["$","meta","8",{"property":"og:title","content":"大專生 & Paper | Stanley Shen"}],["$","meta","9",{"property":"og:description","content":"大專生研究計畫 & Paper in HCIS Lab 的一些小心得。"}],["$","meta","10",{"property":"og:url","content":"https://stanleyshen2003.github.io/me/article/hcis-paper-and-research/"}],["$","meta","11",{"property":"og:site_name","content":"Stanley Shen"}],["$","meta","12",{"property":"og:image","content":"https://stanleyshen2003.github.io/me/homepage.webp"}],["$","meta","13",{"property":"og:image:alt","content":"大專生 & Paper | Stanley Shen"}],["$","meta","14",{"property":"og:type","content":"article"}],"$L24","$L25","$L26","$L27","$L28","$L29","$L2a"]}]}],null]}],"$L2b"]}],"p":"$@2c","v":null,"s":"$c"}},"u":"$@2d","b":"2O9kW5QeZGRQ0Uqa9c-Oy"}
+2e:I[97367,["$2"],"OutletBoundary"]
+30:I[27201,["$2"],"IconMark"]
+:HL["/me/_next/static/chunks/0qw6a7wxg2czr.css","style"]
+:HL["/me/_next/static/chunks/2ak_7hk401yb2.css","style"]
+15:["$","div",null,{"className":"page-footer","children":["$","footer",null,{"className":"footer","children":["$","nav",null,{"className":"footer-links","aria-label":"Footer navigation","children":["$","ul",null,{"className":"footer-nav-link-list","children":[["$","li",null,{"className":"footer-nav-link-item","children":["$","$La",null,{"href":"/","children":"Home"}]}],["$","li",null,{"className":"footer-nav-link-item","children":["$","$La",null,{"href":"/about/","children":"About"}]}],["$","li",null,{"className":"footer-nav-link-item","children":["$","$La",null,{"href":"/projects/","children":"Projects"}]}],["$","li",null,{"className":"footer-nav-link-item","children":["$","$La",null,{"href":"/articles/","children":"Articles"}]}],["$","li",null,{"className":"footer-nav-link-item","children":["$","$La",null,{"href":"/albums/","children":"Albums"}]}]]}]}]}]}]
+16:["$","link","0",{"rel":"stylesheet","href":"/me/_next/static/chunks/0qw6a7wxg2czr.css","precedence":"next"}]
+17:["$","link","1",{"rel":"stylesheet","href":"/me/_next/static/chunks/1m0hy92lqr115.css","precedence":"next"}]
+18:["$","link","2",{"rel":"stylesheet","href":"/me/_next/static/chunks/2ak_7hk401yb2.css","precedence":"next"}]
+19:["$","script","script-0",{"src":"/me/_next/static/chunks/2_-tkrv42-74q.js","async":true}]
+1a:["$","script","script-1",{"src":"/me/_next/static/chunks/3vvmbww7-fgfz.js","async":true}]
+1b:["$","script","script-2",{"src":"/me/_next/static/chunks/0091legxyttz3.js","async":true}]
+1c:["$","script","script-3",{"src":"/me/_next/static/chunks/0hl_txto9i6sx.js","async":true}]
+1d:["$","$L2e",null,{"children":["$","$23",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+24:["$","meta","15",{"property":"article:published_time","content":"2025-07-08"}]
+25:["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}]
+26:["$","meta","17",{"name":"twitter:title","content":"大專生 & Paper | Stanley Shen"}]
+27:["$","meta","18",{"name":"twitter:description","content":"大專生研究計畫 & Paper in HCIS Lab 的一些小心得。"}]
+28:["$","meta","19",{"name":"twitter:image","content":"https://stanleyshen2003.github.io/me/homepage.webp"}]
+29:["$","link","20",{"rel":"icon","href":"/me/favicon.ico"}]
+2a:["$","$L30","21",{}]
+2b:["$","meta",null,{"name":"next-size-adjust","content":""}]
+c:300
+2f:null
+2d:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+2c:"$undefined"
+1e:"$undefined"
