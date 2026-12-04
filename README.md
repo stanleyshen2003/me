@@ -18,12 +18,14 @@
 
 ## ✨ Features Added
 
-- ⚡ **Next.js App Router (Static Export)** – Pre-rendered static HTML per route for GitHub Pages (`out/`) with full SEO metadata, Open Graph, JSON-LD, `sitemap.xml`, and `robots.txt`
-- 📦 **CD Integration** – GitHub Pages deploys automatically on every push
-- 🎨 **Responsive Layout & Hover Design** – Clear teal accent hover states, left-border indicators, and mobile-first RWD
-- 📱 **Article Categories** – Articles support automatic category derivation and filtering
-- 🧩 **Markdown Blog Engine** – Drop `.md` files into `src/content/posts/` for automatic static publishing with Modern Dev Blog styling, syntax highlighting, callouts, and sticky TOC
-- 🖼️ **Album Gallery** – Responsive photo album with 640px thumbnails, lazy fade-in, progressive loading, and lazy lightbox viewer
+- ⚡ **Next.js 16 App Router (Static Export)** – Pre-rendered static HTML per route for GitHub Pages (`out/`) with full SEO metadata, Open Graph, JSON-LD, `sitemap.xml`, and `robots.txt`
+- 🐉 **Interactive WebGL Squishy Hero** – Clean-room 40×40 damped spring-wave mesh with reactive plushie expressions and 3D tilt
+- 🎯 **Animated Skills Grid** – Widescreen SVG hover animations (Swimming, Badminton, Table Tennis, Tennis, Cello, Coding) with `prefers-reduced-motion` support
+- 🌿 **Career Timeline** – Interactive SVG Git Branch Graph timeline with `YYYY.MM` ticks, compact durations, and category filters (`Work`, `Education`, `Publications`)
+- 📚 **Publications & Open Source Showcase** – Click-to-inspect publication details modal alongside merged community PRs and project cards
+- 🧩 **Zero-Config Markdown Blog** – Drop `.md` files into `src/content/posts/` for automatic static publishing with category filtering, syntax highlighting, callouts, sanitized HTML, image zoom, and sticky TOC
+- 🖼️ **Optimized Album Gallery** – Responsive photo album with 640px WebP thumbnails, lazy fade-in, progressive loading, and lazy lightbox viewer
+- 📦 **Automated CD** – GitHub Actions builds and publishes to GitHub Pages automatically on every push
 
 
 

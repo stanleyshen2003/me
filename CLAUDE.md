@@ -7,7 +7,7 @@ Guidance for AI coding assistants working in `stanleyshen2003/me` (personal port
 - **Framework**: Next.js 16 App Router (`next ^16.5.0`) + React 19 (`react ^19.2.4`), plain JS/JSX (no TypeScript).
 - **Static Export**: Configured in `next.config.mjs` with `output: "export"`, `basePath: "/me"`, `trailingSlash: true`, `images: { unoptimized: true }`, and `env.NEXT_PUBLIC_BASE_PATH = "/me"`. Includes `public/.nojekyll` for GitHub Pages.
 - **Deployment**: Live at `https://stanleyshen2003.github.io/me/`. `.github/workflows/deploy.yml` (Node 22) runs `npm run deploy` (`npm run build` → `gh-pages -d out -t`) on pushes to `main` or `dev`.
-- **Linting & Formatting**: ESLint 10 flat config in `eslint.config.cjs` (`src/**/*.{js,jsx}`). Code uses tabs (`useTabs: true`, `tabWidth: 4` in `package.json`).
+- **Linting & Formatting**: ESLint 10 flat config in `eslint.config.cjs` (`src/**/*.{js,jsx}`) with `eslint-plugin-react-hooks` (`rules-of-hooks`, `exhaustive-deps`), `eqeqeq`, `no-var`, and `prefer-const`. Code uses tabs (`useTabs: true`, `tabWidth: 4` in `package.json`), PascalCase React components, and `styles/` folders.
 
 ## Commands
 
@@ -28,18 +28,21 @@ Always run `npm run lint` and `npm run build` before considering changes complet
 ## Key Directories & Data Flow
 
 - **`src/app/`** — App Router routes and global shell:
-  - Routes: `/` (`page.jsx`), `/career` (with `/about` static redirect), `/projects`, `/articles`, `/article/[slug]`, `/albums`, `/album/[slug]`, plus `not-found.jsx`, `sitemap.js`, and `robots.js`.
-  - `layout.jsx` configures Google Fonts (`Heebo`, `Roboto`), FontAwesome (`config.autoAddCss = false`), global metadata, and persistent `<NavBar />`.
-- **`src/data/user.js`** — Single source of truth for profile (`main`, `socials`, `homepage`, `about`), `education`, `works`, `publications`, `openSource` PRs, `timeline`, `certificates`, and `projects`.
+  - Routes: `/` (`page.jsx`), `/career` (heading `Career Timeline`; `/about` static redirect), `/projects`, `/articles`, `/article/[slug]`, `/albums`, `/album/[slug]`, plus `not-found.jsx`, `sitemap.js`, and `robots.js`.
+  - `layout.jsx` configures Google Fonts (`Heebo`, `Roboto`), FontAwesome (`config.autoAddCss = false`), global metadata (browser title `Stanley's Page`), and persistent `<NavBar />`. All pages share the fixed top-left corner `<Logo width={40} />` on wide viewports (`>1180px`).
+- **`src/data/user.js`** — Single source of truth for profile (`main`, `socials`, `homepage`, `about`), `skills`, `education`, `works`, `publications`, `openSource` PRs, `timeline` (Work, Education including K–12 & NYCU IMF/CS, Publications), `certificates`, and `projects`.
 - **`src/content/posts/*.md` + `src/content/articles/`** — Zero-config Markdown blog:
   - Drop `.md` files into `src/content/posts/` with YAML frontmatter (`title`, `date`, `category`, `description`, `keywords`, `lang`, optional `slug`, `legacyId`, `draft`).
   - `src/content/articles/index.js` & `frontmatter.js` auto-discover posts, skip `draft: true`, preserve numeric legacy routes (e.g. `/article/1/`) via `legacyId`, sort newest-first, derive categories, and estimate reading time.
-  - Rendered by `src/components/articles/MarkdownRenderer.jsx` and `ReadArticleClient.jsx`: GFM tables (`remark-gfm`), callouts (`> [!NOTE|TIP|IMPORTANT|WARNING|CAUTION]`), `<details>` (`rehype-raw`), syntax highlighting with copy button (`rehype-highlight` + `github-dark`), heading anchors (`rehype-slug`), lazy `ArticleImageLightbox`, and sticky active-section TOC.
+  - Rendered by `src/components/articles/MarkdownRenderer.jsx` and `ReadArticleClient.jsx`: GFM tables (`remark-gfm`), callouts (`> [!NOTE|TIP|IMPORTANT|WARNING|CAUTION]`), `<details>` (`rehype-raw` + `rehype-sanitize`), syntax highlighting with copy button (`rehype-highlight` + `github-dark`), heading anchors (`rehype-slug`), lazy `ArticleImageLightbox`, and sticky active-section TOC.
 - **`src/data/myAlbums/` + `public/albums/` + `scripts/albums/`** — Photo album pipeline (requires Python 3.10+ & Pillow 9.1+):
   - Place a representative cover at `public/albums/representative/<name>.webp` first, then run `scripts/albums/process_album.py` (and optionally `rename.sh`) to convert images to full-size WebP (default max width 1200px, q=82), generate 640px max-dim WebP grid thumbnails (q=72) in `public/albums/<name>/thumbs/` (plus 480px representative thumbs), prune obsolete thumbnails, and write naturally sorted `src/data/myAlbums/<name>.photos.json` manifests (preserving existing `alt` fields).
   - Register albums in `src/data/albums.js` (re-exported by `src/content/albums/index.js`; supports both `slug` and explicit `legacyId` numeric routes). Rendered by `src/components/albums/ReadAlbumClient.jsx` (`react-photo-album`) with lazy-loaded `AlbumLightbox.jsx` (`yet-another-react-lightbox`).
-- **`src/components/homepage/SquishyHero.jsx`** — Clean-room WebGL 2D damped spring-wave plushie hero (`奶龍`) with reaction expression states, pointer physics, and an SSR `<img>` fallback.
-- **`src/components/about/AboutTimeline.jsx`** — SVG Git Branch Graph timeline with `YYYY.MM` start/end ticks, non-overlapping interval lane placement, and category filters (`All`, `Work`, `Education`, `Publications`).
+- **`src/components/homepage/`** — Homepage hero, animated skills, articles, and experience cards:
+  - `SquishyHero.jsx`, `squishyEngine.js`, `squishyShaders.js` — Clean-room WebGL 2D damped spring-wave plushie hero (`奶龍`) with reaction expression states, pointer physics, `"Play my face?"` overlay, and SSR `<img>` fallback.
+  - `Skills.jsx` + `skills/` — Full-width widescreen animated SVG scenes (`ChibiStanleyHead` & `MiniDragonBuddy`) triggered on card hover/focus (`prefers-reduced-motion` aware).
+- **`src/components/about/AboutTimeline.jsx` + `timelineLayout.js`** — SVG Git Branch Graph timeline with `YYYY.MM` start/end ticks, compact durations (`4m`, `1y 4m`), non-overlapping interval lane placement, two-line aligned card logos, and category filters (`All`, `Work`, `Education`, `Publications`).
+- **`src/components/projects/`** — 2-column `Publications.jsx` (accessible detail modal) + `OpenSource.jsx` (thin merged PR rows) above the `AllProjects.jsx` grid.
 - **Assets & SEO Utilities**:
   - `src/shared/utils/asset.js` — `withBase(path)` prefixes local paths with `NEXT_PUBLIC_BASE_PATH` (`/me`) while leaving external/data URLs intact.
   - `src/config/site.js` & `src/config/seo.js` — `absoluteUrl`, `getSeoForPage`, and `buildPageMetadata` for canonical URLs, Open Graph, and Twitter cards.
