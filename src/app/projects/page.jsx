@@ -3,6 +3,7 @@ import React from "react";
 import Footer from "../../components/common/footer";
 import Logo from "../../components/common/logo";
 import JsonLd from "../../components/common/JsonLd";
+import Publications from "../../components/projects/publications";
 import AllProjects from "../../components/projects/allProjects";
 
 import INFO from "../../data/user";
@@ -45,9 +46,20 @@ export default function ProjectsPage() {
 						{INFO.pj.description}
 					</p>
 
-					<div className="projects-list">
+					<Publications />
+
+					<section
+						className="projects-list"
+						aria-labelledby="selected-projects-heading"
+					>
+						<h2
+							id="selected-projects-heading"
+							className="projects-section-heading"
+						>
+							Projects
+						</h2>
 						<AllProjects />
-					</div>
+					</section>
 				</main>
 				<div className="page-footer">
 					<Footer />
@@ -56,3 +68,4 @@ export default function ProjectsPage() {
 		</div>
 	);
 }
+

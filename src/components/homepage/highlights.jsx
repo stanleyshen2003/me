@@ -7,13 +7,13 @@ import INFO from "../../data/user";
 import "./styles/highlights.css";
 
 const Highlights = () => {
-	const { education, publications, certificates } = INFO;
+	const { education, certificates } = INFO;
 
 	return (
 		<div className="highlights">
 			<Card
 				icon={faGraduationCap}
-				title="Education & Highlights"
+				title="Education & Certificates"
 				body={
 					<div className="highlights-body">
 						<div className="highlights-section">
@@ -36,38 +36,6 @@ const Highlights = () => {
 								</div>
 							))}
 						</div>
-
-						{publications.length > 0 && (
-							<div className="highlights-section highlights-divider">
-								<div className="highlights-label">
-									Publications
-								</div>
-								{publications.map((pub) => (
-									<div
-										className="highlight-pub"
-										key={pub.title}
-									>
-										{pub.link ? (
-											<a
-												href={pub.link}
-												target="_blank"
-												rel="noreferrer"
-												className="highlight-pub-title"
-											>
-												{pub.title}
-											</a>
-										) : (
-											<div className="highlight-pub-title">
-												{pub.title}
-											</div>
-										)}
-										<div className="highlight-pub-venue">
-											{pub.venue}
-										</div>
-									</div>
-								))}
-							</div>
-						)}
 
 						{certificates.length > 0 && (
 							<div className="highlights-section highlights-divider">
@@ -95,3 +63,4 @@ const Highlights = () => {
 };
 
 export default Highlights;
+

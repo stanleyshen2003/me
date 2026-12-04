@@ -4,6 +4,7 @@ import Footer from "../../components/common/footer";
 import Logo from "../../components/common/logo";
 import JsonLd from "../../components/common/JsonLd";
 import Socials from "../../components/about/socials";
+import AboutTimeline from "../../components/about/AboutTimeline";
 
 import INFO from "../../data/user";
 import { buildPageMetadata, getSeoForPage } from "../../config/seo";
@@ -59,30 +60,47 @@ export default function AboutPage() {
 								{INFO.about.title}
 							</h1>
 
-							<div className="subtitle about-subtitle">
-								{INFO.about.description
-									.split(/\n\s*\n/)
-									.map((paragraph, index) => (
-										<p key={index}>{paragraph.trim()}</p>
-									))}
+							<div
+								className="about-quick-badges"
+								aria-label="Credentials and certificates"
+							>
+								<span className="about-quick-badge">
+									M.S. CS @ NYCU
+								</span>
+								<span className="about-quick-badge">
+									Synology PDE (Full-Stack)
+								</span>
+								{INFO.certificates.map((cert) => (
+									<span
+										key={cert.name}
+										className="about-quick-badge"
+										title={cert.detail}
+									>
+										{cert.name}
+									</span>
+								))}
 							</div>
+
+							<AboutTimeline items={INFO.timeline} />
 						</div>
 
-						<div className="about-left-side">
-							<div className="about-image-container">
-								<div className="about-image-wrapper">
-									<img
-										src={withBase("about.webp")}
-										alt="Stanley Shen"
-										className="about-image"
-									/>
+						<aside className="about-left-side">
+							<div className="about-sidebar-sticky">
+								<div className="about-image-container">
+									<div className="about-image-wrapper">
+										<img
+											src={withBase("about.webp")}
+											alt="Stanley Shen"
+											className="about-image"
+										/>
+									</div>
+								</div>
+
+								<div className="about-socials">
+									<Socials />
 								</div>
 							</div>
-
-							<div className="about-socials">
-								<Socials />
-							</div>
-						</div>
+						</aside>
 					</div>
 					<div className="about-socials-mobile">
 						<Socials />
@@ -95,3 +113,4 @@ export default function AboutPage() {
 		</div>
 	);
 }
+

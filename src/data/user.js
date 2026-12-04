@@ -78,21 +78,182 @@ const INFO = {
 	publications: [
 		{
 			title: "Rate-Assured GPU Inference for 5G AI Slices",
+			authors:
+				"Yu-Hong Shen, Wen-Ju Chiang, Hsiang-Ming Hung, Yen-Ting Kuo, Chien-Chao Tseng, Meng-Hsun Tsai",
 			venue: "ACM SIGCOMM (Poster)",
+			year: "2026",
+			summary:
+				"Extended 5G network slicing with GPU-side scheduling to enforce end-to-end latency guarantees for edge AI.",
 			link: "https://dl.acm.org/doi/10.1145/3789240.3830291",
+			linkLabel: "ACM DL",
 		},
 		{
 			title: "AgentOps: A Kubernetes-based DevOps Framework for Managing Agentic AI Lifecycle",
+			authors:
+				"Yu-Hong Shen, Wen-Ju Chiang, Yong-Xiang Zhan, Chien-Chao Tseng",
 			venue: "IEEE ICASI",
+			year: "2026",
+			summary:
+				"Designed a Kubernetes-based framework decoupling agent artifacts for independent CI/CD and observability.",
 		},
 		{
 			title: "Hybrid L7/eBPF Proxy: User Space Classification with Kernel-Space Socket Splicing",
+			authors:
+				"Wen-Ju Chiang, Hsiang-Ming Hung, Yu-Hong Shen, Yen-Ting Kuo, Chien-Chao Tseng, Meng-Hsun Tsai",
 			venue: "USENIX NSDI (Poster)",
+			year: "2026",
+			summary:
+				"Designed a hybrid L7/eBPF proxy that achieves near kernel-level performance with full L7 visibility.",
 		},
 		{
 			title: "Mitigating Cross-Modal Distraction and Ensuring Geometric Feasibility via Affordance-Guided and Self-Consistent MLLMs for Task Planning in Instruction-Following Manipulation",
+			authors:
+				"Yu-Hong Shen, Chuan-Yu Wu, Yi-Ru Yang, Yen-Ling Tai, Yi-Ting Chen",
 			venue: "CoRL 2025 Workshop iCare",
+			year: "2025",
+			summary:
+				"Developed an affordance-guided, self-consistent MLLM planner to reduce cross-modal distraction and enforce geometric feasibility.",
 			link: "https://hcis-lab.github.io/Affordance-Guided-Self-Consistent-MLLM/",
+			linkLabel: "Project Page",
+		},
+	],
+
+	timeline: [
+		{
+			id: "synology",
+			category: "Work",
+			period: "Dec. 2026 – Present",
+			title: "Synology",
+			subtitle: "Product Development Engineer (Full-Stack)",
+			logo: withBase("synology.webp"),
+			highlights: [
+				"Joining Synology as a Full-Stack Product Development Engineer.",
+			],
+		},
+		{
+			id: "microsoft",
+			category: "Work",
+			period: "Sep. 2026 – Dec. 2026",
+			title: "Microsoft",
+			subtitle: "Azure Maps Backend Intern",
+			logo: withBase("microsoft.svg"),
+			highlights: [
+				"Backend engineering internship on Microsoft Azure Maps services.",
+			],
+		},
+		{
+			id: "amd",
+			category: "Work",
+			period: "Jun. 2026 – Aug. 2026",
+			title: "AMD",
+			subtitle: "Foundry Product Operation Intern · Hsinchu, Taiwan",
+			logo: withBase("amd.svg"),
+			highlights: [
+				"Built parser and visualizer for SMT8 specs, flagging misconfigurations against profiling data and diffing across versions.",
+				"Trained a DL model detecting wafer map patterns, cutting LLM labeling tokens by 80% via semi-supervised learning.",
+			],
+		},
+		{
+			id: "pub-sigcomm",
+			category: "Publications",
+			period: "2026",
+			title: "Rate-Assured GPU Inference for 5G AI Slices",
+			subtitle: "ACM SIGCOMM (Poster) · First Author",
+			link: "https://dl.acm.org/doi/10.1145/3789240.3830291",
+			linkLabel: "ACM DL",
+			highlights: [
+				"Extended 5G network slicing with GPU-side scheduling to enforce end-to-end latency guarantees for edge AI.",
+			],
+		},
+		{
+			id: "pub-icasi",
+			category: "Publications",
+			period: "2026",
+			title: "AgentOps: A Kubernetes-based DevOps Framework for Managing Agentic AI Lifecycle",
+			subtitle: "IEEE ICASI · First Author",
+			highlights: [
+				"Designed a Kubernetes-based framework decoupling agent artifacts for independent CI/CD and observability.",
+			],
+		},
+		{
+			id: "pub-nsdi",
+			category: "Publications",
+			period: "2026",
+			title: "Hybrid L7/eBPF Proxy: User Space Classification with Kernel-Space Socket Splicing",
+			subtitle: "USENIX NSDI (Poster) · Co-Author",
+			highlights: [
+				"Designed a hybrid L7/eBPF proxy achieving near kernel-level performance with full L7 visibility.",
+			],
+		},
+		{
+			id: "nycu-ms",
+			category: "Education",
+			period: "Sep. 2025 – Present",
+			title: "National Yang Ming Chiao Tung University (NYCU)",
+			subtitle: "M.S. Computer Science · Wireless Internet Lab",
+			highlights: [
+				"Overall GPA: 4.23 / 4.3.",
+				"Researching GPU inference QoS, 5G AI slicing, eBPF proxies, and Kubernetes AgentOps.",
+			],
+		},
+		{
+			id: "pub-corl",
+			category: "Publications",
+			period: "2025",
+			title: "Affordance-Guided and Self-Consistent MLLMs for Instruction-Following Manipulation",
+			subtitle: "CoRL 2025 Workshop iCare · First Author",
+			link: "https://hcis-lab.github.io/Affordance-Guided-Self-Consistent-MLLM/",
+			linkLabel: "Project Page",
+			highlights: [
+				"Developed an affordance-guided, self-consistent MLLM planner to reduce cross-modal distraction and enforce geometric feasibility.",
+			],
+		},
+		{
+			id: "tsmc",
+			category: "Work",
+			period: "Jul. 2025 – Aug. 2025",
+			title: "TSMC",
+			subtitle: "IT BSID DevOps Engineer Intern · Hsinchu, Taiwan",
+			logo: withBase("tsmc.svg"),
+			highlights: [
+				"Designed and implemented frontend and backend services using Java and Next.js.",
+				"Deployed containerized services to a Kubernetes cluster with Azure DevOps pipelines.",
+			],
+		},
+		{
+			id: "asml",
+			category: "Work",
+			period: "Jan. 2025 – Jun. 2025",
+			title: "ASML Holding N.V.",
+			subtitle: "D&E Software Engineer Intern · Taipei, Taiwan",
+			logo: withBase("asml.webp"),
+			highlights: [
+				"Conducted a comprehensive survey on Java 8 to 11 migration using OpenRewrite.",
+				"Implemented an automated performance analysis pipeline across test tooling.",
+			],
+		},
+		{
+			id: "cloudmile",
+			category: "Work",
+			period: "Jul. 2024 – Dec. 2024",
+			title: "CloudMile Inc.",
+			subtitle: "Technical Account Manager Intern · Taipei, Taiwan",
+			logo: withBase("cloudmile.webp"),
+			highlights: [
+				"Validated cloud solution PoCs and deployed client solutions to production.",
+				"Earned GCP Professional Cloud Architect certification during the internship.",
+			],
+		},
+		{
+			id: "nycu-bs",
+			category: "Education",
+			period: "Sep. 2021 – Jun. 2025",
+			title: "National Yang Ming Chiao Tung University (NYCU)",
+			subtitle: "B.S. Computer Science · HCIS Lab",
+			highlights: [
+				"Overall GPA: 4.2 / 4.3 · Rank 17 / 168 (Top 10%).",
+				"Conducted robotics & MLLM manipulation research in the Human-centered Intelligent Systems Lab.",
+			],
 		},
 	],
 
