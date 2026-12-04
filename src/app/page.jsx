@@ -1,5 +1,6 @@
 import React from "react";
-import { faMailBulk } from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
+import { faChevronRight, faMailBulk } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
 	faGithub,
@@ -198,12 +199,25 @@ export default function HomePage() {
 							className="homepage-articles"
 							aria-labelledby="homepage-articles-heading"
 						>
-							<h2
-								id="homepage-articles-heading"
-								className="sr-only"
-							>
-								Recent Articles
-							</h2>
+							<div className="homepage-articles-header">
+								<h2
+									id="homepage-articles-heading"
+									className="homepage-section-heading"
+								>
+									Articles
+								</h2>
+								<Link
+									href="/articles/"
+									className="homepage-articles-all-link"
+								>
+									All articles
+									<FontAwesomeIcon
+										icon={faChevronRight}
+										className="homepage-articles-all-chevron"
+										aria-hidden="true"
+									/>
+								</Link>
+							</div>
 							{articles.map((article) => (
 								<div
 									className="homepage-article"
