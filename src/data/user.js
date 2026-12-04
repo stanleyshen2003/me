@@ -16,9 +16,9 @@ const INFO = {
 	},
 
 	homepage: {
-		title: "A dedicated learner exploring the wonders of Computer Science",
+		title: "Hi! I'm Yu-Hong Shen\n(Stanley)",
 		description:
-			"I am Yu-Hong (Stanley) Shen — M.S. Computer Science (NYCU, Wireless Internet Lab, GPA 4.23/4.3) and Product Development Engineer (Full-Stack) at Synology. Previously an intern at Microsoft (Azure Maps), AMD, TSMC, ASML, and CloudMile, with research published at ACM SIGCOMM, USENIX NSDI, IEEE ICASI, and CoRL Workshop.",
+			"I'm currently a Full-Stack Engineer at Synology and an NYCU Computer Science B.S. & M.S. graduate. During school, I spent a lot of time exploring networks: neural networks (deep learning) and computer networks (administration and acceleration). Along the way, I also interned at Microsoft, AMD, TSMC, ASML, and CloudMile. Feel free to connect!",
 	},
 
 	skills: [

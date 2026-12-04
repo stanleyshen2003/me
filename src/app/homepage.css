@@ -24,6 +24,7 @@
 
 .homepage-title {
 	width: 85% !important;
+	white-space: pre-line;
 }
 
 .homepage-subtitle {
