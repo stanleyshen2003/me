@@ -52,6 +52,8 @@ const OpenSource = () => {
 							target="_blank"
 							rel="noopener noreferrer"
 							className="opensource-card"
+							title={item.title}
+							aria-label={`${item.repo} ${item.pr}: ${item.title}`}
 						>
 							<div className="opensource-meta">
 								<div className="opensource-badges">
@@ -80,8 +82,6 @@ const OpenSource = () => {
 									aria-hidden="true"
 								/>
 							</div>
-
-							<div className="opensource-title">{item.title}</div>
 						</a>
 					</div>
 				))}
