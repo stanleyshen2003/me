@@ -1,9 +1,9 @@
 import React from "react";
 
-import Footer from "../../components/common/footer";
-import Logo from "../../components/common/logo";
+import Footer from "../../components/common/Footer";
+import Logo from "../../components/common/Logo";
 import JsonLd from "../../components/common/JsonLd";
-import Socials from "../../components/about/socials";
+import Socials from "../../components/about/Socials";
 import AboutTimeline from "../../components/about/AboutTimeline";
 
 import INFO from "../../data/user";

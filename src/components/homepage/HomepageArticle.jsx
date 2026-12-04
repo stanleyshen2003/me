@@ -5,7 +5,7 @@ import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 
 import "./styles/article.css";
 
-const Article = (props) => {
+const HomepageArticle = (props) => {
 	const { title, description, date, link, lang } = props;
 
 	return (
@@ -31,5 +31,5 @@ const Article = (props) => {
 	);
 };
 
-export default Article;
+export default HomepageArticle;
 

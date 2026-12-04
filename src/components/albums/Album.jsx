@@ -7,7 +7,7 @@ import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 
 import { preloadImageUrls } from "../../shared/utils/preload";
 
-import "./style/album.css";
+import "./styles/album.css";
 
 const Album = (props) => {
 	const {

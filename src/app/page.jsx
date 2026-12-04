@@ -7,14 +7,14 @@ import {
 	faInstagram,
 } from "@fortawesome/free-brands-svg-icons";
 
-import Footer from "../components/common/footer";
+import Footer from "../components/common/Footer";
 import JsonLd from "../components/common/JsonLd";
 import HomepageLogo from "../components/homepage/HomepageLogo";
 import SquishyHero from "../components/homepage/SquishyHero";
-import Article from "../components/homepage/article";
-import Works from "../components/homepage/works";
-import Highlights from "../components/homepage/highlights";
-import AllProjects from "../components/projects/allProjects";
+import HomepageArticle from "../components/homepage/HomepageArticle";
+import Works from "../components/homepage/Works";
+import Highlights from "../components/homepage/Highlights";
+import AllProjects from "../components/projects/AllProjects";
 
 import INFO from "../data/user";
 import { getArticleMetadataList } from "../content/articles";
@@ -204,7 +204,7 @@ export default function HomePage() {
 									className="homepage-article"
 									key={article.slug}
 								>
-									<Article
+									<HomepageArticle
 										date={article.date}
 										title={article.title}
 										description={article.description}

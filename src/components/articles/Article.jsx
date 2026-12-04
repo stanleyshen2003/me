@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 
-import "./style/article.css";
+import "./styles/article.css";
 
 const Article = (props) => {
 	const { date, category, readingTime, title, description, lang, link } =

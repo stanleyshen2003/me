@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Logo from "../common/logo";
+import Logo from "../common/Logo";
 
 const HomepageLogo = ({ src, name } = {}) => {
 	const [stayLogo, setStayLogo] = useState(false);

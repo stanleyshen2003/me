@@ -1,11 +1,11 @@
 {
-	"name": "reactfolio",
-	"version": "1.1.0",
-	"description": "Personal portfolio template built using Reactjs",
+	"name": "stanley-shen-me",
+	"version": "2.0.0",
+	"description": "Personal portfolio, Markdown blog, and photo album of Yu-Hong (Stanley) Shen",
 	"author": {
-		"name": "Tharindu N. Madhusanka",
-		"email": "mail@tharindu.dev",
-		"url": "https://tharindu.dev"
+		"name": "Yu-Hong (Stanley) Shen",
+		"email": "stanley.shen2003@gmail.com",
+		"url": "https://stanleyshen2003.github.io/me/"
 	},
 	"license": "MIT",
 	"private": true,
@@ -32,6 +32,7 @@
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"eslint": "^10.1.0",
+		"eslint-plugin-react-hooks": "^7.1.1",
 		"globals": "^17.4.0"
 	},
 	"scripts": {

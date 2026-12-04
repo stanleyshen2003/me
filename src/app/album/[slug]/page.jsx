@@ -1,8 +1,8 @@
 import React from "react";
 import { notFound } from "next/navigation";
 
-import Footer from "../../../components/common/footer";
-import Logo from "../../../components/common/logo";
+import Footer from "../../../components/common/Footer";
+import Logo from "../../../components/common/Logo";
 import JsonLd from "../../../components/common/JsonLd";
 import ReadAlbumClient from "../../../components/albums/ReadAlbumClient";
 

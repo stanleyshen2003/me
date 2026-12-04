@@ -1,7 +1,7 @@
 import React from "react";
 
-import Footer from "../../components/common/footer";
-import Logo from "../../components/common/logo";
+import Footer from "../../components/common/Footer";
+import Logo from "../../components/common/Logo";
 import JsonLd from "../../components/common/JsonLd";
 import ArticlesListClient from "../../components/articles/ArticlesListClient";
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { faBriefcase } from "@fortawesome/free-solid-svg-icons";
 
-import Card from "../common/card";
+import Card from "../common/Card";
 import INFO from "../../data/user";
 
 import "./styles/works.css";

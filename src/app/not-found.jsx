@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFaceSadTear } from "@fortawesome/free-regular-svg-icons";
 
-import Logo from "../components/common/logo";
+import Logo from "../components/common/Logo";
 
 import "./not-found.css";
 

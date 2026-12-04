@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Article from "./article";
+import Article from "./Article";
 
 const ArticlesListClient = ({ articles, categories }) => {
 	const [selectedCategory, setSelectedCategory] = useState(null);

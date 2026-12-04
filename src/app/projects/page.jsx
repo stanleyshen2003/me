@@ -1,11 +1,11 @@
 import React from "react";
 
-import Footer from "../../components/common/footer";
-import Logo from "../../components/common/logo";
+import Footer from "../../components/common/Footer";
+import Logo from "../../components/common/Logo";
 import JsonLd from "../../components/common/JsonLd";
-import Publications from "../../components/projects/publications";
-import OpenSource from "../../components/projects/openSource";
-import AllProjects from "../../components/projects/allProjects";
+import Publications from "../../components/projects/Publications";
+import OpenSource from "../../components/projects/OpenSource";
+import AllProjects from "../../components/projects/AllProjects";
 
 import INFO from "../../data/user";
 import { buildPageMetadata, getSeoForPage } from "../../config/seo";

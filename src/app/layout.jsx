@@ -3,7 +3,7 @@ import { Heebo, Roboto } from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 
-import NavBar from "../components/common/navBar";
+import NavBar from "../components/common/NavBar";
 import {
 	DEFAULT_OG_IMAGE,
 	SITE_NAME,

@@ -1,9 +1,9 @@
 import React from "react";
 
-import Footer from "../../components/common/footer";
-import Logo from "../../components/common/logo";
+import Footer from "../../components/common/Footer";
+import Logo from "../../components/common/Logo";
 import JsonLd from "../../components/common/JsonLd";
-import Album from "../../components/albums/album";
+import Album from "../../components/albums/Album";
 
 import INFO from "../../data/user";
 import myAlbums from "../../content/albums";
