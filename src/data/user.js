@@ -18,14 +18,14 @@ const INFO = {
 	homepage: {
 		title: "A dedicated learner exploring the wonders of Computer Science",
 		description:
-			"I am Yu-Hong (Stanley) Shen, an M.S. Computer Science student at NYCU (Wireless Internet Lab, GPA 4.23/4.3) and Product Development Engineer (Full-Stack) at Synology. Previously an intern at Microsoft (Azure Maps), AMD, TSMC, ASML, and CloudMile, with research published at ACM SIGCOMM, USENIX NSDI, IEEE ICASI, and CoRL Workshop.",
+			"I am Yu-Hong (Stanley) Shen — M.S. Computer Science (NYCU, Wireless Internet Lab, GPA 4.23/4.3) and Product Development Engineer (Full-Stack) at Synology. Previously an intern at Microsoft (Azure Maps), AMD, TSMC, ASML, and CloudMile, with research published at ACM SIGCOMM, USENIX NSDI, IEEE ICASI, and CoRL Workshop.",
 	},
 
 	education: [
 		{
 			school: "NYCU",
 			degree: "M.S. Computer Science",
-			period: "Sep. 2025 – Present",
+			period: "Sep. 2025 – Dec. 2026",
 			meta: "GPA 4.23/4.3 · Wireless Internet Lab",
 		},
 		{
@@ -280,14 +280,14 @@ const INFO = {
 			type: "interval",
 			start: "2025-09",
 			end: "2026-12",
-			ongoing: true,
-			period: "Sep. 2025 – Present",
+			ongoing: false,
+			period: "Sep. 2025 – Dec. 2026",
 			shortLabel: "NYCU M.S. CS",
 			title: "National Yang Ming Chiao Tung University (NYCU)",
 			subtitle: "M.S. Computer Science · Wireless Internet Lab",
 			highlights: [
 				"Overall GPA: 4.23 / 4.3.",
-				"Researching GPU inference QoS, 5G AI slicing, eBPF proxies, and Kubernetes AgentOps.",
+				"Researched GPU inference QoS, 5G AI slicing, eBPF proxies, and Kubernetes AgentOps.",
 			],
 		},
 		{
@@ -377,7 +377,7 @@ const INFO = {
 	about: {
 		title: "Hi, I'm Stanley Shen.",
 		description:
-			"I am currently an M.S. student in NYCU CS (GPA 4.23/4.3) in the Wireless Internet Lab and a Product Development Engineer (Full-Stack) at Synology. My research spans networking QoS for GPU services, 5G AI slicing, eBPF proxies, and Kubernetes-based AgentOps — with work published at ACM SIGCOMM (Poster), USENIX NSDI (Poster), IEEE ICASI, and CoRL 2025 Workshop iCare. Previously, I interned across Microsoft (Azure Maps Backend), AMD, TSMC, ASML, and CloudMile, and graduated in the top 10% (Rank 17/168, GPA 4.2/4.3) from B.S. CS at NYCU.\n\nI'm a disciplined and determined person with a deep passion for computer science. I've always enjoyed working on collaborative projects where ideas flow, people support each other, and the team grows together. My long-term involvement in orchestra and swimming since childhood has also shaped my teamwork, discipline, and perseverance — values I carry into every challenge I take on. I also hold the GCP Professional Cloud Architect certification and scored 965 on TOEIC.",
+			"I am a Product Development Engineer (Full-Stack) at Synology with an M.S. in Computer Science from NYCU (Wireless Internet Lab, GPA 4.23/4.3). My research spans networking QoS for GPU services, 5G AI slicing, eBPF proxies, and Kubernetes-based AgentOps — with work published at ACM SIGCOMM (Poster), USENIX NSDI (Poster), IEEE ICASI, and CoRL 2025 Workshop iCare. Previously, I interned across Microsoft (Azure Maps Backend), AMD, TSMC, ASML, and CloudMile, and graduated in the top 10% (Rank 17/168, GPA 4.2/4.3) from B.S. CS at NYCU.\n\nI'm a disciplined and determined person with a deep passion for computer science. I've always enjoyed working on collaborative projects where ideas flow, people support each other, and the team grows together. My long-term involvement in orchestra and swimming since childhood has also shaped my teamwork, discipline, and perseverance — values I carry into every challenge I take on. I also hold the GCP Professional Cloud Architect certification and scored 965 on TOEIC.",
 	},
 	articles: {
 		title: "Thoughts Compiled",
