@@ -1,4 +1,4 @@
-/* Swimming skill hover/focus animations (canonical Chibi Bean style) */
+/* Swimming skill hover/focus animations (widescreen full-bleed Chibi Bean pool) */
 
 .skill-anim-swimming .swim-swimmer {
 	transform-box: fill-box;
@@ -33,9 +33,28 @@
 }
 
 .skill-anim-swimming .swim-sun-glow,
+.skill-anim-swimming .swim-sun-rays,
 .skill-anim-swimming .swim-sparkle {
 	transform-box: fill-box;
 	transform-origin: center;
+}
+
+.skill-anim-swimming .swim-sun-rays {
+	opacity: 0.45;
+}
+
+.skill-anim-swimming .swim-sparkle-2 {
+	opacity: 0.55;
+}
+
+.skill-anim-swimming .swim-sparkle-3 {
+	opacity: 0.5;
+}
+
+.skill-anim-swimming .swim-wake {
+	transform-box: fill-box;
+	transform-origin: right center;
+	opacity: 0.45;
 }
 
 .skill-anim-swimming .swim-splash-arc,
@@ -60,16 +79,31 @@
 	opacity: 0.45;
 }
 
+.skill-anim-swimming .swim-splash-4 {
+	opacity: 0.3;
+}
+
 .skill-anim-swimming .swim-bubble {
 	transform-box: fill-box;
 	transform-origin: center;
 }
 
 .skill-anim-swimming .swim-bubble-4 {
-	opacity: 0.3;
+	opacity: 0.35;
+}
+
+.skill-anim-swimming .swim-bubble-5 {
+	opacity: 0.25;
 }
 
 /* Hover / focus-within active animations */
+
+.skill-card:hover .skill-anim-swimming .swim-swimmer-glide,
+.skill-card:focus-within .skill-anim-swimming .swim-swimmer-glide,
+.skill-card:hover .skill-anim-swimming .swim-bubbles-glide,
+.skill-card:focus-within .skill-anim-swimming .swim-bubbles-glide {
+	animation: swim-cruise-glide 3.6s ease-in-out infinite;
+}
 
 .skill-card:hover .skill-anim-swimming .swim-swimmer,
 .skill-card:focus-within .skill-anim-swimming .swim-swimmer {
@@ -101,14 +135,39 @@
 	animation: swim-kick-back 0.42s ease-in-out infinite;
 }
 
+.skill-card:hover .skill-anim-swimming .swim-buoys-bob,
+.skill-card:focus-within .skill-anim-swimming .swim-buoys-bob {
+	animation: swim-buoys-bob-y 2.8s ease-in-out infinite;
+}
+
+.skill-card:hover .skill-anim-swimming .swim-buoys-track,
+.skill-card:focus-within .skill-anim-swimming .swim-buoys-track {
+	animation: swim-scroll-48 4.8s linear infinite;
+}
+
+.skill-card:hover .skill-anim-swimming .swim-wave-back-bob,
+.skill-card:focus-within .skill-anim-swimming .swim-wave-back-bob {
+	animation: swim-wave-back-bob-y 2.4s ease-in-out infinite;
+}
+
 .skill-card:hover .skill-anim-swimming .swim-wave-back,
 .skill-card:focus-within .skill-anim-swimming .swim-wave-back {
-	animation: swim-wave-back-undulate 2.2s ease-in-out infinite;
+	animation: swim-scroll-48 3s linear infinite;
+}
+
+.skill-card:hover .skill-anim-swimming .swim-wave-front-bob,
+.skill-card:focus-within .skill-anim-swimming .swim-wave-front-bob {
+	animation: swim-wave-front-bob-y 2.4s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-swimming .swim-wave-front,
 .skill-card:focus-within .skill-anim-swimming .swim-wave-front {
-	animation: swim-wave-front-undulate 2.2s ease-in-out infinite;
+	animation: swim-scroll-64 3.2s linear infinite;
+}
+
+.skill-card:hover .skill-anim-swimming .swim-wake,
+.skill-card:focus-within .skill-anim-swimming .swim-wake {
+	animation: swim-wake-pulse 0.85s ease-out infinite;
 }
 
 .skill-card:hover .skill-anim-swimming .swim-splash-arc,
@@ -131,6 +190,11 @@
 	animation: swim-drop-pop-high 0.8s ease-out infinite 0.36s;
 }
 
+.skill-card:hover .skill-anim-swimming .swim-splash-4,
+.skill-card:focus-within .skill-anim-swimming .swim-splash-4 {
+	animation: swim-drop-pop-left 0.9s ease-out infinite 0.45s;
+}
+
 .skill-card:hover .skill-anim-swimming .swim-bubble-1,
 .skill-card:focus-within .skill-anim-swimming .swim-bubble-1 {
 	animation: swim-bubble-rise 1.65s ease-in-out infinite;
@@ -151,17 +215,50 @@
 	animation: swim-bubble-rise-alt 1.75s ease-in-out infinite 0.9s;
 }
 
+.skill-card:hover .skill-anim-swimming .swim-bubble-5,
+.skill-card:focus-within .skill-anim-swimming .swim-bubble-5 {
+	animation: swim-bubble-rise 1.85s ease-in-out infinite 1.15s;
+}
+
 .skill-card:hover .skill-anim-swimming .swim-sun-glow,
 .skill-card:focus-within .skill-anim-swimming .swim-sun-glow {
 	animation: swim-sun-pulse 2.2s ease-in-out infinite;
 }
 
-.skill-card:hover .skill-anim-swimming .swim-sparkle,
-.skill-card:focus-within .skill-anim-swimming .swim-sparkle {
+.skill-card:hover .skill-anim-swimming .swim-sun-rays,
+.skill-card:focus-within .skill-anim-swimming .swim-sun-rays {
+	animation: swim-sun-rays-spin 12s linear infinite;
+}
+
+.skill-card:hover .skill-anim-swimming .swim-sparkle-1,
+.skill-card:focus-within .skill-anim-swimming .swim-sparkle-1 {
 	animation: swim-sparkle-twinkle 1.6s ease-in-out infinite;
 }
 
+.skill-card:hover .skill-anim-swimming .swim-sparkle-2,
+.skill-card:focus-within .skill-anim-swimming .swim-sparkle-2 {
+	animation: swim-sparkle-twinkle 2.1s ease-in-out infinite 0.55s;
+}
+
+.skill-card:hover .skill-anim-swimming .swim-sparkle-3,
+.skill-card:focus-within .skill-anim-swimming .swim-sparkle-3 {
+	animation: swim-sparkle-twinkle 1.85s ease-in-out infinite 0.95s;
+}
+
 /* Keyframes (GPU-friendly transform & opacity only) */
+
+@keyframes swim-cruise-glide {
+	0%,
+	100% {
+		transform: translateX(0px);
+	}
+	40% {
+		transform: translateX(13px);
+	}
+	78% {
+		transform: translateX(-6px);
+	}
+}
 
 @keyframes swim-body-bob {
 	0%,
@@ -169,10 +266,10 @@
 		transform: translate(0px, 0px) rotate(0deg);
 	}
 	30% {
-		transform: translate(2.5px, -2.8px) rotate(-2.5deg);
+		transform: translate(2.2px, -2.8px) rotate(-2.5deg);
 	}
 	70% {
-		transform: translate(-1.5px, 2px) rotate(2deg);
+		transform: translate(-1.2px, 2px) rotate(2deg);
 	}
 }
 
@@ -227,23 +324,66 @@
 	}
 }
 
-@keyframes swim-wave-back-undulate {
-	0%,
-	100% {
-		transform: translate(0px, 0px);
+@keyframes swim-scroll-48 {
+	0% {
+		transform: translateX(0px);
 	}
-	50% {
-		transform: translate(11px, -2.2px);
+	100% {
+		transform: translateX(-48px);
 	}
 }
 
-@keyframes swim-wave-front-undulate {
+@keyframes swim-scroll-64 {
+	0% {
+		transform: translateX(0px);
+	}
+	100% {
+		transform: translateX(-64px);
+	}
+}
+
+@keyframes swim-buoys-bob-y {
 	0%,
 	100% {
-		transform: translate(0px, 0px);
+		transform: translateY(0px);
 	}
 	50% {
-		transform: translate(-12px, 2.2px);
+		transform: translateY(1.2px);
+	}
+}
+
+@keyframes swim-wave-back-bob-y {
+	0%,
+	100% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-1.8px);
+	}
+}
+
+@keyframes swim-wave-front-bob-y {
+	0%,
+	100% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(1.8px);
+	}
+}
+
+@keyframes swim-wake-pulse {
+	0% {
+		transform: translateX(2px) scaleX(0.8);
+		opacity: 0.25;
+	}
+	45% {
+		transform: translateX(-3px) scaleX(1.12);
+		opacity: 0.85;
+	}
+	100% {
+		transform: translateX(-9px) scaleX(1.25);
+		opacity: 0;
 	}
 }
 
@@ -357,11 +497,26 @@
 	}
 }
 
+@keyframes swim-sun-rays-spin {
+	0% {
+		transform: rotate(0deg);
+		opacity: 0.65;
+	}
+	50% {
+		transform: rotate(180deg);
+		opacity: 0.95;
+	}
+	100% {
+		transform: rotate(360deg);
+		opacity: 0.65;
+	}
+}
+
 @keyframes swim-sparkle-twinkle {
 	0%,
 	100% {
 		transform: scale(0.85) rotate(0deg);
-		opacity: 0.7;
+		opacity: 0.65;
 	}
 	50% {
 		transform: scale(1.22) rotate(22deg);

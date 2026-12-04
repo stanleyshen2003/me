@@ -7,84 +7,122 @@ import "./tennis.css";
 
 const TennisArt = () => (
 	<svg
-		viewBox="0 0 120 88"
+		viewBox="0 0 260 96"
+		preserveAspectRatio="xMidYMid meet"
 		className="skill-art-svg skill-anim-tennis"
 		aria-hidden="true"
 	>
-		{/* Clean tennis court ground & subtle court lines */}
+		{/* Full-width pastel mint/sage tennis court strip & crisp white court lines */}
 		<g className="tennis-court">
-			<ellipse
-				cx="60"
-				cy="76.5"
-				rx="52"
-				ry="5.5"
-				fill="#ccfbf1"
-				opacity="0.6"
+			<rect
+				x="-120"
+				y="78"
+				width="500"
+				height="28"
+				fill="#ddf4eb"
+			/>
+			<rect
+				x="-120"
+				y="88.5"
+				width="500"
+				height="17.5"
+				fill="#cdece0"
+				opacity="0.65"
 			/>
 			<line
-				x1="8"
-				y1="76"
-				x2="112"
-				y2="76"
-				stroke="#cbd5e1"
-				strokeWidth="2"
-				strokeLinecap="round"
+				x1="-120"
+				y1="78"
+				x2="380"
+				y2="78"
+				stroke="#a7dfd0"
+				strokeWidth="1.2"
+			/>
+			{/* Far sideline & crisp white court baseline */}
+			<line
+				x1="-120"
+				y1="79.5"
+				x2="380"
+				y2="79.5"
+				stroke="#ffffff"
+				strokeWidth="1.4"
+				opacity="0.88"
 			/>
 			<line
-				x1="24"
-				y1="80.5"
-				x2="96"
-				y2="80.5"
-				stroke="#99f6e4"
-				strokeWidth="1.6"
-				strokeLinecap="round"
-				opacity="0.75"
+				x1="-120"
+				y1="88.5"
+				x2="380"
+				y2="88.5"
+				stroke="#ffffff"
+				strokeWidth="2.2"
 			/>
+			{/* Perspective court baselines, service lines & center line */}
+			<g
+				stroke="#ffffff"
+				strokeWidth="1.5"
+				strokeLinecap="round"
+				opacity="0.82"
+			>
+				<line x1="22" y1="79.5" x2="15" y2="88.5" />
+				<line x1="86" y1="79.5" x2="82" y2="88.5" />
+				<line x1="130" y1="79.5" x2="130" y2="88.5" opacity="0.65" />
+				<line x1="174" y1="79.5" x2="178" y2="88.5" />
+				<line x1="238" y1="79.5" x2="245" y2="88.5" />
+			</g>
 		</g>
 
 		{/* Ground shadows */}
 		<ellipse
 			className="tennis-player-shadow"
-			cx="20.5"
-			cy="76.2"
+			cx="34.5"
+			cy="83.8"
 			rx="11.5"
 			ry="2.4"
-			fill="#cbd5e1"
-			opacity="0.7"
+			fill="#5f9c8a"
+			opacity="0.34"
 		/>
 		<ellipse
 			className="tennis-dragon-shadow"
-			cx="98"
-			cy="76.2"
+			cx="226.5"
+			cy="83.8"
 			rx="11"
 			ry="2.4"
-			fill="#cbd5e1"
-			opacity="0.7"
+			fill="#5f9c8a"
+			opacity="0.34"
 		/>
-		<g transform="translate(59, 76.2)">
+		<line
+			x1="125"
+			y1="84.4"
+			x2="135"
+			y2="81.4"
+			stroke="#5f9c8a"
+			strokeWidth="2.6"
+			strokeLinecap="round"
+			opacity="0.28"
+		/>
+		<g transform="translate(130, 83.8)">
 			<ellipse
 				className="tennis-ball-shadow"
 				cx="0"
 				cy="0"
 				rx="4.6"
 				ry="1.4"
-				fill="#94a3b8"
-				opacity="0.45"
+				fill="#4b8775"
+				opacity="0.36"
 			/>
 		</g>
 
-		{/* Court bounce puffs (left court at x=49.5, right court at x=72) */}
-		<g transform="translate(49.5, 75.5)">
+		{/* Court bounce rings & puffs (left court x=84, right court x=176) */}
+		<g transform="translate(84, 83.5)">
 			<g className="tennis-bounce-left">
 				<path
-					d="M -5 -1.4 Q -7 -3 -8.2 -2"
+					d="M -5.5 -1.4 Q -7.8 -3.4 -9.2 -2.2"
 					fill="none"
 					stroke="#14b8a6"
 					strokeWidth="1.6"
 					strokeLinecap="round"
 				/>
 				<path
-					d="M 5 -1.4 Q 7 -3 8.2 -2"
+					d="M 5.5 -1.4 Q 7.8 -3.4 9.2 -2.2"
 					fill="none"
 					stroke="#14b8a6"
 					strokeWidth="1.6"
@@ -93,26 +131,35 @@ const TennisArt = () => (
 				<ellipse
 					cx="0"
 					cy="0"
-					rx="6"
-					ry="1.7"
+					rx="7.5"
+					ry="2.1"
 					fill="none"
-					stroke="#94a3b8"
-					strokeWidth="1.3"
+					stroke="#ffffff"
+					strokeWidth="1.7"
+				/>
+				<ellipse
+					cx="0"
+					cy="0"
+					rx="4.2"
+					ry="1.2"
+					fill="none"
+					stroke="#0f766e"
+					strokeWidth="1.1"
 					opacity="0.85"
 				/>
 			</g>
 		</g>
-		<g transform="translate(72, 75.5)">
+		<g transform="translate(176, 83.5)">
 			<g className="tennis-bounce-right">
 				<path
-					d="M -5 -1.4 Q -7 -3 -8.2 -2"
+					d="M -5.5 -1.4 Q -7.8 -3.4 -9.2 -2.2"
 					fill="none"
 					stroke="#f59e0b"
 					strokeWidth="1.6"
 					strokeLinecap="round"
 				/>
 				<path
-					d="M 5 -1.4 Q 7 -3 8.2 -2"
+					d="M 5.5 -1.4 Q 7.8 -3.4 9.2 -2.2"
 					fill="none"
 					stroke="#f59e0b"
 					strokeWidth="1.6"
@@ -121,31 +168,40 @@ const TennisArt = () => (
 				<ellipse
 					cx="0"
 					cy="0"
-					rx="6"
-					ry="1.7"
+					rx="7.5"
+					ry="2.1"
 					fill="none"
-					stroke="#94a3b8"
-					strokeWidth="1.3"
-					opacity="0.85"
+					stroke="#ffffff"
+					strokeWidth="1.7"
+				/>
+				<ellipse
+					cx="0"
+					cy="0"
+					rx="4.2"
+					ry="1.2"
+					fill="none"
+					stroke="#f59e0b"
+					strokeWidth="1.1"
+					opacity="0.9"
 				/>
 			</g>
 		</g>
 
-		{/* Low center tennis net (x ≈ 56..64) with two little net posts */}
+		{/* Low 2-post center tennis net (x = 125..135) */}
 		<g className="tennis-net">
 			{/* Back net post */}
 			<line
-				x1="63.5"
-				y1="57.5"
-				x2="63.5"
-				y2="74.5"
+				x1="134.5"
+				y1="63"
+				x2="134.5"
+				y2="81.2"
 				stroke="#475569"
 				strokeWidth="2.1"
 				strokeLinecap="round"
 			/>
 			<circle
-				cx="63.5"
-				cy="57"
+				cx="134.5"
+				cy="62.4"
 				r="1.65"
 				fill="#14b8a6"
 				stroke="#18181b"
@@ -154,54 +210,55 @@ const TennisArt = () => (
 
 			{/* Net mesh body */}
 			<polygon
-				points="56.5,60.2 63.5,57.5 63.5,73.8 56.5,76.5"
+				points="125.5,66 134.5,63 134.5,80.5 125.5,83.5"
 				fill="#ffffff"
-				fillOpacity="0.82"
+				fillOpacity="0.86"
 				stroke="#64748b"
 				strokeWidth="1.2"
 				strokeLinejoin="round"
 			/>
 			<g stroke="#94a3b8" strokeWidth="0.85" strokeLinecap="round">
-				<line x1="58.8" y1="59.3" x2="58.8" y2="75.6" />
-				<line x1="61.2" y1="58.4" x2="61.2" y2="74.7" />
-				<line x1="56.5" y1="64.2" x2="63.5" y2="61.5" />
-				<line x1="56.5" y1="68.3" x2="63.5" y2="65.6" />
-				<line x1="56.5" y1="72.4" x2="63.5" y2="69.7" />
+				<line x1="127.75" y1="65.25" x2="127.75" y2="82.75" />
+				<line x1="130" y1="64.5" x2="130" y2="82" />
+				<line x1="132.25" y1="63.75" x2="132.25" y2="81.25" />
+				<line x1="125.5" y1="70.4" x2="134.5" y2="67.4" />
+				<line x1="125.5" y1="74.8" x2="134.5" y2="71.8" />
+				<line x1="125.5" y1="79.1" x2="134.5" y2="76.1" />
 			</g>
 
 			{/* Crisp white top net tape */}
 			<line
-				x1="56.5"
-				y1="60.2"
-				x2="63.5"
-				y2="57.5"
+				x1="125.5"
+				y1="66"
+				x2="134.5"
+				y2="63"
 				stroke="#18181b"
-				strokeWidth="2.6"
+				strokeWidth="2.7"
 				strokeLinecap="round"
 			/>
 			<line
-				x1="56.5"
-				y1="60.2"
-				x2="63.5"
-				y2="57.5"
+				x1="125.5"
+				y1="66"
+				x2="134.5"
+				y2="63"
 				stroke="#ffffff"
-				strokeWidth="1.3"
+				strokeWidth="1.35"
 				strokeLinecap="round"
 			/>
 
 			{/* Front net post */}
 			<line
-				x1="56.5"
-				y1="60.2"
-				x2="56.5"
-				y2="77.2"
+				x1="125.5"
+				y1="66"
+				x2="125.5"
+				y2="84.8"
 				stroke="#18181b"
 				strokeWidth="2.2"
 				strokeLinecap="round"
 			/>
 			<circle
-				cx="56.5"
-				cy="59.7"
+				cx="125.5"
+				cy="65.4"
 				r="1.75"
 				fill="#14b8a6"
 				stroke="#18181b"
@@ -209,8 +266,8 @@ const TennisArt = () => (
 			/>
 		</g>
 
-		{/* Stanley forehand swoosh & impact spark */}
-		<g transform="translate(47, 37)">
+		{/* Stanley forehand swoosh & impact spark (at strike point x ≈ 54) */}
+		<g transform="translate(55, 38)">
 			<g className="tennis-swing-left">
 				<path
 					d="M 1 11 Q 5 -1 -4 -11"
@@ -232,8 +289,8 @@ const TennisArt = () => (
 				<line
 					x1="1"
 					y1="-4"
-					x2="3.5"
-					y2="-6.5"
+					x2="3.8"
+					y2="-6.8"
 					stroke="#14b8a6"
 					strokeWidth="1.7"
 					strokeLinecap="round"
@@ -241,17 +298,17 @@ const TennisArt = () => (
 				<line
 					x1="3.5"
 					y1="0"
-					x2="7"
+					x2="7.5"
 					y2="-0.5"
 					stroke="#a3e635"
-					strokeWidth="1.7"
+					strokeWidth="1.8"
 					strokeLinecap="round"
 				/>
 				<line
 					x1="1.5"
 					y1="4"
-					x2="4.2"
-					y2="5.8"
+					x2="4.4"
+					y2="6"
 					stroke="#14b8a6"
 					strokeWidth="1.7"
 					strokeLinecap="round"
@@ -259,8 +316,8 @@ const TennisArt = () => (
 			</g>
 		</g>
 
-		{/* Mini Nailong return swoosh & impact spark */}
-		<g transform="translate(76, 46)">
+		{/* Mini Nailong return swoosh & impact spark (at strike point x ≈ 206) */}
+		<g transform="translate(205, 48)">
 			<g className="tennis-swing-right">
 				<path
 					d="M -1 9 Q -4 -1 4 -10"
@@ -282,8 +339,8 @@ const TennisArt = () => (
 				<line
 					x1="-1"
 					y1="-4"
-					x2="-3.5"
-					y2="-6.5"
+					x2="-3.8"
+					y2="-6.8"
 					stroke="#f59e0b"
 					strokeWidth="1.7"
 					strokeLinecap="round"
@@ -291,17 +348,17 @@ const TennisArt = () => (
 				<line
 					x1="-3.5"
 					y1="0"
-					x2="-7"
+					x2="-7.5"
 					y2="-0.5"
 					stroke="#a3e635"
-					strokeWidth="1.7"
+					strokeWidth="1.8"
 					strokeLinecap="round"
 				/>
 				<line
 					x1="-1.5"
 					y1="4"
-					x2="-4.2"
-					y2="5.8"
+					x2="-4.4"
+					y2="6"
 					stroke="#f59e0b"
 					strokeWidth="1.7"
 					strokeLinecap="round"
@@ -309,8 +366,8 @@ const TennisArt = () => (
 			</g>
 		</g>
 
-		{/* Left player: Chibi Stanley */}
-		<g transform="translate(20, 76)">
+		{/* Left player: Chibi Stanley (x ≈ 34, strike point x ≈ 54) */}
+		<g transform="translate(34, 83.5)">
 			<g className="tennis-player">
 				{/* Cute sneakers */}
 				<ellipse
@@ -406,11 +463,11 @@ const TennisArt = () => (
 				</g>
 
 				{/* Right swinging arm + oval tennis racket */}
-				<g transform="translate(7.5, -22)">
+				<g transform="translate(7.2, -22)">
 					<g className="tennis-racket-arm">
 						{/* Forearm */}
 						<path
-							d="M -0.5 -1.4 L 7.2 -2.2 C 9.2 -2.4 9.7 0.8 7.7 1.4 L -0.2 2.2 Z"
+							d="M -0.5 -1.4 L 7 -2.2 C 9 -2.4 9.5 0.8 7.5 1.4 L -0.2 2.2 Z"
 							fill="#fff7ed"
 							stroke="#18181b"
 							strokeWidth="2"
@@ -419,7 +476,7 @@ const TennisArt = () => (
 						/>
 
 						{/* Oval teal tennis racket */}
-						<g transform="translate(7.8, -0.5) rotate(32)">
+						<g transform="translate(7.6, -0.5) rotate(18)">
 							{/* Grip handle */}
 							<rect
 								x="-1.5"
@@ -482,7 +539,7 @@ const TennisArt = () => (
 								rx="6.5"
 								ry="8.6"
 								fill="#ffffff"
-								fillOpacity="0.78"
+								fillOpacity="0.82"
 							/>
 							<g
 								stroke="#94a3b8"
@@ -520,7 +577,7 @@ const TennisArt = () => (
 
 						{/* Cute hand gripping racket */}
 						<circle
-							cx="7.8"
+							cx="7.6"
 							cy="-0.5"
 							r="2.7"
 							fill="#fff7ed"
@@ -532,8 +589,8 @@ const TennisArt = () => (
 			</g>
 		</g>
 
-		{/* Right player: Cute yellow Mini Nailong (奶龍) holding a tennis racket */}
-		<g transform="translate(97.5, 76)">
+		{/* Right player: Cute yellow Mini Nailong (奶龍) at x ≈ 226, strike point x ≈ 206 */}
+		<g transform="translate(226, 83.5)">
 			<g className="tennis-dragon">
 				{/* Mini Nailong body & head (feet sit cleanly at y=0) */}
 				<g transform="translate(0, -20)">
@@ -541,11 +598,11 @@ const TennisArt = () => (
 				</g>
 
 				{/* Mini Nailong's racket arm & sunny amber tennis racket */}
-				<g transform="translate(-6.5, -12)">
+				<g transform="translate(-7, -13)">
 					<g className="tennis-dragon-racket">
 						{/* Cute stubby dino arm */}
 						<path
-							d="M 0.5 -1.4 L -6 -2.2 C -7.8 -2.3 -8.2 0.7 -6.4 1.3 L 0.2 1.8 Z"
+							d="M 0.5 -1.4 L -6.3 -2.2 C -8.1 -2.3 -8.5 0.7 -6.7 1.3 L 0.2 1.8 Z"
 							fill="#fde047"
 							stroke="#18181b"
 							strokeWidth="1.9"
@@ -554,7 +611,7 @@ const TennisArt = () => (
 						/>
 
 						{/* Mini tennis racket held facing left */}
-						<g transform="translate(-6.5, -0.8) rotate(-26)">
+						<g transform="translate(-6.8, -0.8) rotate(-26)">
 							{/* Grip handle */}
 							<rect
 								x="-1.4"
@@ -608,7 +665,7 @@ const TennisArt = () => (
 								rx="5.6"
 								ry="7.4"
 								fill="#ffffff"
-								fillOpacity="0.8"
+								fillOpacity="0.82"
 							/>
 							<g
 								stroke="#94a3b8"
@@ -646,7 +703,7 @@ const TennisArt = () => (
 
 						{/* Cute yellow paw gripping handle */}
 						<circle
-							cx="-6.5"
+							cx="-6.8"
 							cy="-0.8"
 							r="2.5"
 							fill="#fde047"
@@ -658,8 +715,8 @@ const TennisArt = () => (
 			</g>
 		</g>
 
-		{/* Bright lime tennis ball poised mid-air at rest */}
-		<g transform="translate(59, 30)">
+		{/* Bright lime tennis ball poised cleanly above the center net at rest (x=130, y=26) */}
+		<g transform="translate(130, 26)">
 			<g className="tennis-ball-x">
 				<g className="tennis-ball-y">
 					<g className="tennis-ball-spin">

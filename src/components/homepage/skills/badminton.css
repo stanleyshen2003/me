@@ -1,26 +1,18 @@
-/* Badminton skill hover/focus rally animations (Chibi Stanley vs Mini Nailong) */
+/* Badminton skill hover/focus widescreen rally animations (Chibi Stanley vs Mini Nailong) */
 
-.skill-anim-badminton .badminton-stanley {
-	transform-box: fill-box;
-	transform-origin: 42% 100%;
-}
-
-.skill-anim-badminton .badminton-dragon {
-	transform-box: fill-box;
-	transform-origin: 58% 100%;
+.skill-anim-badminton .badminton-stanley,
+.skill-anim-badminton .badminton-dragon,
+.skill-anim-badminton .badminton-stanley-arm,
+.skill-anim-badminton .badminton-stanley-backarm,
+.skill-anim-badminton .badminton-dragon-arm {
+	transform-box: view-box;
+	transform-origin: 0px 0px;
 }
 
 .skill-anim-badminton .badminton-shadow-stanley,
 .skill-anim-badminton .badminton-shadow-dragon {
 	transform-box: fill-box;
 	transform-origin: center;
-}
-
-.skill-anim-badminton .badminton-stanley-arm,
-.skill-anim-badminton .badminton-stanley-backarm,
-.skill-anim-badminton .badminton-dragon-arm {
-	transform-box: view-box;
-	transform-origin: 0px 0px;
 }
 
 .skill-anim-badminton .badminton-shuttle {
@@ -40,76 +32,76 @@
 	opacity: 0;
 }
 
-/* Hover / focus-within synchronized counter-phase rally */
+/* Hover / focus-within synchronized widescreen rally */
 
 .skill-card:hover .skill-anim-badminton .badminton-stanley,
 .skill-card:focus-within .skill-anim-badminton .badminton-stanley {
-	animation: badminton-stanley-hop 1.8s ease-in-out infinite;
+	animation: badminton-stanley-hop 2.2s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-shadow-stanley,
 .skill-card:focus-within .skill-anim-badminton .badminton-shadow-stanley {
-	animation: badminton-shadow-stanley-pulse 1.8s ease-in-out infinite;
+	animation: badminton-shadow-stanley-pulse 2.2s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-stanley-arm,
 .skill-card:focus-within .skill-anim-badminton .badminton-stanley-arm {
-	animation: badminton-stanley-swing 1.8s ease-in-out infinite;
+	animation: badminton-stanley-swing 2.2s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-stanley-backarm,
 .skill-card:focus-within .skill-anim-badminton .badminton-stanley-backarm {
-	animation: badminton-stanley-balance 1.8s ease-in-out infinite;
+	animation: badminton-stanley-balance 2.2s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-dragon,
 .skill-card:focus-within .skill-anim-badminton .badminton-dragon {
-	animation: badminton-dragon-hop 1.8s ease-in-out infinite;
+	animation: badminton-dragon-hop 2.2s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-shadow-dragon,
 .skill-card:focus-within .skill-anim-badminton .badminton-shadow-dragon {
-	animation: badminton-shadow-dragon-pulse 1.8s ease-in-out infinite;
+	animation: badminton-shadow-dragon-pulse 2.2s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-dragon-arm,
 .skill-card:focus-within .skill-anim-badminton .badminton-dragon-arm {
-	animation: badminton-dragon-swing 1.8s ease-in-out infinite;
+	animation: badminton-dragon-swing 2.2s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-shuttle,
 .skill-card:focus-within .skill-anim-badminton .badminton-shuttle {
-	animation: badminton-shuttle-rally 1.8s linear infinite;
+	animation: badminton-shuttle-rally 2.2s linear infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-swoosh-left,
 .skill-card:focus-within .skill-anim-badminton .badminton-swoosh-left {
-	animation: badminton-swoosh-left-flash 1.8s ease-out infinite;
+	animation: badminton-swoosh-left-flash 2.2s ease-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-swoosh-right,
 .skill-card:focus-within .skill-anim-badminton .badminton-swoosh-right {
-	animation: badminton-swoosh-right-flash 1.8s ease-out infinite;
+	animation: badminton-swoosh-right-flash 2.2s ease-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-sparkle-left,
 .skill-card:focus-within .skill-anim-badminton .badminton-sparkle-left {
-	animation: badminton-sparkle-left-pop 1.8s ease-out infinite;
+	animation: badminton-sparkle-left-pop 2.2s ease-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-sparkle-right,
 .skill-card:focus-within .skill-anim-badminton .badminton-sparkle-right {
-	animation: badminton-sparkle-right-pop 1.8s ease-out infinite;
+	animation: badminton-sparkle-right-pop 2.2s ease-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-trail-right,
 .skill-card:focus-within .skill-anim-badminton .badminton-trail-right {
-	animation: badminton-trail-right-glide 1.8s ease-in-out infinite;
+	animation: badminton-trail-right-glide 2.2s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-badminton .badminton-trail-left,
 .skill-card:focus-within .skill-anim-badminton .badminton-trail-left {
-	animation: badminton-trail-left-glide 1.8s ease-in-out infinite;
+	animation: badminton-trail-left-glide 2.2s ease-in-out infinite;
 }
 
 /* Keyframes (GPU-friendly transform & opacity only) */
@@ -117,15 +109,15 @@
 @keyframes badminton-stanley-hop {
 	0%,
 	100% {
-		transform: translateY(-2.4px) scaleX(0.98) scaleY(1.03) rotate(1deg);
+		transform: translateY(-2.5px) scaleX(0.98) scaleY(1.03) rotate(1deg);
 	}
-	6% {
-		transform: translateY(-5.5px) scaleX(0.95) scaleY(1.06) rotate(2.5deg);
+	4% {
+		transform: translateY(-5.4px) scaleX(0.95) scaleY(1.06) rotate(2.5deg);
 	}
-	15% {
+	11% {
 		transform: translateY(1px) scaleX(1.04) scaleY(0.95) rotate(-0.8deg);
 	}
-	25% {
+	22% {
 		transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg);
 	}
 	52% {
@@ -134,8 +126,8 @@
 	72% {
 		transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg);
 	}
-	93% {
-		transform: translateY(1.5px) scaleX(1.05) scaleY(0.94) rotate(-2deg);
+	92% {
+		transform: translateY(1.6px) scaleX(1.05) scaleY(0.94) rotate(-2deg);
 	}
 }
 
@@ -145,20 +137,20 @@
 		transform: scaleX(0.86);
 		opacity: 0.78;
 	}
-	6% {
-		transform: scaleX(0.7);
+	4% {
+		transform: scaleX(0.68);
 		opacity: 0.55;
 	}
-	15% {
+	11% {
 		transform: scaleX(1.06);
 		opacity: 0.96;
 	}
-	25%,
+	22%,
 	72% {
 		transform: scaleX(1);
 		opacity: 1;
 	}
-	93% {
+	92% {
 		transform: scaleX(1.08);
 		opacity: 1;
 	}
@@ -169,13 +161,13 @@
 	100% {
 		transform: rotate(-14deg);
 	}
-	6% {
-		transform: rotate(3deg);
+	4% {
+		transform: rotate(4deg);
 	}
-	13% {
+	10% {
 		transform: rotate(24deg);
 	}
-	28% {
+	26% {
 		transform: rotate(2deg);
 	}
 	54% {
@@ -184,7 +176,7 @@
 	82% {
 		transform: rotate(-10deg);
 	}
-	93% {
+	92% {
 		transform: rotate(-28deg);
 	}
 }
@@ -194,14 +186,14 @@
 	100% {
 		transform: rotate(-4deg);
 	}
-	8% {
+	6% {
 		transform: rotate(14deg);
 	}
-	28%,
+	26%,
 	78% {
 		transform: rotate(0deg);
 	}
-	93% {
+	92% {
 		transform: rotate(-12deg);
 	}
 }
@@ -211,16 +203,16 @@
 	100% {
 		transform: translateY(0.8px) scaleX(1.02) scaleY(0.98) rotate(0.8deg);
 	}
-	24% {
+	22% {
 		transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg);
 	}
 	44% {
-		transform: translateY(1.5px) scaleX(1.05) scaleY(0.94) rotate(2deg);
+		transform: translateY(1.6px) scaleX(1.05) scaleY(0.94) rotate(2deg);
 	}
 	52% {
-		transform: translateY(-5.5px) scaleX(0.95) scaleY(1.06) rotate(-2.5deg);
+		transform: translateY(-6.5px) scaleX(0.94) scaleY(1.07) rotate(-2.5deg);
 	}
-	61% {
+	60% {
 		transform: translateY(1px) scaleX(1.04) scaleY(0.95) rotate(0.8deg);
 	}
 	72% {
@@ -234,7 +226,7 @@
 		transform: scaleX(1.02);
 		opacity: 1;
 	}
-	24%,
+	22%,
 	72% {
 		transform: scaleX(1);
 		opacity: 1;
@@ -244,10 +236,10 @@
 		opacity: 1;
 	}
 	52% {
-		transform: scaleX(0.7);
+		transform: scaleX(0.68);
 		opacity: 0.55;
 	}
-	61% {
+	60% {
 		transform: scaleX(1.06);
 		opacity: 0.96;
 	}
@@ -265,59 +257,80 @@
 		transform: rotate(26deg);
 	}
 	52% {
-		transform: rotate(-2deg);
+		transform: rotate(-5deg);
 	}
-	59% {
-		transform: rotate(-24deg);
+	58% {
+		transform: rotate(-25deg);
 	}
 	74% {
 		transform: rotate(-2deg);
 	}
 }
 
-/* Shuttlecock rests at (60, 20); Stanley hits at (36.5, 33.5), Nailong hits at (81.8, 35) */
+/* Shuttlecock rests at (130, 18); Stanley hits at (52, 35), Mini Nailong hits at (208, 37) */
 @keyframes badminton-shuttle-rally {
 	0% {
-		transform: translate(-23.5px, 13.5px) rotate(146deg) scale(1, 1);
+		transform: translate(-78px, 17px) rotate(152deg) scale(1, 1);
+	}
+	2.5% {
+		transform: translate(-78px, 17px) rotate(152deg) scale(0.88, 1.12);
 	}
 	5% {
-		transform: translate(-23.5px, 13.5px) rotate(146deg) scale(0.9, 1.08);
+		transform: translate(-78px, 17px) rotate(-33deg) scale(1, 1);
 	}
-	9% {
-		transform: translate(-20px, 7.5px) rotate(-38deg) scale(1, 1);
+	11% {
+		transform: translate(-57.2px, 5.5px) rotate(-25deg) scale(1, 1);
 	}
-	18% {
-		transform: translate(-11.5px, -1.5px) rotate(-24deg) scale(1, 1);
+	17% {
+		transform: translate(-36.4px, -2.4px) rotate(-16deg) scale(1, 1);
 	}
-	29% {
-		transform: translate(-0.5px, -6.5px) rotate(0deg) scale(1, 1);
+	23% {
+		transform: translate(-15.6px, -6.7px) rotate(-7deg) scale(1, 1);
+	}
+	28% {
+		transform: translate(1.7px, -7.5px) rotate(2deg) scale(1, 1);
+	}
+	34% {
+		transform: translate(22.5px, -5.1px) rotate(11deg) scale(1, 1);
 	}
 	40% {
-		transform: translate(10.8px, -0.8px) rotate(26deg) scale(1, 1);
+		transform: translate(43.3px, 0.9px) rotate(21deg) scale(1, 1);
+	}
+	45% {
+		transform: translate(60.7px, 8.7px) rotate(28deg) scale(1, 1);
 	}
 	50% {
-		transform: translate(21.8px, 15px) rotate(38deg) scale(1, 1);
+		transform: translate(78px, 19px) rotate(34deg) scale(1, 1);
 	}
-	52% {
-		transform: translate(21.8px, 15px) rotate(38deg) scale(0.9, 1.08);
+	52.5% {
+		transform: translate(78px, 19px) rotate(34deg) scale(0.88, 1.12);
 	}
-	56% {
-		transform: translate(18.5px, 8.5px) rotate(218deg) scale(1, 1);
+	55% {
+		transform: translate(78px, 19px) rotate(209deg) scale(1, 1);
 	}
-	65% {
-		transform: translate(10.2px, 0px) rotate(204deg) scale(1, 1);
+	61% {
+		transform: translate(57.2px, 9px) rotate(202deg) scale(1, 1);
 	}
-	76% {
-		transform: translate(-0.5px, -5px) rotate(180deg) scale(1, 1);
+	67% {
+		transform: translate(36.4px, 2px) rotate(195deg) scale(1, 1);
 	}
-	87% {
-		transform: translate(-12px, 0.5px) rotate(154deg) scale(1, 1);
+	73% {
+		transform: translate(15.6px, -2px) rotate(187deg) scale(1, 1);
 	}
-	96% {
-		transform: translate(-22px, 12px) rotate(146deg) scale(1, 1);
+	78% {
+		transform: translate(-1.7px, -3px) rotate(180deg) scale(1, 1);
+	}
+	84% {
+		transform: translate(-22.5px, -1.5px) rotate(172deg) scale(1, 1);
+	}
+	90% {
+		transform: translate(-43.3px, 2.9px) rotate(164deg) scale(1, 1);
+	}
+	95% {
+		transform: translate(-60.7px, 8.9px) rotate(158deg) scale(1, 1);
 	}
 	100% {
-		transform: translate(-23.5px, 13.5px) rotate(146deg) scale(1, 1);
+		transform: translate(-78px, 17px) rotate(152deg) scale(1, 1);
 	}
 }
 
@@ -326,11 +339,11 @@
 		transform: rotate(-14deg) scale(0.85);
 		opacity: 0;
 	}
-	6% {
-		transform: rotate(0deg) scale(1.05);
-		opacity: 0.9;
+	5% {
+		transform: rotate(0deg) scale(1.06);
+		opacity: 0.92;
 	}
-	15%,
+	14%,
 	100% {
 		transform: rotate(10deg) scale(1.08);
 		opacity: 0;
@@ -339,15 +352,15 @@
 
 @keyframes badminton-swoosh-right-flash {
 	0%,
-	46% {
+	47% {
 		transform: rotate(14deg) scale(0.85);
 		opacity: 0;
 	}
-	52% {
-		transform: rotate(0deg) scale(1.05);
-		opacity: 0.9;
+	53% {
+		transform: rotate(0deg) scale(1.06);
+		opacity: 0.92;
 	}
-	61%,
+	62%,
 	100% {
 		transform: rotate(-10deg) scale(1.08);
 		opacity: 0;
@@ -356,15 +369,15 @@
 
 @keyframes badminton-sparkle-left-pop {
 	0%,
-	3% {
+	1% {
 		transform: scale(0.4) rotate(-18deg);
 		opacity: 0;
 	}
-	7% {
-		transform: scale(1.15) rotate(8deg);
+	4.5% {
+		transform: scale(1.18) rotate(8deg);
 		opacity: 1;
 	}
-	17%,
+	14%,
 	100% {
 		transform: scale(0.85) rotate(22deg);
 		opacity: 0;
@@ -373,12 +386,12 @@
 
 @keyframes badminton-sparkle-right-pop {
 	0%,
-	49% {
+	50% {
 		transform: scale(0.4) rotate(18deg);
 		opacity: 0;
 	}
-	53% {
-		transform: scale(1.15) rotate(-8deg);
+	53.5% {
+		transform: scale(1.18) rotate(-8deg);
 		opacity: 1;
 	}
 	63%,
@@ -390,34 +403,34 @@
 
 @keyframes badminton-trail-right-glide {
 	0%,
-	10% {
-		transform: translateX(-4px);
+	8% {
+		transform: translateX(-6px);
 		opacity: 0;
 	}
 	26% {
 		transform: translateX(0px);
-		opacity: 0.8;
+		opacity: 0.85;
 	}
-	45%,
+	46%,
 	100% {
-		transform: translateX(4px);
+		transform: translateX(6px);
 		opacity: 0;
 	}
 }
 
 @keyframes badminton-trail-left-glide {
 	0%,
-	57% {
-		transform: translateX(4px);
+	58% {
+		transform: translateX(6px);
 		opacity: 0;
 	}
-	74% {
+	76% {
 		transform: translateX(0px);
-		opacity: 0.8;
+		opacity: 0.85;
 	}
-	92%,
+	95%,
 	100% {
-		transform: translateX(-4px);
+		transform: translateX(-6px);
 		opacity: 0;
 	}
 }

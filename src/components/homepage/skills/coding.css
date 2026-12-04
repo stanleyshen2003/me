@@ -13,6 +13,11 @@
 	transform-origin: 12% 35%;
 }
 
+.skill-anim-coding .coding-plant-leaves {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+}
+
 .skill-anim-coding .coding-screen-glow {
 	opacity: 0.72;
 }
@@ -45,6 +50,11 @@
 	animation: coding-paw-tap 0.42s ease-in-out 0.21s infinite;
 }
 
+.skill-card:hover .skill-anim-coding .coding-plant-leaves,
+.skill-card:focus-within .skill-anim-coding .coding-plant-leaves {
+	animation: coding-plant-sway 2.2s ease-in-out infinite;
+}
+
 .skill-card:hover .skill-anim-coding .coding-screen-glow,
 .skill-card:focus-within .skill-anim-coding .coding-screen-glow {
 	animation: coding-glow-pulse 1.2s ease-in-out infinite;
@@ -57,22 +67,32 @@
 
 .skill-card:hover .skill-anim-coding .coding-sym-1,
 .skill-card:focus-within .skill-anim-coding .coding-sym-1 {
-	animation: coding-symbol-float-left 1.5s ease-out infinite;
+	animation: coding-symbol-float-left 1.75s ease-out infinite;
 }
 
 .skill-card:hover .skill-anim-coding .coding-sym-2,
 .skill-card:focus-within .skill-anim-coding .coding-sym-2 {
-	animation: coding-symbol-float-right 1.5s ease-out 0.45s infinite;
+	animation: coding-symbol-float-center 1.75s ease-out 0.55s infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-sym-3,
+.skill-card:focus-within .skill-anim-coding .coding-sym-3 {
+	animation: coding-symbol-float-right 1.75s ease-out 1.1s infinite;
 }
 
 .skill-card:hover .skill-anim-coding .coding-spark-1,
 .skill-card:focus-within .skill-anim-coding .coding-spark-1 {
-	animation: coding-spark-pop 1.35s ease-out 0.18s infinite;
+	animation: coding-spark-pop 1.45s ease-out 0.18s infinite;
 }
 
 .skill-card:hover .skill-anim-coding .coding-spark-2,
 .skill-card:focus-within .skill-anim-coding .coding-spark-2 {
-	animation: coding-spark-pop 1.35s ease-out 0.72s infinite;
+	animation: coding-spark-pop 1.45s ease-out 0.65s infinite;
+}
+
+.skill-card:hover .skill-anim-coding .coding-spark-3,
+.skill-card:focus-within .skill-anim-coding .coding-spark-3 {
+	animation: coding-spark-pop 1.45s ease-out 1.08s infinite;
 }
 
 .skill-card:hover .skill-anim-coding .coding-steam-1,
@@ -107,13 +127,26 @@
 		transform: translateY(0) rotate(0deg);
 	}
 	30% {
-		transform: translateY(-2.2px) rotate(-7deg);
+		transform: translateY(-2.2px) rotate(-6.5deg);
 	}
 	60% {
-		transform: translateY(0.6px) rotate(2.8deg);
+		transform: translateY(0.6px) rotate(2.5deg);
 	}
 	80% {
 		transform: translateY(-0.4px) rotate(-1.2deg);
+	}
+}
+
+@keyframes coding-plant-sway {
+	0%,
+	100% {
+		transform: rotate(0deg);
+	}
+	35% {
+		transform: rotate(-2.5deg);
+	}
+	70% {
+		transform: rotate(2.2deg);
 	}
 }
 
@@ -140,38 +173,57 @@
 @keyframes coding-symbol-float-left {
 	0% {
 		opacity: 0;
-		transform: translate(0, 11px) scale(0.55);
+		transform: translate(4px, 11px) scale(0.55);
 	}
 	22% {
 		opacity: 1;
-		transform: translate(-0.6px, 2px) scale(1.06);
+		transform: translate(0, 2px) scale(1.06);
 	}
 	74% {
 		opacity: 0.92;
-		transform: translate(-1.8px, -8px) scale(1);
+		transform: translate(-5px, -8px) scale(1);
 	}
 	100% {
 		opacity: 0;
-		transform: translate(-2.6px, -13px) scale(0.85);
+		transform: translate(-8px, -13px) scale(0.85);
+	}
+}
+
+@keyframes coding-symbol-float-center {
+	0% {
+		opacity: 0;
+		transform: translate(0, 10px) scale(0.55);
+	}
+	22% {
+		opacity: 1;
+		transform: translate(1px, 1px) scale(1.06);
+	}
+	74% {
+		opacity: 0.92;
+		transform: translate(3px, -8.5px) scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(4.5px, -13px) scale(0.85);
 	}
 }
 
 @keyframes coding-symbol-float-right {
 	0% {
 		opacity: 0;
-		transform: translate(0, 9px) scale(0.55);
+		transform: translate(-4px, 10px) scale(0.55);
 	}
 	22% {
 		opacity: 1;
-		transform: translate(0.6px, 1px) scale(1.06);
+		transform: translate(0, 1.5px) scale(1.06);
 	}
 	74% {
 		opacity: 0.92;
-		transform: translate(1.8px, -9px) scale(1);
+		transform: translate(5px, -8.5px) scale(1);
 	}
 	100% {
 		opacity: 0;
-		transform: translate(2.5px, -14px) scale(0.85);
+		transform: translate(8px, -13px) scale(0.85);
 	}
 }
 

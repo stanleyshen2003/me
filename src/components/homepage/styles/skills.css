@@ -54,7 +54,7 @@
 
 .skill-art-stage {
 	width: 100%;
-	height: 96px;
+	height: 104px;
 	border-radius: 12px;
 	background-color: #f8fafc;
 	border: 1px solid #f1f5f9;
@@ -72,8 +72,8 @@
 }
 
 .skill-art-svg {
-	width: 120px;
-	height: 88px;
+	width: 100%;
+	height: 100%;
 	display: block;
 	overflow: visible;
 }

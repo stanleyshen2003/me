@@ -21,32 +21,47 @@
 
 .skill-card:hover .skill-anim-cello .cello-bow-arm,
 .skill-card:focus-within .skill-anim-cello .cello-bow-arm {
-	animation: celloBowGlide 1.8s ease-in-out infinite;
+	animation: celloBowGlide 1.9s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-cello .cello-head,
 .skill-card:focus-within .skill-anim-cello .cello-head {
-	animation: celloHeadSway 1.8s ease-in-out infinite;
+	animation: celloHeadSway 1.9s ease-in-out infinite;
 }
 
 .skill-card:hover .skill-anim-cello .cello-torso,
 .skill-card:focus-within .skill-anim-cello .cello-torso {
-	animation: celloTorsoSway 1.8s ease-in-out infinite;
+	animation: celloTorsoSway 1.9s ease-in-out infinite;
 }
 
-.skill-card:hover .skill-anim-cello .cello-note-1,
-.skill-card:focus-within .skill-anim-cello .cello-note-1 {
-	animation: celloNoteFloat 2.1s ease-out infinite;
+.skill-card:hover .skill-anim-cello .cello-note-left-1,
+.skill-card:focus-within .skill-anim-cello .cello-note-left-1 {
+	animation: celloNoteDriftLeft 2.3s ease-out 0.15s infinite;
 }
 
-.skill-card:hover .skill-anim-cello .cello-note-2,
-.skill-card:focus-within .skill-anim-cello .cello-note-2 {
-	animation: celloNoteFloatAlt 2.1s ease-out 0.65s infinite;
+.skill-card:hover .skill-anim-cello .cello-note-left-2,
+.skill-card:focus-within .skill-anim-cello .cello-note-left-2 {
+	animation: celloNoteDriftLeftAlt 2.4s ease-out 0.85s infinite;
 }
 
-.skill-card:hover .skill-anim-cello .cello-note-3,
-.skill-card:focus-within .skill-anim-cello .cello-note-3 {
-	animation: celloNoteFloat 2.1s ease-out 1.3s infinite;
+.skill-card:hover .skill-anim-cello .cello-note-left-3,
+.skill-card:focus-within .skill-anim-cello .cello-note-left-3 {
+	animation: celloNoteDriftLeft 2.2s ease-out 1.55s infinite;
+}
+
+.skill-card:hover .skill-anim-cello .cello-note-right-1,
+.skill-card:focus-within .skill-anim-cello .cello-note-right-1 {
+	animation: celloNoteDriftRight 2.2s ease-out infinite;
+}
+
+.skill-card:hover .skill-anim-cello .cello-note-right-2,
+.skill-card:focus-within .skill-anim-cello .cello-note-right-2 {
+	animation: celloNoteDriftRightAlt 2.4s ease-out 0.65s infinite;
+}
+
+.skill-card:hover .skill-anim-cello .cello-note-right-3,
+.skill-card:focus-within .skill-anim-cello .cello-note-right-3 {
+	animation: celloNoteDriftRight 2.3s ease-out 1.35s infinite;
 }
 
 @keyframes celloBowGlide {
@@ -88,41 +103,79 @@
 	}
 }
 
-@keyframes celloNoteFloat {
+@keyframes celloNoteDriftLeft {
 	0% {
 		opacity: 0;
-		transform: translate3d(0, 5px, 0) scale(0.75) rotate(-6deg);
+		transform: translate3d(4px, 6px, 0) scale(0.75) rotate(6deg);
 	}
 	20% {
 		opacity: 1;
-		transform: translate3d(1px, 0, 0) scale(1) rotate(2deg);
+		transform: translate3d(0, 0, 0) scale(1) rotate(-3deg);
 	}
 	75% {
 		opacity: 0.9;
-		transform: translate3d(2.5px, -11px, 0) scale(1.04) rotate(-4deg);
+		transform: translate3d(-6px, -11px, 0) scale(1.04) rotate(4deg);
 	}
 	100% {
 		opacity: 0;
-		transform: translate3d(4px, -16px, 0) scale(0.9) rotate(4deg);
+		transform: translate3d(-9px, -16px, 0) scale(0.88) rotate(-4deg);
 	}
 }
 
-@keyframes celloNoteFloatAlt {
+@keyframes celloNoteDriftLeftAlt {
 	0% {
 		opacity: 0;
-		transform: translate3d(0, 5px, 0) scale(0.75) rotate(6deg);
+		transform: translate3d(5px, 6px, 0) scale(0.75) rotate(-6deg);
 	}
-	20% {
+	22% {
 		opacity: 1;
-		transform: translate3d(-1px, 0, 0) scale(1) rotate(-3deg);
+		transform: translate3d(0, 0, 0) scale(1) rotate(3deg);
 	}
-	75% {
+	76% {
 		opacity: 0.9;
-		transform: translate3d(-2.5px, -10px, 0) scale(1.04) rotate(4deg);
+		transform: translate3d(-7px, -12px, 0) scale(1.05) rotate(-4deg);
 	}
 	100% {
 		opacity: 0;
-		transform: translate3d(-3.5px, -15px, 0) scale(0.9) rotate(-4deg);
+		transform: translate3d(-11px, -17px, 0) scale(0.88) rotate(5deg);
+	}
+}
+
+@keyframes celloNoteDriftRight {
+	0% {
+		opacity: 0;
+		transform: translate3d(-4px, 6px, 0) scale(0.75) rotate(-6deg);
+	}
+	20% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1) rotate(2deg);
+	}
+	75% {
+		opacity: 0.9;
+		transform: translate3d(5.5px, -11px, 0) scale(1.04) rotate(-4deg);
+	}
+	100% {
+		opacity: 0;
+		transform: translate3d(8.5px, -16px, 0) scale(0.88) rotate(4deg);
+	}
+}
+
+@keyframes celloNoteDriftRightAlt {
+	0% {
+		opacity: 0;
+		transform: translate3d(-5px, 6px, 0) scale(0.75) rotate(6deg);
+	}
+	22% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1) rotate(-3deg);
+	}
+	76% {
+		opacity: 0.9;
+		transform: translate3d(7px, -12px, 0) scale(1.05) rotate(4deg);
+	}
+	100% {
+		opacity: 0;
+		transform: translate3d(10px, -17px, 0) scale(0.88) rotate(-4deg);
 	}
 }
 
@@ -133,12 +186,18 @@
 	.skill-card:focus-within .skill-anim-cello .cello-head,
 	.skill-card:hover .skill-anim-cello .cello-torso,
 	.skill-card:focus-within .skill-anim-cello .cello-torso,
-	.skill-card:hover .skill-anim-cello .cello-note-1,
-	.skill-card:focus-within .skill-anim-cello .cello-note-1,
-	.skill-card:hover .skill-anim-cello .cello-note-2,
-	.skill-card:focus-within .skill-anim-cello .cello-note-2,
-	.skill-card:hover .skill-anim-cello .cello-note-3,
-	.skill-card:focus-within .skill-anim-cello .cello-note-3 {
+	.skill-card:hover .skill-anim-cello .cello-note-left-1,
+	.skill-card:focus-within .skill-anim-cello .cello-note-left-1,
+	.skill-card:hover .skill-anim-cello .cello-note-left-2,
+	.skill-card:focus-within .skill-anim-cello .cello-note-left-2,
+	.skill-card:hover .skill-anim-cello .cello-note-left-3,
+	.skill-card:focus-within .skill-anim-cello .cello-note-left-3,
+	.skill-card:hover .skill-anim-cello .cello-note-right-1,
+	.skill-card:focus-within .skill-anim-cello .cello-note-right-1,
+	.skill-card:hover .skill-anim-cello .cello-note-right-2,
+	.skill-card:focus-within .skill-anim-cello .cello-note-right-2,
+	.skill-card:hover .skill-anim-cello .cello-note-right-3,
+	.skill-card:focus-within .skill-anim-cello .cello-note-right-3 {
 		animation: none;
 	}
 }
