@@ -41,7 +41,7 @@ const INFO = {
 			company: "Synology",
 			role: "Product Development Engineer (Full-Stack)",
 			period: "Dec. 2026 – Present",
-			logo: withBase("synology.svg"),
+			logo: withBase("synology.webp"),
 		},
 		{
 			company: "Microsoft",
