@@ -131,6 +131,7 @@ main#main-content {
 
 /* Keep fixed corner logo cleanly in the outer white margin on wide screens so it never overlaps scrolled cards */
 .about-logo,
+.career-logo,
 .projects-logo,
 .articles-logo,
 .read-article-logo,
@@ -157,6 +158,7 @@ main#main-content {
 @media (max-width: 1180px) {
 	/* Hide fixed corner logo below 1180px so it never collides with NavBar or scrolled content */
 	.about-logo,
+	.career-logo,
 	.projects-logo,
 	.articles-logo,
 	.read-article-logo,

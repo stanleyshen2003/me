@@ -8,7 +8,7 @@ import "./styles/navBar.css";
 
 const NAV_ITEMS = [
 	{ id: "home", label: "Home", to: "/" },
-	{ id: "about", label: "About", to: "/about/" },
+	{ id: "career", label: "Career", to: "/career/" },
 	{ id: "projects", label: "Projects", to: "/projects/" },
 	{ id: "articles", label: "Articles", to: "/articles/" },
 	{ id: "albums", label: "Albums", to: "/albums/" },
@@ -22,7 +22,12 @@ const matchesSegment = (normalized, prefix) =>
 
 const getActiveNav = (normalized) => {
 	if (normalized === "/") return "home";
-	if (matchesSegment(normalized, "/about")) return "about";
+	if (
+		matchesSegment(normalized, "/career") ||
+		matchesSegment(normalized, "/about")
+	) {
+		return "career";
+	}
 	if (matchesSegment(normalized, "/projects")) return "projects";
 	if (
 		matchesSegment(normalized, "/articles") ||

@@ -19,14 +19,14 @@ const SEO = [
 	},
 
 	{
-		page: "about",
-		title: "About",
+		page: "career",
+		title: "Career",
 		description:
-			"Learn about Yu-Hong (Stanley) Shen: NYCU M.S. CS researcher in GPU QoS, 5G AI slicing, eBPF proxies, and AgentOps, plus engineering experience at Synology, Microsoft, AMD, TSMC, ASML, and CloudMile.",
+			"Career timeline of Yu-Hong (Stanley) Shen: NYCU M.S. CS researcher in GPU QoS, 5G AI slicing, eBPF proxies, and AgentOps, plus engineering experience at Synology, Microsoft, AMD, TSMC, ASML, and CloudMile.",
 		keywords: [
 			"Stanley Shen",
 			"Yu-Hong Shen",
-			"About Stanley Shen",
+			"Stanley Shen Career",
 			"NYCU Wireless Internet Lab",
 			"HCIS Lab",
 			"GCP Professional Cloud Architect",

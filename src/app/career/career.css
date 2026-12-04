@@ -1,0 +1,45 @@
+.career-logo-container {
+	display: flex;
+	justify-content: left;
+}
+
+.career-logo {
+	display: flex;
+	position: fixed;
+	border: 1px solid white;
+	border-radius: 50%;
+	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+	top: 4vh;
+	z-index: 10;
+}
+
+.career-container {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	margin: 0;
+	padding-top: 96px;
+	padding-bottom: 24px;
+}
+
+.career-title {
+	width: 100% !important;
+}
+
+@media (max-width: 1024px) {
+	.career-logo {
+		z-index: 100;
+	}
+}
+
+@media (max-width: 800px) {
+	.career-container {
+		padding-top: 88px;
+	}
+}
+
+@media (max-width: 480px) {
+	.career-container {
+		padding-top: 76px;
+	}
+}

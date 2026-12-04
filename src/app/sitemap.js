@@ -14,7 +14,7 @@ export default function sitemap() {
 	const staticPages = [
 		{ url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1.0 },
 		{
-			url: absoluteUrl("/about"),
+			url: absoluteUrl("/career"),
 			changeFrequency: "monthly",
 			priority: 0.8,
 		},

@@ -28,7 +28,7 @@ Always run `npm run lint` and `npm run build` before considering changes complet
 ## Key Directories & Data Flow
 
 - **`src/app/`** — App Router routes and global shell:
-  - Routes: `/` (`page.jsx`), `/about`, `/projects`, `/articles`, `/article/[slug]`, `/albums`, `/album/[slug]`, plus `not-found.jsx`, `sitemap.js`, and `robots.js`.
+  - Routes: `/` (`page.jsx`), `/career` (with `/about` static redirect), `/projects`, `/articles`, `/article/[slug]`, `/albums`, `/album/[slug]`, plus `not-found.jsx`, `sitemap.js`, and `robots.js`.
   - `layout.jsx` configures Google Fonts (`Heebo`, `Roboto`), FontAwesome (`config.autoAddCss = false`), global metadata, and persistent `<NavBar />`.
 - **`src/data/user.js`** — Single source of truth for profile (`main`, `socials`, `homepage`, `about`), `education`, `works`, `publications`, `openSource` PRs, `timeline`, `certificates`, and `projects`.
 - **`src/content/posts/*.md` + `src/content/articles/`** — Zero-config Markdown blog:

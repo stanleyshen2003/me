@@ -12,7 +12,7 @@ const Footer = () => {
 						<Link href="/">Home</Link>
 					</li>
 					<li className="footer-nav-link-item">
-						<Link href="/about/">About</Link>
+						<Link href="/career/">Career</Link>
 					</li>
 					<li className="footer-nav-link-item">
 						<Link href="/projects/">Projects</Link>
