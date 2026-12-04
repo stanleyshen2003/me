@@ -9,9 +9,8 @@ const INFO = {
 	},
 
 	socials: {
-		// twitter: "https://twitter.com/",
 		github: "https://github.com/stanleyshen2003",
-		linkedin: "https://www.linkedin.com/in/%E6%98%B1%E5%AE%8F-%E6%B2%88-0011092a5/",
+		linkedin: "https://linkedin.com/in/yuhongshen",
 		instagram: "https://www.instagram.com/stanley_shen__2003/",
 		facebook: "https://www.facebook.com/stanley.shen.908",
 	},
@@ -19,7 +18,7 @@ const INFO = {
 	homepage: {
 		title: "A dedicated learner exploring the wonders of Computer Science",
 		description:
-			"I am Yu-Hong (Stanley) Shen, an M.S. Computer Science student at NYCU (Wireless Internet Lab, GPA 4.3/4.3) after graduating top 10% in B.S. CS at NYCU. Previously a DevOps, Software Engineering, and Cloud intern at TSMC, ASML, and CloudMile, and co-first author of a CoRL 2025 Workshop (Oral) paper on MLLM robotic task planning.",
+			"I am Yu-Hong (Stanley) Shen, an M.S. Computer Science student at NYCU (Wireless Internet Lab, GPA 4.23/4.3) and Product Development Engineer (Full-Stack) at Synology. Previously an intern at Microsoft (Azure Maps), AMD, TSMC, ASML, and CloudMile, with research published at ACM SIGCOMM, USENIX NSDI, IEEE ICASI, and CoRL Workshop.",
 	},
 
 	education: [
@@ -27,7 +26,7 @@ const INFO = {
 			school: "NYCU",
 			degree: "M.S. Computer Science",
 			period: "Sep. 2025 – Present",
-			meta: "GPA 4.3/4.3 · Wireless Internet Lab",
+			meta: "GPA 4.23/4.3 · Wireless Internet Lab",
 		},
 		{
 			school: "NYCU",
@@ -38,6 +37,24 @@ const INFO = {
 	],
 
 	works: [
+		{
+			company: "Synology",
+			role: "Product Development Engineer (Full-Stack)",
+			period: "Dec. 2026 – Present",
+			logo: withBase("synology.svg"),
+		},
+		{
+			company: "Microsoft",
+			role: "Azure Maps Backend Intern",
+			period: "Sep. 2026 – Dec. 2026",
+			logo: withBase("microsoft.svg"),
+		},
+		{
+			company: "AMD",
+			role: "Foundry Product Operation Intern",
+			period: "Jun. 2026 – Aug. 2026",
+			logo: withBase("amd.svg"),
+		},
 		{
 			company: "TSMC",
 			role: "IT BSID DevOps Engineer Intern",
@@ -60,8 +77,21 @@ const INFO = {
 
 	publications: [
 		{
+			title: "Rate-Assured GPU Inference for 5G AI Slices",
+			venue: "ACM SIGCOMM (Poster)",
+			link: "https://dl.acm.org/doi/10.1145/3789240.3830291",
+		},
+		{
+			title: "AgentOps: A Kubernetes-based DevOps Framework for Managing Agentic AI Lifecycle",
+			venue: "IEEE ICASI",
+		},
+		{
+			title: "Hybrid L7/eBPF Proxy: User Space Classification with Kernel-Space Socket Splicing",
+			venue: "USENIX NSDI (Poster)",
+		},
+		{
 			title: "Mitigating Cross-Modal Distraction and Ensuring Geometric Feasibility via Affordance-Guided and Self-Consistent MLLMs for Task Planning in Instruction-Following Manipulation",
-			venue: "CoRL 2025 Workshop iCare (Oral)",
+			venue: "CoRL 2025 Workshop iCare",
 			link: "https://hcis-lab.github.io/Affordance-Guided-Self-Consistent-MLLM/",
 		},
 	],
@@ -75,12 +105,16 @@ const INFO = {
 			name: "TOEIC 965",
 			detail: "Reading 485 / Listening 480",
 		},
+		{
+			name: "GEPT High-Intermediate",
+			detail: "Total 225 / Reading 117 / Listening 108",
+		},
 	],
 
 	about: {
 		title: "Hi, I'm Stanley Shen.",
 		description:
-			"I am currently a master student in NYCU CS (GPA 4.3/4.3) in the Wireless Internet Lab, with research focused on applying networking QoS methods on GPU services — spanning areas such as 5G and Kubernetes. I completed my bachelor's at NYCU CS, graduating in the top 10% (Rank 17/168) with a cumulative GPA of 4.2/4.3. During my undergraduate studies, I developed a strong foundation in AI (Robotics / RL / DL / CV / NLP), computer networks, and systems, and conducted research on language-guided robotic manipulation with Multimodal LLMs in the Human-centered Intelligent Systems Lab (CoRL 2025 Workshop iCare, Oral). I have also interned at TSMC, ASML, and CloudMile, and hold the GCP Professional Cloud Architect certification.\n\nI'm a disciplined and determined person with a deep passion for computer science. I've always enjoyed working on collaborative projects where ideas flow, people support each other, and the team grows together. My long-term involvement in orchestra and swimming since childhood has also shaped my teamwork, discipline, and perseverance — values I carry into every challenge I take on. I'm also fluent in English, having scored 965 on the TOEIC listening and reading test.",
+			"I am currently an M.S. student in NYCU CS (GPA 4.23/4.3) in the Wireless Internet Lab and a Product Development Engineer (Full-Stack) at Synology. My research spans networking QoS for GPU services, 5G AI slicing, eBPF proxies, and Kubernetes-based AgentOps — with work published at ACM SIGCOMM (Poster), USENIX NSDI (Poster), IEEE ICASI, and CoRL 2025 Workshop iCare. Previously, I interned across Microsoft (Azure Maps Backend), AMD, TSMC, ASML, and CloudMile, and graduated in the top 10% (Rank 17/168, GPA 4.2/4.3) from B.S. CS at NYCU.\n\nI'm a disciplined and determined person with a deep passion for computer science. I've always enjoyed working on collaborative projects where ideas flow, people support each other, and the team grows together. My long-term involvement in orchestra and swimming since childhood has also shaped my teamwork, discipline, and perseverance — values I carry into every challenge I take on. I also hold the GCP Professional Cloud Architect certification and scored 965 on TOEIC.",
 	},
 	articles: {
 		title: "Thoughts Compiled",

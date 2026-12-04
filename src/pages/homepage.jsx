@@ -125,10 +125,10 @@ const Homepage = () => {
 
 						<div className="homepage-socials">
 							<a
-								href={withBase("CV_20260203.pdf")}
+								href={withBase("cv_new.pdf")}
 								target="_blank"
 								rel="noreferrer"
-								download="stanleyCV.pdf"
+								download="Stanley_Shen_CV.pdf"
 								aria-label="Download Stanley Shen's CV"
 							>
 								<img

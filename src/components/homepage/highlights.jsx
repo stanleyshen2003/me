@@ -40,18 +40,27 @@ const Highlights = () => {
 						{publications.length > 0 && (
 							<div className="highlights-section highlights-divider">
 								<div className="highlights-label">
-									Publication
+									Publications
 								</div>
 								{publications.map((pub) => (
-									<div className="highlight-pub" key={pub.venue}>
-										<a
-											href={pub.link}
-											target="_blank"
-											rel="noreferrer"
-											className="highlight-pub-title"
-										>
-											{pub.title}
-										</a>
+									<div
+										className="highlight-pub"
+										key={pub.title}
+									>
+										{pub.link ? (
+											<a
+												href={pub.link}
+												target="_blank"
+												rel="noreferrer"
+												className="highlight-pub-title"
+											>
+												{pub.title}
+											</a>
+										) : (
+											<div className="highlight-pub-title">
+												{pub.title}
+											</div>
+										)}
 										<div className="highlight-pub-venue">
 											{pub.venue}
 										</div>

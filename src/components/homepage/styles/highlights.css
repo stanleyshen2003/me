@@ -75,7 +75,7 @@
 	transition: color 0.2s ease;
 }
 
-.highlight-pub-title:hover {
+a.highlight-pub-title:hover {
 	color: var(--link-color);
 	text-decoration: underline;
 }
