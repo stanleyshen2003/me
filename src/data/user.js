@@ -17,8 +17,11 @@ const INFO = {
 
 	homepage: {
 		title: "Hi! I'm Yu-Hong Shen\n(Stanley)",
+		// TODO(onboarding): Restore Synology wording after onboarding:
+		// description:
+		// 	"I'm currently a Full-Stack Engineer at Synology and an NYCU Computer Science B.S. & M.S. graduate. During school, I spent a lot of time exploring networks: neural networks (deep learning) and computer networks (administration and acceleration). Along the way, I also interned at Microsoft, AMD, TSMC, ASML, and CloudMile. Feel free to connect!",
 		description:
-			"I'm currently a Full-Stack Engineer at Synology and an NYCU Computer Science B.S. & M.S. graduate. During school, I spent a lot of time exploring networks: neural networks (deep learning) and computer networks (administration and acceleration). Along the way, I also interned at Microsoft, AMD, TSMC, ASML, and CloudMile. Feel free to connect!",
+			"I'm an NYCU Computer Science B.S. & M.S. graduate. During school, I spent a lot of time exploring networks: neural networks (deep learning) and computer networks (administration and acceleration). Along the way, I also interned at Microsoft, AMD, TSMC, ASML, and CloudMile. Feel free to connect!",
 	},
 
 	skills: [
@@ -46,12 +49,13 @@ const INFO = {
 	],
 
 	works: [
-		{
-			company: "Synology",
-			role: "Product Development Engineer (Full-Stack)",
-			period: "Dec. 2026 – Present",
-			logo: withBase("synology.webp"),
-		},
+		// TODO(onboarding): Uncomment Synology after onboarding
+		// {
+		// 	company: "Synology",
+		// 	role: "Product Development Engineer (Full-Stack)",
+		// 	period: "Dec. 2026 – Present",
+		// 	logo: withBase("synology.webp"),
+		// },
 		{
 			company: "Microsoft",
 			role: "Azure Maps Backend Intern",
@@ -177,22 +181,23 @@ const INFO = {
 	],
 
 	timeline: [
-		{
-			id: "synology",
-			category: "Work",
-			type: "interval",
-			start: "2026-12",
-			end: "2026-12",
-			ongoing: true,
-			period: "Dec. 2026 – Present",
-			shortLabel: "Synology",
-			title: "Synology",
-			subtitle: "Product Development Engineer (Full-Stack)",
-			logo: withBase("synology.webp"),
-			highlights: [
-				"Joining Synology as a Full-Stack Product Development Engineer.",
-			],
-		},
+		// TODO(onboarding): Uncomment Synology after onboarding
+		// {
+		// 	id: "synology",
+		// 	category: "Work",
+		// 	type: "interval",
+		// 	start: "2026-12",
+		// 	end: "2026-12",
+		// 	ongoing: true,
+		// 	period: "Dec. 2026 – Present",
+		// 	shortLabel: "Synology",
+		// 	title: "Synology",
+		// 	subtitle: "Product Development Engineer (Full-Stack)",
+		// 	logo: withBase("synology.webp"),
+		// 	highlights: [
+		// 		"Joining Synology as a Full-Stack Product Development Engineer.",
+		// 	],
+		// },
 		{
 			id: "microsoft",
 			category: "Work",
@@ -438,8 +443,11 @@ const INFO = {
 
 	about: {
 		title: "Hi, I'm Stanley Shen.",
+		// TODO(onboarding): Restore Synology wording after onboarding
+		// description:
+		// 	"I am a Product Development Engineer (Full-Stack) at Synology with an M.S. in Computer Science from NYCU (Wireless Internet Lab, GPA 4.23/4.3). My research spans networking QoS for GPU services, 5G AI slicing, eBPF proxies, and Kubernetes-based AgentOps — with work published at ACM SIGCOMM (Poster), USENIX NSDI (Poster), IEEE ICASI, and CoRL 2025 Workshop iCare. Previously, I interned across Microsoft (Azure Maps Backend), AMD, TSMC, ASML, and CloudMile, and graduated with a B.S. in CS from NYCU (Rank 17/168, GPA 4.2/4.3).\n\nI'm a disciplined and determined person with a deep passion for computer science. I've always enjoyed working on collaborative projects where ideas flow, people support each other, and the team grows together. My long-term involvement in orchestra and swimming since childhood has also shaped my teamwork, discipline, and perseverance — values I carry into every challenge I take on. I also hold the GCP Professional Cloud Architect certification and scored 965 on TOEIC.",
 		description:
-			"I am a Product Development Engineer (Full-Stack) at Synology with an M.S. in Computer Science from NYCU (Wireless Internet Lab, GPA 4.23/4.3). My research spans networking QoS for GPU services, 5G AI slicing, eBPF proxies, and Kubernetes-based AgentOps — with work published at ACM SIGCOMM (Poster), USENIX NSDI (Poster), IEEE ICASI, and CoRL 2025 Workshop iCare. Previously, I interned across Microsoft (Azure Maps Backend), AMD, TSMC, ASML, and CloudMile, and graduated with a B.S. in CS from NYCU (Rank 17/168, GPA 4.2/4.3).\n\nI'm a disciplined and determined person with a deep passion for computer science. I've always enjoyed working on collaborative projects where ideas flow, people support each other, and the team grows together. My long-term involvement in orchestra and swimming since childhood has also shaped my teamwork, discipline, and perseverance — values I carry into every challenge I take on. I also hold the GCP Professional Cloud Architect certification and scored 965 on TOEIC.",
+			"I hold an M.S. in Computer Science from NYCU (Wireless Internet Lab, GPA 4.23/4.3). My research spans networking QoS for GPU services, 5G AI slicing, eBPF proxies, and Kubernetes-based AgentOps — with work published at ACM SIGCOMM (Poster), USENIX NSDI (Poster), IEEE ICASI, and CoRL 2025 Workshop iCare. Previously, I interned across Microsoft (Azure Maps Backend), AMD, TSMC, ASML, and CloudMile, and graduated with a B.S. in CS from NYCU (Rank 17/168, GPA 4.2/4.3).\n\nI'm a disciplined and determined person with a deep passion for computer science. I've always enjoyed working on collaborative projects where ideas flow, people support each other, and the team grows together. My long-term involvement in orchestra and swimming since childhood has also shaped my teamwork, discipline, and perseverance — values I carry into every challenge I take on. I also hold the GCP Professional Cloud Architect certification and scored 965 on TOEIC.",
 	},
 	articles: {
 		title: "Thoughts Compiled",

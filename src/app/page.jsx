@@ -54,11 +54,12 @@ export default function HomePage() {
 			url: `${SITE_URL}/`,
 			image: DEFAULT_OG_IMAGE,
 			email: `mailto:${INFO.main.email}`,
-			jobTitle: "Product Development Engineer (Full-Stack)",
-			worksFor: {
-				"@type": "Organization",
-				name: "Synology",
-			},
+			// TODO(onboarding): Uncomment Synology role after onboarding
+			// jobTitle: "Product Development Engineer (Full-Stack)",
+			// worksFor: {
+			// 	"@type": "Organization",
+			// 	name: "Synology",
+			// },
 			alumniOf: {
 				"@type": "CollegeOrUniversity",
 				name: "National Yang Ming Chiao Tung University",
