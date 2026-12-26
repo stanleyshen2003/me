@@ -5,14 +5,21 @@ import { faLink } from "@fortawesome/free-solid-svg-icons";
 import "./styles/project.css";
 
 const Project = (props) => {
-	const { logo, title, description, linkText, link } = props;
+	const { logo, invertLogoInDark, title, description, linkText, link } =
+		props;
 
 	return (
 		<React.Fragment>
 			<div className="project">
 				<a href={link} target="_blank" rel="noopener noreferrer">
 					<div className="project-container">
-						<div className="project-logo">
+						<div
+							className={
+								invertLogoInDark
+									? "project-logo invert-in-dark"
+									: "project-logo"
+							}
+						>
 							<img
 								src={logo}
 								alt=""

@@ -13,6 +13,7 @@ const AllProjects = () => {
 				<div className="all-projects-project" key={project.id}>
 					<Project
 						logo={project.logo}
+						invertLogoInDark={project.invertLogoInDark}
 						title={project.title}
 						description={project.description}
 						linkText={project.linkText}

@@ -516,6 +516,7 @@ const INFO = {
 			description:
 				"Deep Learning Course Project. Project title: Multi-Objective Denoising Diffusion Policy Optimization. We combine DDPO and PGMORL to fine-tune diffusion models for multi-objective RL.",
 			logo: withBase("moddpo.webp"),
+			invertLogoInDark: true,
 			linkText: "View Project",
 			link: "https://github.com/KJLdefeated/MODDPO",
 		},
@@ -526,6 +527,7 @@ const INFO = {
 			description:
 				"Introduction to Artificial Intelligence Course Project. We built a training environment, web-scraped the dataset, and implemented DQN, DDQN, Policy Gradient and Trajectory Transformer on stock trading.",
 			logo: withBase("trading.webp"),
+			invertLogoInDark: true,
 			linkText: "View Project",
 			link: "https://github.com/stanleyshen2003/Trajectory-Transformer-for-Quatitative-Trading",
 		},
