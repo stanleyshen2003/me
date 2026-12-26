@@ -39,6 +39,7 @@ Always run `npm run lint` and `npm run build` before considering changes complet
   - `/notes/` fetches `mkdocs.yml` (its `nav`) and `docs/**/*.md` of `syhstanley/notes` from `raw.githubusercontent.com` in the browser, so a push there shows up without a build here (GitHub caches raw files for 5 minutes). Notes are written and edited in that repo only.
   - `src/content/notes/mkdocs.js` turns MkDocs Material syntax (`!!!` / `???` admonitions, `===` tabs, `#only-light` / `#only-dark` pictures) into what `MarkdownRenderer` accepts. New MkDocs syntax in the notes needs support there.
   - `NoteReader.jsx` reuses `ReadArticleClient`; `Mermaid.jsx` loads `mermaid` only for notes with a diagram.
+  - Import `NoteReader` through `prefetch.js` only, so that `/notes/` itself stays without the 150 KB Markdown renderer. Links inside `/notes/` use `NoteLink.jsx`, which fetches the note on hover, touch, or focus and changes `?n=` without asking the router for the page again.
 - **`src/data/myAlbums/` + `public/albums/` + `scripts/albums/`** — Photo album pipeline (requires Python 3.10+ & Pillow 9.1+):
   - Place a representative cover at `public/albums/representative/<name>.webp` first, then run `scripts/albums/process_album.py` (and optionally `rename.sh`) to convert images to full-size WebP (default max width 1200px, q=82), generate 640px max-dim WebP grid thumbnails (q=72) in `public/albums/<name>/thumbs/` (plus 480px representative thumbs), prune obsolete thumbnails, and write naturally sorted `src/data/myAlbums/<name>.photos.json` manifests (preserving existing `alt` fields).
   - Register albums in `src/data/albums.js` (re-exported by `src/content/albums/index.js`; supports both `slug` and explicit `legacyId` numeric routes). Rendered by `src/components/albums/ReadAlbumClient.jsx` (`react-photo-album`) with lazy-loaded `AlbumLightbox.jsx` (`yet-another-react-lightbox`).
@@ -55,6 +56,7 @@ Always run `npm run lint` and `npm run build` before considering changes complet
 ## Conventions & Gotchas
 
 - **Base path prefixing**: Always wrap static `public/` asset URLs with `withBase(...)` so `/me/` works in both `next dev` and GitHub Pages.
+- **Link prefetching**: NavBar, article, and album links prefetch their page when visible. Keep links that would bring the Markdown renderer to an unrelated page (such as `HomepageArticle.jsx`) at `prefetch={false}` until hover, touch, or focus.
 - **Static export constraints**: No runtime SSR, API routes, or Server Actions. Dynamic routes (`/article/[slug]`, `/album/[slug]`) must export `generateStaticParams()`, and metadata routes (`sitemap.js`, `robots.js`) must export `dynamic = "force-static"`.
 - **Sticky positioning & scroll locking**:
   - Keep `html { overflow-y: scroll }` and `body { overflow-x: clip }` (`src/index.css`) — never use `overflow-x: hidden` on `body` (it breaks `position: sticky`).

@@ -7,19 +7,35 @@ import { useSearchParams } from "next/navigation";
 import INFO from "../../data/user";
 import { NOTES_REPO_URL } from "../../config/notes";
 import { SITE_NAME } from "../../config/site";
-import { isNoteSlug, loadNote, loadNotesNav } from "../../content/notes";
-import NoteReader from "./NoteReader";
+import {
+	isNoteSlug,
+	loadNote,
+	loadNotesNav,
+	peekNote,
+	peekNotesNav,
+} from "../../content/notes";
 import NotesList from "./NotesList";
+import { loadReader, peekReader } from "./prefetch";
+
+/* The view for `slug` when all of it is here already, else null. */
+const peekView = (slug) => {
+	const notes = peekNotesNav();
+	if (!notes) return null;
+	if (!slug) return { status: "ready", notes };
+	const note = peekNote(slug);
+	const Reader = peekReader();
+	return note && Reader ? { status: "ready", notes, note, Reader } : null;
+};
 
 const NotesClient = () => {
 	const slug = useSearchParams().get("n");
 	const [attempt, setAttempt] = useState(0);
-	const [view, setView] = useState({ status: "loading" });
+	const [loaded, setLoaded] = useState({ status: "loading" });
 
 	useEffect(() => {
 		let cancelled = false;
 		const show = (next) => {
-			if (!cancelled) setView({ slug, ...next });
+			if (!cancelled) setLoaded({ slug, ...next });
 		};
 
 		const load = async () => {
@@ -28,12 +44,13 @@ const NotesClient = () => {
 				return;
 			}
 			try {
-				const [notes, note] = await Promise.all([
+				const [notes, note, Reader] = await Promise.all([
 					// A note can still be read when only the nav fails
 					slug ? loadNotesNav().catch(() => []) : loadNotesNav(),
 					slug ? loadNote(slug) : null,
+					slug ? loadReader() : null,
 				]);
-				show({ status: "ready", notes, note });
+				show({ status: "ready", notes, note, Reader });
 			} catch (error) {
 				show({ status: error.status === 404 ? "missing" : "failed" });
 			}
@@ -45,15 +62,18 @@ const NotesClient = () => {
 		};
 	}, [slug, attempt]);
 
-	const isCurrent = view.slug === slug;
-	const noteTitle = isCurrent && view.note ? view.note.title : "";
+	const view =
+		loaded.slug === slug
+			? loaded
+			: (peekView(slug) ?? { status: "loading" });
+	const noteTitle = view.note?.title ?? "";
 	useEffect(() => {
 		document.title = `${noteTitle || INFO.notes.title} | ${SITE_NAME}`;
 	}, [noteTitle]);
 
-	if (isCurrent && view.status === "ready" && slug) {
+	if (view.status === "ready" && slug) {
 		return (
-			<NoteReader
+			<view.Reader
 				key={slug}
 				slug={slug}
 				note={view.note}
@@ -64,36 +84,26 @@ const NotesClient = () => {
 
 	return (
 		<main id="main-content" className="articles-main-container">
-			{!slug && (
-				<>
-					<h1 className="title articles-title">{INFO.notes.title}</h1>
-					<p className="subtitle articles-subtitle" lang="zh-Hant">
-						{INFO.notes.description}
-					</p>
-				</>
-			)}
+			{!slug && <NotesList notes={view.notes} />}
 
-			{(!isCurrent || view.status === "loading") && (
+			{view.status === "loading" && (
 				<p className="notes-message" role="status">
 					Loading…
 				</p>
 			)}
-			{isCurrent && view.status === "ready" && (
-				<NotesList notes={view.notes} />
-			)}
-			{isCurrent && view.status === "missing" && (
+			{view.status === "missing" && (
 				<p className="notes-message">
 					This note does not exist.{" "}
 					<Link href="/notes/">See all notes</Link>
 				</p>
 			)}
-			{isCurrent && view.status === "failed" && (
+			{view.status === "failed" && (
 				<p className="notes-message" role="alert">
 					The notes could not be loaded from GitHub.{" "}
 					<button
 						type="button"
 						onClick={() => {
-							setView({ status: "loading" });
+							setLoaded({ slug, status: "loading" });
 							setAttempt((count) => count + 1);
 						}}
 					>

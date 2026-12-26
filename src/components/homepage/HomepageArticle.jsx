@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
@@ -8,8 +10,19 @@ import "./styles/article.css";
 const HomepageArticle = (props) => {
 	const { title, description, date, link, lang } = props;
 
+	// An article brings the Markdown renderer, so wait for a sign of interest
+	const [wanted, setWanted] = useState(false);
+	const want = () => setWanted(true);
+
 	return (
-		<Link href={link} prefetch={false} className="homepage-article-card">
+		<Link
+			href={link}
+			prefetch={wanted ? null : false}
+			onMouseEnter={want}
+			onTouchStart={want}
+			onFocus={want}
+			className="homepage-article-card"
+		>
 			<div className="homepage-article-content">
 				<div className="homepage-article-date">{date}</div>
 				<h3 className="homepage-article-title" lang={lang}>

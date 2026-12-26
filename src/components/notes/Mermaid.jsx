@@ -3,6 +3,7 @@
 import React, { useEffect, useId, useState, useSyncExternalStore } from "react";
 
 import { getTheme, subscribeTheme } from "../../shared/utils/theme";
+import { loadMermaid } from "./prefetch";
 
 const readColor = (styles, name) => styles.getPropertyValue(name).trim();
 
@@ -45,7 +46,7 @@ const Mermaid = ({ code }) => {
 	useEffect(() => {
 		let cancelled = false;
 
-		import("mermaid")
+		loadMermaid()
 			.then(async ({ default: mermaid }) => {
 				await document.fonts?.ready;
 				mermaid.initialize({

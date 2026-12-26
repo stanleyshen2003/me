@@ -1,9 +1,21 @@
 /* ---------- list ---------- */
 
+.notes-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.notes-title {
+	width: auto;
+}
+
+/* Shrinks beside the heading, so the row also fits a 320px screen. */
 .notes-search {
-	width: min(100%, 420px);
+	flex: 0 1 300px;
+	min-width: 0;
 	box-sizing: border-box;
-	margin-top: 24px;
 	padding: 11px 18px;
 	border: 1px solid var(--quaternary-color);
 	border-radius: 999px;

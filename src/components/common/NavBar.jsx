@@ -67,6 +67,10 @@ const NavBar = ({ active }) => {
 								const isCurrentPage =
 									normalizedPathname ===
 									normalizePath(item.to);
+								// No need to fetch the page that is open, but
+								// /notes/ may be showing a note, not the list
+								const isHere =
+									isCurrentPage && item.id !== "notes";
 								return (
 									<li
 										key={item.id}
@@ -78,7 +82,7 @@ const NavBar = ({ active }) => {
 									>
 										<Link
 											href={item.to}
-											prefetch={false}
+											prefetch={isHere ? false : null}
 											aria-current={
 												isCurrentPage
 													? "page"
