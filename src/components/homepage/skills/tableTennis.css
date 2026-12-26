@@ -439,3 +439,17 @@
 		animation: none !important;
 	}
 }
+
+/* Dark mode: floor, shadows, and the legs that were drawn in black */
+
+[data-theme="dark"] .skill-anim-table-tennis > line {
+	stroke: #4b5a5e;
+}
+
+[data-theme="dark"] .skill-anim-table-tennis > ellipse {
+	fill: #0e1415;
+}
+
+[data-theme="dark"] .tt-table line[stroke="#18181b"] {
+	stroke: #7c8a8e;
+}
