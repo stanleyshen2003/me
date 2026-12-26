@@ -33,7 +33,6 @@ const Album = (props) => {
 	return (
 		<Link
 			href={link}
-			prefetch={false}
 			className="album-card-link"
 			onMouseEnter={handlePreload}
 			onFocus={handlePreload}

@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo } from "react";
-import Link from "next/link";
 
 import ReadArticleClient from "../articles/ReadArticleClient";
-import { noteHref, resolveNoteUrl } from "../../content/notes";
+import { loadNote, noteHref, resolveNoteUrl } from "../../content/notes";
 import NoteDiv from "./NoteDiv";
+import NoteLink from "./NoteLink";
 import NotePre from "./NotePre";
 
 const NOTE_COMPONENTS = { div: NoteDiv, pre: NotePre };
 
 const NOTE_LINKS = {
+	Link: NoteLink,
 	backHref: "/notes/",
 	backLabel: "All notes",
 	newerLabel: "← Previous",
@@ -43,6 +44,15 @@ const NoteReader = ({ slug, note, notes }) => {
 		if (id) document.getElementById(id)?.scrollIntoView();
 	}, [slug]);
 
+	const newer = notes[index - 1] ?? null;
+	const older = index === -1 ? null : (notes[index + 1] ?? null);
+	useEffect(() => {
+		for (const item of [newer, older]) {
+			// A failed one is asked for again when it is opened
+			if (item) loadNote(item.slug).catch(() => {});
+		}
+	}, [newer, older]);
+
 	const siblings = notes.filter((item) => item.sections[0] === topic);
 	const groups = Map.groupBy
 		? Map.groupBy(siblings, (item) => item.sections.slice(1).join(" / "))
@@ -59,9 +69,8 @@ const NoteReader = ({ slug, note, notes }) => {
 						<ul className="read-article-toc-list">
 							{items.map((item) => (
 								<li key={item.slug}>
-									<Link
+									<NoteLink
 										href={noteHref(item.slug)}
-										prefetch={false}
 										className={
 											item.slug === slug
 												? "is-active"
@@ -74,7 +83,7 @@ const NoteReader = ({ slug, note, notes }) => {
 										}
 									>
 										{item.title}
-									</Link>
+									</NoteLink>
 								</li>
 							))}
 						</ul>
@@ -87,10 +96,7 @@ const NoteReader = ({ slug, note, notes }) => {
 	return (
 		<ReadArticleClient
 			article={article}
-			adjacentArticles={{
-				newer: notes[index - 1] ?? null,
-				older: index === -1 ? null : (notes[index + 1] ?? null),
-			}}
+			adjacentArticles={{ newer, older }}
 			links={NOTE_LINKS}
 			sidebar={sidebar}
 			resolveUrl={resolveUrl}

@@ -444,7 +444,7 @@ const INFO = {
 	},
 	notes: {
 		title: "Notes",
-		description: "技術筆記，內容直接從 GitHub 讀取。",
+		description: "技術筆記，開始工作後認真讀書的紀錄。",
 	},
 
 	articles: {

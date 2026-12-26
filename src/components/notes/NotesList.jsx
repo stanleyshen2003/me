@@ -1,11 +1,16 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 
-import { loadNote, noteHref } from "../../content/notes";
+import INFO from "../../data/user";
+import { loadNote, noteHref, peekNote } from "../../content/notes";
+import NoteLink from "./NoteLink";
+import { loadReader } from "./prefetch";
 
-const NotesList = ({ notes }) => {
+const NO_NOTES = [];
+
+/* `notes` is missing until the nav arrives; the heading and search do not wait. */
+const NotesList = ({ notes = NO_NOTES }) => {
 	const [topic, setTopic] = useState(null);
 	const [query, setQuery] = useState("");
 	const [details, setDetails] = useState({});
@@ -25,6 +30,8 @@ const NotesList = ({ notes }) => {
 					// The title still links to the note, which reports the error
 				});
 		}
+		// A visitor who sees the list is likely to open a note next
+		if (notes.length) loadReader().catch(() => {});
 		return () => {
 			cancelled = true;
 		};
@@ -39,6 +46,7 @@ const NotesList = ({ notes }) => {
 		return [...counts];
 	}, [notes]);
 
+	const detailsOf = (slug) => details[slug] ?? peekNote(slug);
 	const words = query.toLowerCase().split(/\s+/).filter(Boolean);
 	const groups = new Map();
 	for (const note of notes) {
@@ -46,7 +54,7 @@ const NotesList = ({ notes }) => {
 		const text = [
 			note.title,
 			...note.sections,
-			details[note.slug]?.source ?? "",
+			detailsOf(note.slug)?.source ?? "",
 		]
 			.join(" ")
 			.toLowerCase();
@@ -57,66 +65,75 @@ const NotesList = ({ notes }) => {
 
 	return (
 		<>
-			<input
-				type="search"
-				className="notes-search"
-				placeholder="Search notes"
-				aria-label="Search notes"
-				value={query}
-				onChange={(event) => setQuery(event.target.value)}
-			/>
+			<div className="notes-header">
+				<h1 className="title notes-title">{INFO.notes.title}</h1>
+				<input
+					type="search"
+					className="notes-search"
+					placeholder="Search notes"
+					aria-label="Search notes"
+					value={query}
+					onChange={(event) => setQuery(event.target.value)}
+				/>
+			</div>
+			<p className="subtitle articles-subtitle" lang="zh-Hant">
+				{INFO.notes.description}
+			</p>
 
-			<div
-				className="category-row"
-				role="group"
-				aria-label="Filter notes by topic"
-			>
-				{[[null, notes.length], ...topics].map(([name, count]) => (
-					<button
-						key={name ?? "all"}
-						type="button"
-						aria-pressed={topic === name}
-						className={`category-button ${topic === name ? "selected" : ""}`}
-						onClick={() => setTopic(name)}
+			{notes.length > 0 && (
+				<>
+					<div
+						className="category-row"
+						role="group"
+						aria-label="Filter notes by topic"
 					>
-						<span>{name ?? "All"}</span>
-						<span className="category-count">{count}</span>
-					</button>
-				))}
-			</div>
+						{[[null, notes.length], ...topics].map(([name, count]) => (
+							<button
+								key={name ?? "all"}
+								type="button"
+								aria-pressed={topic === name}
+								className={`category-button ${topic === name ? "selected" : ""}`}
+								onClick={() => setTopic(name)}
+							>
+								<span>{name ?? "All"}</span>
+								<span className="category-count">{count}</span>
+							</button>
+						))}
+					</div>
 
-			<div className="notes-groups">
-				{[...groups].map(([name, items]) => (
-					<section key={name} className="notes-group" aria-label={name}>
-						<h2 className="notes-group-title">
-							{items[0].sections.at(-1) ?? "Others"}
-							{items[0].sections.length > 1 && (
-								<span className="read-article-category">
-									{items[0].sections[0]}
-								</span>
-							)}
-						</h2>
-						<div className="notes-grid">
-							{items.map((note) => (
-								<Link
-									key={note.slug}
-									href={noteHref(note.slug)}
-									prefetch={false}
-									className="note-card"
-								>
-									<h3>{note.title}</h3>
-									<p lang="zh-Hant">
-										{details[note.slug]?.summary}
-									</p>
-								</Link>
-							))}
-						</div>
-					</section>
-				))}
-				{groups.size === 0 && (
-					<p className="notes-message">No notes match your search.</p>
-				)}
-			</div>
+					<div className="notes-groups">
+						{[...groups].map(([name, items]) => (
+							<section key={name} className="notes-group" aria-label={name}>
+								<h2 className="notes-group-title">
+									{items[0].sections.at(-1) ?? "Others"}
+									{items[0].sections.length > 1 && (
+										<span className="read-article-category">
+											{items[0].sections[0]}
+										</span>
+									)}
+								</h2>
+								<div className="notes-grid">
+									{items.map((note) => (
+										<NoteLink
+											key={note.slug}
+											href={noteHref(note.slug)}
+											className="note-card"
+										>
+											<h3>{note.title}</h3>
+											<p lang="zh-Hant">
+												{detailsOf(note.slug)?.summary}
+											</p>
+										</NoteLink>
+									))}
+								</div>
+							</section>
+						))}
+						{groups.size === 0 && (
+							<p className="notes-message">No notes match your search.</p>
+						)}
+					</div>
+				</>
+			)}
 		</>
 	);
 };

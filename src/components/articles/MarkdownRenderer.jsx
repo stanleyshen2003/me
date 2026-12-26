@@ -181,13 +181,15 @@ const resolveAssetUrl = (src) => {
 
 /*
  * `resolveUrl` rewrites link and image URLs before the base path is added;
- * `components` adds to or replaces the element renderers below. Both are for
+ * `linkComponent` renders the links that resolve to a page of this site;
+ * `components` adds to or replaces the element renderers below. All are for
  * content that does not live in this repo, such as the notes.
  */
 const MarkdownRenderer = ({
 	content,
 	onImageClick,
 	resolveUrl,
+	linkComponent: PageLink = Link,
 	components: extraComponents,
 }) => {
 	const components = useMemo(() => {
@@ -262,9 +264,9 @@ const MarkdownRenderer = ({
 				const target = resolve(href);
 				if (resolveUrl && target.startsWith("/")) {
 					return (
-						<Link href={target} prefetch={false}>
+						<PageLink href={target} prefetch={false}>
 							{children}
-						</Link>
+						</PageLink>
 					);
 				}
 				const isExternal = /^https?:\/\//i.test(target);
@@ -304,7 +306,7 @@ const MarkdownRenderer = ({
 			),
 			...extraComponents,
 		};
-	}, [onImageClick, resolveUrl, extraComponents]);
+	}, [onImageClick, resolveUrl, PageLink, extraComponents]);
 
 	return (
 		<ReactMarkdown

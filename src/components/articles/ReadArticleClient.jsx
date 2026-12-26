@@ -12,6 +12,7 @@ const ImageZoomLightbox = lazy(() => import("./ArticleImageLightbox"));
 const HIDDEN_ARTICLE_TAGS = new Set(["stanley", "stanley shen", "stanleyshen"]);
 
 const ARTICLE_LINKS = {
+	Link,
 	backHref: "/articles/",
 	backLabel: "All articles",
 	newerLabel: "← Newer",
@@ -181,7 +182,7 @@ const ReadArticleClient = ({
 	return (
 		<main id="main-content" className="read-article-shell">
 			<div className="read-article-top-bar">
-				<Link
+				<links.Link
 					href={links.backHref}
 					className="read-article-back-link"
 				>
@@ -190,7 +191,7 @@ const ReadArticleClient = ({
 						className="read-article-back-icon"
 					/>
 					<span>{links.backLabel}</span>
-				</Link>
+				</links.Link>
 			</div>
 
 			<div
@@ -330,6 +331,7 @@ const ReadArticleClient = ({
 							content={article.body}
 							onImageClick={handleImageClick}
 							resolveUrl={resolveUrl}
+							linkComponent={links.Link}
 							components={markdownComponents}
 						/>
 					</div>
@@ -340,7 +342,7 @@ const ReadArticleClient = ({
 							aria-label="Adjacent articles"
 						>
 							{adjacentArticles.newer ? (
-								<Link
+								<links.Link
 									href={links.hrefFor(adjacentArticles.newer.slug)}
 									className="read-article-pager-card"
 								>
@@ -350,7 +352,7 @@ const ReadArticleClient = ({
 									<span className="read-article-pager-title">
 										{adjacentArticles.newer.title}
 									</span>
-								</Link>
+								</links.Link>
 							) : (
 								<div
 									className="read-article-pager-spacer"
@@ -359,7 +361,7 @@ const ReadArticleClient = ({
 							)}
 
 							{adjacentArticles.older && (
-								<Link
+								<links.Link
 									href={links.hrefFor(adjacentArticles.older.slug)}
 									className="read-article-pager-card is-next"
 								>
@@ -369,7 +371,7 @@ const ReadArticleClient = ({
 									<span className="read-article-pager-title">
 										{adjacentArticles.older.title}
 									</span>
-								</Link>
+								</links.Link>
 							)}
 						</nav>
 					)}
