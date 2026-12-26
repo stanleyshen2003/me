@@ -68,7 +68,7 @@
 	font-size: 12px;
 	font-weight: 600;
 	color: var(--secondary-color);
-	background-color: #f4f4f5;
+	background-color: var(--surface-subtle);
 	border: 1px solid var(--quaternary-color);
 	padding: 4px 10px;
 	border-radius: 999px;

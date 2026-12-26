@@ -24,7 +24,7 @@
 	padding: 6px 12px;
 	border: 1px solid var(--quaternary-color);
 	border-radius: 999px;
-	background-color: #ffffff;
+	background-color: var(--surface);
 	color: var(--secondary-color);
 	font-family: var(--primary-font);
 	font-size: 13px;
@@ -56,14 +56,14 @@
 	font-size: 11px;
 	padding: 1px 7px;
 	border-radius: 999px;
-	background-color: #f4f4f5;
+	background-color: var(--surface-subtle);
 	color: var(--secondary-color);
 }
 
 .timeline-filter-btn:hover .timeline-filter-count,
 .timeline-filter-btn.selected .timeline-filter-count {
-	background-color: rgba(15, 118, 110, 0.12);
-	color: #0c5953;
+	background-color: rgba(var(--accent-rgb), 0.12);
+	color: var(--accent-strong);
 }
 
 /* Git branch legend */
@@ -91,11 +91,11 @@
 }
 
 .timeline-legend-edu {
-	background-color: #4f46e5;
+	background-color: var(--indigo-solid);
 }
 
 .timeline-legend-work {
-	background-color: #0f766e;
+	background-color: var(--link-color);
 }
 
 .timeline-legend-dot {
@@ -106,8 +106,8 @@
 }
 
 .timeline-legend-pub {
-	background-color: #d97706;
-	box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.22);
+	background-color: var(--amber-solid);
+	box-shadow: 0 0 0 2px rgba(var(--amber-rgb), 0.22);
 }
 
 /* Git branch graph layout */
@@ -193,20 +193,20 @@
 
 .timeline-git-ref-head {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-	background-color: #18181b;
-	color: #ffffff;
+	background-color: var(--primary-color);
+	color: var(--on-accent);
 }
 
 .timeline-git-ref-education {
-	color: #4338ca;
-	background-color: #eef2ff;
-	border: 1px solid rgba(79, 70, 229, 0.25);
+	color: var(--indigo);
+	background-color: var(--indigo-soft);
+	border: 1px solid rgba(var(--indigo-rgb), 0.25);
 }
 
 .timeline-git-ref-work {
-	color: #0f766e;
-	background-color: #f0fdfa;
-	border: 1px solid rgba(15, 118, 110, 0.25);
+	color: var(--link-color);
+	background-color: var(--accent-soft);
+	border: 1px solid rgba(var(--accent-rgb), 0.25);
 }
 
 /* Rows */
@@ -254,15 +254,15 @@
 }
 
 .timeline-ym-publications {
-	color: #b45309;
+	color: var(--amber);
 }
 
 .timeline-ym-education {
-	color: #4338ca;
+	color: var(--indigo);
 }
 
 .timeline-ym-work {
-	color: #0f766e;
+	color: var(--link-color);
 }
 
 .timeline-end-ticks {
@@ -311,9 +311,9 @@
 .timeline-card {
 	min-width: 0;
 	padding: 15px 18px;
-	border: 1px solid #ececef;
+	border: 1px solid var(--border-soft);
 	border-radius: 14px;
-	background-color: #ffffff;
+	background-color: var(--surface);
 	transition: background-color 0.2s ease, border-color 0.2s ease,
 		box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -328,16 +328,16 @@
 
 .timeline-cat-education:hover .timeline-card,
 .timeline-cat-education.is-hovered .timeline-card {
-	background-color: #f8f9ff;
-	border-color: rgba(79, 70, 229, 0.35);
-	box-shadow: 0 10px 24px rgba(79, 70, 229, 0.08);
+	background-color: var(--indigo-hover);
+	border-color: rgba(var(--indigo-rgb), 0.35);
+	box-shadow: 0 10px 24px rgba(var(--indigo-rgb), 0.08);
 }
 
 .timeline-cat-publications:hover .timeline-card,
 .timeline-cat-publications.is-hovered .timeline-card {
-	background-color: #fffdf5;
-	border-color: rgba(217, 119, 6, 0.35);
-	box-shadow: 0 10px 24px rgba(217, 119, 6, 0.08);
+	background-color: var(--amber-hover);
+	border-color: rgba(var(--amber-rgb), 0.35);
+	box-shadow: 0 10px 24px rgba(var(--amber-rgb), 0.08);
 }
 
 .timeline-card-top {
@@ -365,35 +365,35 @@
 }
 
 .timeline-badge-work {
-	color: #0f766e;
-	background-color: #f0fdfa;
-	border: 1px solid rgba(15, 118, 110, 0.22);
+	color: var(--link-color);
+	background-color: var(--accent-soft);
+	border: 1px solid rgba(var(--accent-rgb), 0.22);
 }
 
 .timeline-badge-education {
-	color: #4338ca;
-	background-color: #eef2ff;
-	border: 1px solid rgba(79, 70, 229, 0.22);
+	color: var(--indigo);
+	background-color: var(--indigo-soft);
+	border: 1px solid rgba(var(--indigo-rgb), 0.22);
 }
 
 .timeline-badge-publications {
-	color: #b45309;
-	background-color: #fffbeb;
-	border: 1px solid rgba(217, 119, 6, 0.25);
+	color: var(--amber);
+	background-color: var(--amber-soft);
+	border: 1px solid rgba(var(--amber-rgb), 0.25);
 }
 
 .timeline-duration {
 	font-size: 11px;
 	font-weight: 600;
 	color: var(--secondary-color);
-	background-color: #f4f4f5;
+	background-color: var(--surface-subtle);
 	padding: 2px 7px;
 	border-radius: 999px;
 }
 
 .timeline-duration-ongoing {
-	color: #0f766e;
-	background-color: rgba(15, 118, 110, 0.1);
+	color: var(--link-color);
+	background-color: rgba(var(--accent-rgb), 0.1);
 }
 
 .timeline-period {
@@ -403,7 +403,7 @@
 }
 
 .timeline-period strong {
-	color: #b45309;
+	color: var(--amber);
 	font-weight: 700;
 }
 
@@ -418,8 +418,8 @@
 	width: 44px;
 	height: 44px;
 	border-radius: 10px;
-	border: 1px solid #e4e4e7;
-	background-color: #ffffff;
+	border: 1px solid var(--quaternary-color);
+	background-color: var(--surface);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -428,15 +428,15 @@
 }
 
 .timeline-avatar-education {
-	background-color: #eef2ff;
-	border-color: #c7d2fe;
-	color: #4338ca;
+	background-color: var(--indigo-soft);
+	border-color: var(--indigo-line);
+	color: var(--indigo);
 }
 
 .timeline-avatar-publications {
-	background-color: #fffbeb;
-	border-color: #fde68a;
-	color: #b45309;
+	background-color: var(--amber-soft);
+	border-color: var(--amber-line);
+	color: var(--amber);
 }
 
 .timeline-card-logo {

@@ -1,10 +1,10 @@
 .project {
 	mix-blend-mode: normal;
-	border: 1px solid #f0f0f3;
+	border: 1px solid var(--border-faint);
 	border-radius: 18px;
 	height: 100%;
 	box-sizing: border-box;
-	background-color: #ffffff;
+	background-color: var(--surface);
 	transition: background-color 0.22s ease, border-color 0.22s ease,
 		box-shadow 0.22s ease, transform 0.22s ease;
 }

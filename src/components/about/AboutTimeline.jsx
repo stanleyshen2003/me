@@ -314,7 +314,7 @@ const AboutTimeline = ({ items }) => {
 										<path
 											d={shape.d}
 											fill="none"
-											stroke="#ffffff"
+											stroke="var(--page-bg)"
 											strokeWidth={isHovered ? 7 : 5.5}
 											strokeLinecap="round"
 											strokeLinejoin="round"
@@ -332,7 +332,7 @@ const AboutTimeline = ({ items }) => {
 												cx={xMain}
 												cy={shape.yTop}
 												r={isHovered ? 3.75 : 2.75}
-												fill="#ffffff"
+												fill="var(--page-bg)"
 												stroke={shape.color}
 												strokeWidth="2"
 											/>
@@ -348,7 +348,7 @@ const AboutTimeline = ({ items }) => {
 								cy={metrics.headY}
 								r="3"
 								fill="#94a3b8"
-								stroke="#ffffff"
+								stroke="var(--page-bg)"
 								strokeWidth="1.5"
 							/>
 						)}
@@ -374,7 +374,7 @@ const AboutTimeline = ({ items }) => {
 											cx={shape.branchX}
 											cy={shape.yTop}
 											r="4.25"
-											fill="#ffffff"
+											fill="var(--page-bg)"
 											stroke={shape.color}
 											strokeWidth="2.5"
 										/>
@@ -414,7 +414,7 @@ const AboutTimeline = ({ items }) => {
 										cy={shape.cy}
 										r={radius}
 										fill={shape.color}
-										stroke="#ffffff"
+										stroke="var(--page-bg)"
 										strokeWidth="2.25"
 									/>
 								</g>

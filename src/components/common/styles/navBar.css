@@ -13,13 +13,13 @@
 	top: 20px;
 	left: 50%;
 	transform: translateX(-50%);
-	width: min(calc(100vw - 24px), 420px);
+	width: min(calc(100vw - 24px), 500px);
 	z-index: 999;
 }
 
 .nav-background {
 	width: 100%;
-	background: rgba(255, 255, 255, 0.94);
+	background: rgba(var(--surface-rgb), 0.94);
 	backdrop-filter: blur(8px);
 	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
 	border: 1px solid var(--quaternary-color);
@@ -72,26 +72,104 @@
 .nav-item.active a {
 	color: var(--link-color);
 	background-color: var(--accent-soft);
-	box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.25);
+	box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.25);
+}
+
+/* Mirrors the corner logo on wide screens. */
+.theme-toggle {
+	position: fixed;
+	top: 22px;
+	right: max(16px, calc(50% - 568px));
+	z-index: 999;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	box-sizing: border-box;
+	padding: 0;
+	border: 1px solid var(--quaternary-color);
+	border-radius: 50%;
+	background-color: rgba(var(--surface-rgb), 0.94);
+	backdrop-filter: blur(8px);
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+	color: var(--secondary-color);
+	font-size: 15px;
+	cursor: pointer;
+	transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+	color: var(--link-color);
+	background-color: var(--accent-soft);
+}
+
+.theme-toggle:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 2px;
+}
+
+/* Picked in CSS so the right icon shows before hydration. */
+.theme-toggle-sun,
+[data-theme="dark"] .theme-toggle-moon {
+	display: none;
+}
+
+[data-theme="dark"] .theme-toggle-sun {
+	display: block;
+}
+
+/* No room beside a centered pill: line the two up in one row. */
+@media (max-width: 640px) {
+	.navbar {
+		left: 12px;
+		transform: none;
+		width: calc(100% - 74px);
+	}
+
+	.theme-toggle {
+		right: 12px;
+	}
 }
 
 @media (max-width: 480px) {
 	.navbar {
 		top: 12px;
-		width: calc(100vw - 16px);
+		left: 8px;
+		width: calc(100% - 62px);
+	}
+
+	.theme-toggle {
+		top: 14px;
+		right: 8px;
+		width: 40px;
+		height: 40px;
 	}
 
 	.nav-background {
 		padding: 3px 4px;
 	}
 
+	.nav-list {
+		gap: 0;
+	}
+
 	.nav-item {
-		font-size: 13px;
+		font-size: 12.5px;
 	}
 
 	.nav-item a {
-		padding: 6px 4px;
+		padding: 6px 2px;
 		min-height: 38px;
 	}
 }
 
+@media (max-width: 340px) {
+	.nav-item {
+		font-size: 11.5px;
+	}
+
+	.nav-item a {
+		padding: 6px 1px;
+	}
+}

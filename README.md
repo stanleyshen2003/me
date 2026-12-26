@@ -24,6 +24,8 @@
 - 🌿 **Career Timeline** – Interactive SVG Git Branch Graph timeline with `YYYY.MM` ticks, compact durations, and category filters (`Work`, `Education`, `Publications`)
 - 📚 **Publications & Open Source Showcase** – Click-to-inspect publication details modal alongside merged community PRs and project cards
 - 🧩 **Zero-Config Markdown Blog** – Drop `.md` files into `src/content/posts/` for automatic static publishing with category filtering, syntax highlighting, callouts, sanitized HTML, image zoom, and sticky TOC
+- 📓 **Live Notes** – `/notes/` reads [syhstanley/notes](https://github.com/syhstanley/notes) from GitHub in the browser and shows it in this site's style, with search, tabs, and Mermaid diagrams
+- 🌙 **Dark Mode** – Follows the system setting, with a toggle in the top right corner
 - 🖼️ **Optimized Album Gallery** – Responsive photo album with 640px WebP thumbnails, lazy fade-in, progressive loading, and lazy lightbox viewer
 - 📦 **Automated CD** – GitHub Actions builds and publishes to GitHub Pages automatically on every push
 

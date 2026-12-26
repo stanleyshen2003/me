@@ -48,6 +48,20 @@ const SEO = [
 	},
 
 	{
+		page: "notes",
+		title: "Notes",
+		description:
+			"Technical notes by Stanley Shen on Linux networking, eBPF, TLS, NAT traversal, and C/C++ builds.",
+		keywords: [
+			"Stanley Shen Notes",
+			"Linux Networking",
+			"eBPF",
+			"iptables",
+			"C++",
+		],
+	},
+
+	{
 		page: "albums",
 		title: "Albums",
 		description:

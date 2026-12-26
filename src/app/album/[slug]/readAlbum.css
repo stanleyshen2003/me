@@ -6,7 +6,7 @@
 .read-album-logo {
 	display: flex;
 	position: fixed;
-	border: 1px solid white;
+	border: 1px solid var(--surface);
 	border-radius: 50%;
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
 	top: 4vh;
@@ -39,7 +39,7 @@
 	padding: 7px 14px;
 	border: 1px solid var(--quaternary-color);
 	border-radius: 999px;
-	background-color: #fafafa;
+	background-color: var(--surface-muted);
 	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -95,7 +95,7 @@
 	font-weight: 600;
 	color: var(--link-color);
 	background-color: var(--accent-soft);
-	border: 1px solid rgba(15, 118, 110, 0.2);
+	border: 1px solid rgba(var(--accent-rgb), 0.2);
 	padding: 2px 10px;
 	border-radius: 999px;
 }
@@ -117,7 +117,7 @@
 	font-size: 20px;
 	line-height: 30px;
 	font-family: var(--primary-font);
-	color: #52525b;
+	color: var(--secondary-color);
 }
 
 @keyframes photoShimmer {
@@ -132,7 +132,7 @@
 .read-album-photo-button {
 	overflow: hidden;
 	border-radius: 10px;
-	background-color: #f4f4f5;
+	background-color: var(--surface-subtle);
 	cursor: zoom-in;
 	padding: 0;
 	border: 0;
@@ -151,9 +151,9 @@
 	pointer-events: none;
 	background: linear-gradient(
 		90deg,
-		#f4f4f5 25%,
-		#e9e9ec 50%,
-		#f4f4f5 75%
+		var(--surface-subtle) 25%,
+		var(--skeleton-shine) 50%,
+		var(--surface-subtle) 75%
 	);
 	background-size: 200% 100%;
 	animation: photoShimmer 1.6s ease-in-out infinite;
@@ -161,7 +161,7 @@
 
 .read-album-photo-button:hover {
 	transform: translateY(-2px);
-	box-shadow: 0 10px 22px rgba(15, 118, 110, 0.16);
+	box-shadow: 0 10px 22px rgba(var(--accent-rgb), 0.16);
 }
 
 .read-album-photo-button:focus-visible {
@@ -193,7 +193,7 @@
 	aspect-ratio: var(--react-photo-album--photo-width) /
 		var(--react-photo-album--photo-height);
 	min-height: 120px;
-	background-color: #f4f4f5;
+	background-color: var(--surface-subtle);
 	color: var(--secondary-color);
 	font-family: var(--primary-font);
 	font-size: 13px;
@@ -220,7 +220,7 @@
 	font-size: 14px;
 	font-weight: 600;
 	color: var(--primary-color);
-	background-color: #f4f4f5;
+	background-color: var(--surface-subtle);
 	border: 1px solid var(--quaternary-color);
 	border-radius: 999px;
 	padding: 10px 22px;
@@ -231,7 +231,7 @@
 .read-album-load-more-button:hover {
 	background-color: var(--link-color);
 	border-color: var(--link-color);
-	color: #ffffff;
+	color: var(--on-accent);
 }
 
 .read-album-load-more-button:focus-visible {
