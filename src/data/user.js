@@ -54,7 +54,7 @@ const INFO = {
 		},
 		{
 			company: "Microsoft",
-			role: "Azure Maps Backend Intern",
+			role: "R&D Intern, Azure Maps Backend",
 			period: "Sep. 2026 – Dec. 2026",
 			logo: withBase("microsoft.svg"),
 		},
@@ -203,10 +203,11 @@ const INFO = {
 			period: "Sep. 2026 – Dec. 2026",
 			shortLabel: "Microsoft",
 			title: "Microsoft",
-			subtitle: "Azure Maps Backend Intern",
+			subtitle: "R&D Intern, Azure Maps Backend · Taipei, Taiwan",
 			logo: withBase("microsoft.svg"),
 			highlights: [
-				"Backend engineering internship on Microsoft Azure Maps services.",
+				"Worked on autosuggest, experimenting with different methods to tune its LightGBM L2 ranker.",
+				"Upgraded .NET for backend services, resolving dependency conflicts between Azure services.",
 			],
 		},
 		{
