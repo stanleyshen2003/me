@@ -6,7 +6,7 @@
 .read-article-logo {
 	display: flex;
 	position: fixed;
-	border: 1px solid white;
+	border: 1px solid var(--surface);
 	border-radius: 50%;
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
 	top: 4vh;
@@ -35,7 +35,7 @@
 	padding: 7px 14px;
 	border: 1px solid var(--quaternary-color);
 	border-radius: 999px;
-	background-color: #fafafa;
+	background-color: var(--surface-muted);
 	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -97,7 +97,7 @@
 	letter-spacing: 0.02em;
 	color: var(--link-color);
 	background-color: var(--accent-soft);
-	border: 1px solid rgba(15, 118, 110, 0.2);
+	border: 1px solid rgba(var(--accent-rgb), 0.2);
 	padding: 2px 10px;
 	border-radius: 999px;
 }
@@ -132,7 +132,7 @@
 	font-size: 12px;
 	font-weight: 500;
 	color: var(--secondary-color);
-	background-color: #f4f4f5;
+	background-color: var(--surface-subtle);
 	padding: 3px 10px;
 	border-radius: 6px;
 }
@@ -192,7 +192,7 @@
 
 .read-article-toc-list a:hover {
 	color: var(--link-color);
-	border-left-color: rgba(15, 118, 110, 0.45);
+	border-left-color: rgba(var(--accent-rgb), 0.45);
 }
 
 .read-article-toc-list a:focus-visible {
@@ -214,7 +214,7 @@
 	margin-bottom: 28px;
 	border: 1px solid var(--quaternary-color);
 	border-radius: 12px;
-	background-color: rgba(255, 255, 255, 0.95);
+	background-color: rgba(var(--surface-rgb), 0.95);
 	backdrop-filter: blur(10px);
 	-webkit-backdrop-filter: blur(10px);
 	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
@@ -310,7 +310,7 @@
 	font-family: var(--primary-font);
 	font-size: 16.5px;
 	line-height: 1.82;
-	color: #27272a;
+	color: var(--prose-color);
 	word-break: break-word;
 }
 
@@ -354,7 +354,7 @@
 .dev-prose a {
 	color: var(--link-color);
 	text-decoration: underline;
-	text-decoration-color: rgba(15, 118, 110, 0.35);
+	text-decoration-color: rgba(var(--accent-rgb), 0.35);
 	text-underline-offset: 3px;
 	transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
@@ -399,9 +399,9 @@
 .dev-prose :not(pre) > code {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 	font-size: 0.88em;
-	color: #0f172a;
-	background-color: #f4f4f5;
-	border: 1px solid #e4e4e7;
+	color: var(--code-ink);
+	background-color: var(--surface-subtle);
+	border: 1px solid var(--quaternary-color);
 	padding: 2px 6px;
 	border-radius: 6px;
 }
@@ -482,7 +482,7 @@
 	margin: 22px 0;
 	padding: 12px 18px;
 	border-left: 3px solid var(--quaternary-color);
-	background-color: #fafafa;
+	background-color: var(--surface-muted);
 	color: var(--secondary-color);
 	border-radius: 0 8px 8px 0;
 }
@@ -497,7 +497,7 @@
 	border-radius: 10px;
 	border: 1px solid var(--quaternary-color);
 	border-left-width: 4px;
-	background-color: #f8fafc;
+	background-color: var(--surface-cool);
 }
 
 .dev-callout-title {
@@ -513,37 +513,37 @@
 }
 
 .dev-callout-note {
-	border-left-color: #0f766e;
-	background-color: #f0fdfa;
+	border-left-color: var(--link-color);
+	background-color: var(--accent-soft);
 }
 .dev-callout-note .dev-callout-title {
-	color: #0f766e;
+	color: var(--link-color);
 }
 
 .dev-callout-tip {
-	border-left-color: #15803d;
-	background-color: #f0fdf4;
+	border-left-color: var(--green);
+	background-color: var(--green-soft);
 }
 .dev-callout-tip .dev-callout-title {
-	color: #15803d;
+	color: var(--green);
 }
 
 .dev-callout-important {
-	border-left-color: #6d28d9;
-	background-color: #f5f3ff;
+	border-left-color: var(--violet);
+	background-color: var(--violet-soft);
 }
 .dev-callout-important .dev-callout-title {
-	color: #6d28d9;
+	color: var(--violet);
 }
 
 .dev-callout-warning,
 .dev-callout-caution {
-	border-left-color: #b45309;
-	background-color: #fffbeb;
+	border-left-color: var(--amber);
+	background-color: var(--amber-soft);
 }
 .dev-callout-warning .dev-callout-title,
 .dev-callout-caution .dev-callout-title {
-	color: #b45309;
+	color: var(--amber);
 }
 
 .dev-table-wrapper {
@@ -567,7 +567,7 @@
 }
 
 .dev-prose th {
-	background-color: #fafafa;
+	background-color: var(--surface-muted);
 	font-weight: 700;
 	color: var(--primary-color);
 }
@@ -646,7 +646,7 @@
 	border: 1px solid var(--quaternary-color);
 	border-radius: 10px;
 	padding: 12px 16px;
-	background-color: #fafafa;
+	background-color: var(--surface-muted);
 }
 
 .dev-prose details summary {

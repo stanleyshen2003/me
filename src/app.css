@@ -3,20 +3,20 @@
 }
 
 ::-webkit-scrollbar-track {
-	background-color: #f1f1f1;
+	background-color: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-	background-color: #383636;
+	background-color: var(--scrollbar-thumb);
 	border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-	background-color: rgb(0, 0, 0);
+	background-color: var(--scrollbar-thumb-hover);
 }
 
 .page-content {
-	background-color: white;
+	background-color: var(--page-bg);
 	position: relative;
 	min-height: 100vh;
 }
@@ -28,8 +28,8 @@
 	top: 0;
 	bottom: 0;
 	width: calc((100% - 1200px) / 2);
-	background-color: #fafafa;
-	border: 1px solid #f4f4f5;
+	background-color: var(--surface-muted);
+	border: 1px solid var(--surface-subtle);
 }
 
 .page-content:before {
@@ -83,7 +83,7 @@ main#main-content {
 	left: 16px;
 	z-index: 10000;
 	background: var(--primary-color);
-	color: #ffffff;
+	color: var(--on-accent);
 	padding: 10px 16px;
 	border-radius: 8px;
 	font-size: 14px;

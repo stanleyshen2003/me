@@ -10,7 +10,7 @@
 .notfound-logo {
 	display: flex;
 	position: fixed;
-	border: 1px solid white;
+	border: 1px solid var(--surface);
 	border-radius: 50%;
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
 	top: 4vh;
@@ -56,7 +56,7 @@
 	font-size: 16px;
 	font-weight: 600;
 	text-decoration: none;
-	color: #fff;
+	color: var(--on-accent);
 	background-color: var(--link-color);
 	padding: 12px 26px;
 	border-radius: 999px;
@@ -65,7 +65,7 @@
 }
 
 .not-found-link:hover {
-	background-color: #fff;
+	background-color: var(--surface);
 	color: var(--link-color);
 	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }

@@ -12,6 +12,7 @@ import {
 } from "../config/site";
 import { getSeoForPage } from "../config/seo";
 import withBase from "../shared/utils/asset";
+import { THEME_COLORS, THEME_INIT_SCRIPT } from "../shared/utils/theme";
 
 import "../index.css";
 import "../app.css";
@@ -68,7 +69,10 @@ export const metadata = {
 };
 
 export const viewport = {
-	themeColor: "#ffffff",
+	themeColor: [
+		{ media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+		{ media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
+	],
 };
 
 export default function RootLayout({ children }) {
@@ -76,7 +80,13 @@ export default function RootLayout({ children }) {
 		<html
 			lang="en"
 			className={`${heebo.variable} ${roboto.variable}`}
+			suppressHydrationWarning
 		>
+			<head>
+				<script
+					dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+				/>
+			</head>
 			<body>
 				<NavBar />
 				{children}

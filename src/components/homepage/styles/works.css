@@ -18,7 +18,7 @@
 	width: 34px;
 	border-radius: 50%;
 	object-fit: cover;
-	outline: 5px solid white;
+	outline: 5px solid var(--surface);
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.16);
 }
 

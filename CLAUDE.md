@@ -28,13 +28,17 @@ Always run `npm run lint` and `npm run build` before considering changes complet
 ## Key Directories & Data Flow
 
 - **`src/app/`** — App Router routes and global shell:
-  - Routes: `/` (`page.jsx`), `/career` (heading `Career Timeline`; `/about` static redirect), `/projects`, `/articles`, `/article/[slug]`, `/albums`, `/album/[slug]`, plus `not-found.jsx`, `sitemap.js`, and `robots.js`.
+  - Routes: `/` (`page.jsx`), `/career` (heading `Career Timeline`; `/about` static redirect), `/projects`, `/articles`, `/article/[slug]`, `/albums`, `/album/[slug]`, `/notes` (one note at `/notes/?n=<path>`), plus `not-found.jsx`, `sitemap.js`, and `robots.js`.
   - `layout.jsx` configures Google Fonts (`Heebo`, `Roboto`), FontAwesome (`config.autoAddCss = false`), global metadata (browser title `Stanley's Page`), and persistent `<NavBar />`. All pages share the fixed top-left corner `<Logo width={40} />` on wide viewports (`>1180px`).
 - **`src/data/user.js`** — Single source of truth for profile (`main`, `socials`, `homepage`, `about`), `skills`, `education`, `works`, `publications`, `openSource` PRs, `timeline` (Work, Education including K–12 & NYCU IMF/CS, Publications), `certificates`, and `projects`.
 - **`src/content/posts/*.md` + `src/content/articles/`** — Zero-config Markdown blog:
   - Drop `.md` files into `src/content/posts/` with YAML frontmatter (`title`, `date`, `category`, `description`, `keywords`, `lang`, optional `slug`, `legacyId`, `draft`).
   - `src/content/articles/index.js` & `frontmatter.js` auto-discover posts, skip `draft: true`, preserve numeric legacy routes (e.g. `/article/1/`) via `legacyId`, sort newest-first, derive categories, and estimate reading time.
   - Rendered by `src/components/articles/MarkdownRenderer.jsx` and `ReadArticleClient.jsx`: GFM tables (`remark-gfm`), callouts (`> [!NOTE|TIP|IMPORTANT|WARNING|CAUTION]`), `<details>` (`rehype-raw` + `rehype-sanitize`), syntax highlighting with copy button (`rehype-highlight` + `github-dark`), heading anchors (`rehype-slug`), lazy `ArticleImageLightbox`, and sticky active-section TOC.
+- **`src/config/notes.js`, `src/content/notes/`, `src/components/notes/`** — Notes, read live from another repo:
+  - `/notes/` fetches `mkdocs.yml` (its `nav`) and `docs/**/*.md` of `syhstanley/notes` from `raw.githubusercontent.com` in the browser, so a push there shows up without a build here (GitHub caches raw files for 5 minutes). Notes are written and edited in that repo only.
+  - `src/content/notes/mkdocs.js` turns MkDocs Material syntax (`!!!` / `???` admonitions, `===` tabs, `#only-light` / `#only-dark` pictures) into what `MarkdownRenderer` accepts. New MkDocs syntax in the notes needs support there.
+  - `NoteReader.jsx` reuses `ReadArticleClient`; `Mermaid.jsx` loads `mermaid` only for notes with a diagram.
 - **`src/data/myAlbums/` + `public/albums/` + `scripts/albums/`** — Photo album pipeline (requires Python 3.10+ & Pillow 9.1+):
   - Place a representative cover at `public/albums/representative/<name>.webp` first, then run `scripts/albums/process_album.py` (and optionally `rename.sh`) to convert images to full-size WebP (default max width 1200px, q=82), generate 640px max-dim WebP grid thumbnails (q=72) in `public/albums/<name>/thumbs/` (plus 480px representative thumbs), prune obsolete thumbnails, and write naturally sorted `src/data/myAlbums/<name>.photos.json` manifests (preserving existing `alt` fields).
   - Register albums in `src/data/albums.js` (re-exported by `src/content/albums/index.js`; supports both `slug` and explicit `legacyId` numeric routes). Rendered by `src/components/albums/ReadAlbumClient.jsx` (`react-photo-album`) with lazy-loaded `AlbumLightbox.jsx` (`yet-another-react-lightbox`).
@@ -56,6 +60,7 @@ Always run `npm run lint` and `npm run build` before considering changes complet
   - Keep `html { overflow-y: scroll }` and `body { overflow-x: clip }` (`src/index.css`) — never use `overflow-x: hidden` on `body` (it breaks `position: sticky`).
   - Ensure sticky track parents inside flex/grid layouts use `align-self: stretch` so `position: sticky` has scroll room.
   - When implementing modals or lightboxes, lock overflow on both `document.documentElement` and `document.body` (and restore on unmount/close).
+- **Dark mode**: `src/shared/utils/theme.js` sets `data-theme` on `<html>` before first paint (saved choice, else the system setting). Every color must be a custom property from `src/data/styles.css` with a value under `:root[data-theme="dark"]`; do not hard-code light colors in component CSS.
 - **Accessibility & Styling**:
   - Respect `prefers-reduced-motion` for animations and interactive motion.
   - Use WCAG AA contrast CSS custom properties from `src/data/styles.css` (`--primary-color`, `--secondary-color`, `--tertiary-color`, `--link-color`, `--link-hover-color`, etc.).

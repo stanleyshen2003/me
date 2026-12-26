@@ -11,7 +11,23 @@ import MarkdownRenderer from "./MarkdownRenderer";
 const ImageZoomLightbox = lazy(() => import("./ArticleImageLightbox"));
 const HIDDEN_ARTICLE_TAGS = new Set(["stanley", "stanley shen", "stanleyshen"]);
 
-const ReadArticleClient = ({ article, adjacentArticles }) => {
+const ARTICLE_LINKS = {
+	backHref: "/articles/",
+	backLabel: "All articles",
+	newerLabel: "← Newer",
+	olderLabel: "Older →",
+	hrefFor: (slug) => `/article/${slug}/`,
+};
+
+/* Also shows a note: see NoteReader for the props that articles leave out. */
+const ReadArticleClient = ({
+	article,
+	adjacentArticles,
+	links = ARTICLE_LINKS,
+	sidebar = null,
+	resolveUrl,
+	markdownComponents,
+}) => {
 	const articleBodyRef = useRef(null);
 	const desktopTocRef = useRef(null);
 	const mobileTocRef = useRef(null);
@@ -165,37 +181,50 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 	return (
 		<main id="main-content" className="read-article-shell">
 			<div className="read-article-top-bar">
-				<Link href="/articles/" className="read-article-back-link">
+				<Link
+					href={links.backHref}
+					className="read-article-back-link"
+				>
 					<FontAwesomeIcon
 						icon={faArrowLeft}
 						className="read-article-back-icon"
 					/>
-					<span>All articles</span>
+					<span>{links.backLabel}</span>
 				</Link>
 			</div>
 
 			<div
-				className={
-					headings.length > 0
-						? "read-article-layout has-toc"
-						: "read-article-layout"
-				}
+				className={[
+					"read-article-layout",
+					sidebar && "has-sidebar",
+					headings.length > 0 && "has-toc",
+				]
+					.filter(Boolean)
+					.join(" ")}
 			>
+				{sidebar}
 				<article className="read-article-main" lang={article.lang}>
 					<header className="read-article-header">
 						<div className="read-article-meta">
 							<span className="read-article-category">
 								{article.category}
 							</span>
-							<time
-								className="read-article-date"
-								dateTime={article.isoDate}
-							>
-								{article.date}
-							</time>
-							<span className="read-article-dot" aria-hidden="true">
-								·
-							</span>
+							{article.date && (
+								<>
+									<time
+										className="read-article-date"
+										dateTime={article.isoDate}
+									>
+										{article.date}
+									</time>
+									<span
+										className="read-article-dot"
+										aria-hidden="true"
+									>
+										·
+									</span>
+								</>
+							)}
 							<span className="read-article-reading-time">
 								{article.readingTime} min read
 							</span>
@@ -300,6 +329,8 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 						<MarkdownRenderer
 							content={article.body}
 							onImageClick={handleImageClick}
+							resolveUrl={resolveUrl}
+							components={markdownComponents}
 						/>
 					</div>
 
@@ -310,11 +341,11 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 						>
 							{adjacentArticles.newer ? (
 								<Link
-									href={`/article/${adjacentArticles.newer.slug}/`}
+									href={links.hrefFor(adjacentArticles.newer.slug)}
 									className="read-article-pager-card"
 								>
 									<span className="read-article-pager-label">
-										← Newer
+										{links.newerLabel}
 									</span>
 									<span className="read-article-pager-title">
 										{adjacentArticles.newer.title}
@@ -329,11 +360,11 @@ const ReadArticleClient = ({ article, adjacentArticles }) => {
 
 							{adjacentArticles.older && (
 								<Link
-									href={`/article/${adjacentArticles.older.slug}/`}
+									href={links.hrefFor(adjacentArticles.older.slug)}
 									className="read-article-pager-card is-next"
 								>
 									<span className="read-article-pager-label">
-										Older →
+										{links.olderLabel}
 									</span>
 									<span className="read-article-pager-title">
 										{adjacentArticles.older.title}

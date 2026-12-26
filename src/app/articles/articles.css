@@ -6,7 +6,7 @@
 .articles-logo {
 	display: flex;
 	position: fixed;
-	border: 1px solid white;
+	border: 1px solid var(--surface);
 	border-radius: 50%;
 	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
 	top: 4vh;
@@ -62,7 +62,7 @@
 	padding: 8px 14px;
 	border: 1px solid var(--quaternary-color);
 	border-radius: 999px;
-	background-color: #ffffff;
+	background-color: var(--surface);
 	color: var(--secondary-color);
 	cursor: pointer;
 	font-family: var(--primary-font);
@@ -94,15 +94,15 @@
 	font-size: 12px;
 	padding: 1px 7px;
 	border-radius: 999px;
-	background-color: #f4f4f5;
+	background-color: var(--surface-subtle);
 	color: var(--secondary-color);
 	transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .category-button:hover .category-count,
 .category-button.selected .category-count {
-	background-color: rgba(15, 118, 110, 0.12);
-	color: #0c5953;
+	background-color: rgba(var(--accent-rgb), 0.12);
+	color: var(--accent-strong);
 }
 
 .articles-empty {

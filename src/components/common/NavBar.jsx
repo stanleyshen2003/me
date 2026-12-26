@@ -4,6 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import ThemeToggle from "./ThemeToggle";
+
 import "./styles/navBar.css";
 
 const NAV_ITEMS = [
@@ -11,6 +13,7 @@ const NAV_ITEMS = [
 	{ id: "career", label: "Career", to: "/career/" },
 	{ id: "projects", label: "Projects", to: "/projects/" },
 	{ id: "articles", label: "Articles", to: "/articles/" },
+	{ id: "notes", label: "Notes", to: "/notes/" },
 	{ id: "albums", label: "Albums", to: "/albums/" },
 ];
 
@@ -35,6 +38,7 @@ const getActiveNav = (normalized) => {
 	) {
 		return "articles";
 	}
+	if (matchesSegment(normalized, "/notes")) return "notes";
 	if (
 		matchesSegment(normalized, "/albums") ||
 		matchesSegment(normalized, "/album")
@@ -89,6 +93,7 @@ const NavBar = ({ active }) => {
 						</ul>
 					</div>
 				</nav>
+				<ThemeToggle />
 			</div>
 		</React.Fragment>
 	);

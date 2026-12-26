@@ -441,6 +441,11 @@ const INFO = {
 		description:
 			"I am a Product Development Engineer (Full-Stack) at Synology with an M.S. in Computer Science from NYCU (Wireless Internet Lab, GPA 4.23/4.3). My research spans networking QoS for GPU services, 5G AI slicing, eBPF proxies, and Kubernetes-based AgentOps — with work published at ACM SIGCOMM (Poster), USENIX NSDI (Poster), IEEE ICASI, and CoRL 2025 Workshop iCare. Previously, I interned across Microsoft (Azure Maps Backend), AMD, TSMC, ASML, and CloudMile, and graduated with a B.S. in CS from NYCU (Rank 17/168, GPA 4.2/4.3).\n\nI'm a disciplined and determined person with a deep passion for computer science. I've always enjoyed working on collaborative projects where ideas flow, people support each other, and the team grows together. My long-term involvement in orchestra and swimming since childhood has also shaped my teamwork, discipline, and perseverance — values I carry into every challenge I take on. I also hold the GCP Professional Cloud Architect certification and scored 965 on TOEIC.",
 	},
+	notes: {
+		title: "Notes",
+		description: "技術筆記，內容直接從 GitHub 讀取。",
+	},
+
 	articles: {
 		title: "Thoughts Compiled",
 		description:

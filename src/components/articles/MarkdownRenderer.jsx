@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
@@ -17,12 +18,17 @@ const SANITIZE_SCHEMA = {
 	),
 	attributes: {
 		...defaultSchema.attributes,
-		details: [...(defaultSchema.attributes?.details || []), "open", "lang"],
+		details: [
+			...(defaultSchema.attributes?.details || []),
+			"open",
+			"lang",
+			["className", /^note-/],
+		],
 		div: [
 			...(defaultSchema.attributes?.div || []).filter(
 				(attr) => (Array.isArray(attr) ? attr[0] : attr) !== "className"
 			),
-			["className", "dev-image-grid"],
+			["className", "dev-image-grid", /^note-/],
 			"lang",
 		],
 		p: [...(defaultSchema.attributes?.p || []), "lang"],
@@ -64,7 +70,7 @@ const CALLOUT_LABELS = {
 	caution: "Caution",
 };
 
-const extractText = (node) => {
+export const extractText = (node) => {
 	if (typeof node === "string" || typeof node === "number") {
 		return String(node);
 	}
@@ -77,7 +83,7 @@ const extractText = (node) => {
 	return "";
 };
 
-const CodeBlock = ({ children, ...preProps }) => {
+export const CodeBlock = ({ children, ...preProps }) => {
 	const [copied, setCopied] = useState(false);
 
 	const codeChild = React.Children.toArray(children).find(
@@ -173,9 +179,20 @@ const resolveAssetUrl = (src) => {
 	return withBase(src);
 };
 
-const MarkdownRenderer = ({ content, onImageClick }) => {
-	const components = useMemo(
-		() => ({
+/*
+ * `resolveUrl` rewrites link and image URLs before the base path is added;
+ * `components` adds to or replaces the element renderers below. Both are for
+ * content that does not live in this repo, such as the notes.
+ */
+const MarkdownRenderer = ({
+	content,
+	onImageClick,
+	resolveUrl,
+	components: extraComponents,
+}) => {
+	const components = useMemo(() => {
+		const resolve = resolveUrl ?? ((url) => url);
+		return {
 			pre: CodeBlock,
 			blockquote: CalloutBlockquote,
 			p: ({ node, children, ...props }) => {
@@ -189,7 +206,11 @@ const MarkdownRenderer = ({ content, onImageClick }) => {
 				) {
 					const imgProps = meaningfulChildren[0].properties || {};
 					const resolvedSrc = resolveAssetUrl(
-						typeof imgProps.src === "string" ? imgProps.src : ""
+						resolve(
+							typeof imgProps.src === "string"
+								? imgProps.src
+								: ""
+						)
 					);
 					const alt =
 						typeof imgProps.alt === "string" ? imgProps.alt : "";
@@ -238,11 +259,19 @@ const MarkdownRenderer = ({ content, onImageClick }) => {
 				return <p {...props}>{children}</p>;
 			},
 			a: ({ href = "", children, ...props }) => {
-				const isExternal = /^https?:\/\//i.test(href);
+				const target = resolve(href);
+				if (resolveUrl && target.startsWith("/")) {
+					return (
+						<Link href={target} prefetch={false}>
+							{children}
+						</Link>
+					);
+				}
+				const isExternal = /^https?:\/\//i.test(target);
 				const resolvedHref =
-					!isExternal && href.startsWith("/") && !href.startsWith("#")
-						? withBase(href)
-						: href;
+					!isExternal && target.startsWith("/") && !target.startsWith("#")
+						? withBase(target)
+						: target;
 				return (
 					<a
 						href={resolvedHref}
@@ -259,7 +288,7 @@ const MarkdownRenderer = ({ content, onImageClick }) => {
 				delete imgProps.node;
 				return (
 					<img
-						src={resolveAssetUrl(src)}
+						src={resolveAssetUrl(resolve(src))}
 						alt={alt}
 						title={title}
 						loading="lazy"
@@ -273,9 +302,9 @@ const MarkdownRenderer = ({ content, onImageClick }) => {
 					<table {...props}>{children}</table>
 				</div>
 			),
-		}),
-		[onImageClick]
-	);
+			...extraComponents,
+		};
+	}, [onImageClick, resolveUrl, extraComponents]);
 
 	return (
 		<ReactMarkdown

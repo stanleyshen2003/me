@@ -29,6 +29,11 @@ const Footer = () => {
 						</Link>
 					</li>
 					<li className="footer-nav-link-item">
+						<Link href="/notes/" prefetch={false}>
+							Notes
+						</Link>
+					</li>
+					<li className="footer-nav-link-item">
 						<Link href="/albums/" prefetch={false}>
 							Albums
 						</Link>
