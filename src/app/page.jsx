@@ -101,7 +101,7 @@ export default function HomePage() {
 
 							<div className="homepage-socials">
 								<a
-									href={withBase("cv_new.pdf")}
+									href={withBase("cv.pdf")}
 									target="_blank"
 									rel="noreferrer"
 									download="Stanley_Shen_CV.pdf"
