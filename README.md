@@ -27,7 +27,7 @@
 - 📓 **Live Notes** – `/notes/` reads [syhstanley/notes](https://github.com/syhstanley/notes) from GitHub in the browser and shows it in this site's style, with search, tabs, and Mermaid diagrams
 - 🌙 **Dark Mode** – Follows the system setting, with a toggle in the top right corner
 - 🖼️ **Optimized Album Gallery** – Responsive photo album with 640px WebP thumbnails, lazy fade-in, progressive loading, and lazy lightbox viewer
-- 📦 **Automated CD** – GitHub Actions builds and publishes to GitHub Pages automatically on every push
+- 📦 **Automated CD** – GitHub Actions builds and publishes to GitHub Pages automatically on every push to `main`
 
 
 
