@@ -48,7 +48,8 @@ const NotesList = ({ notes = NO_NOTES }) => {
 
 	const detailsOf = (slug) => details[slug] ?? peekNote(slug);
 	const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-	const groups = new Map();
+	// Topic (C/C++, Network) > group (Build, Linux) > notes, in nav order
+	const shown = new Map();
 	for (const note of notes) {
 		if (topic !== null && (note.sections[0] ?? "Others") !== topic) continue;
 		const text = [
@@ -59,8 +60,11 @@ const NotesList = ({ notes = NO_NOTES }) => {
 			.join(" ")
 			.toLowerCase();
 		if (!words.every((word) => text.includes(word))) continue;
-		const key = note.sections.join(" / ") || "Others";
-		groups.set(key, [...(groups.get(key) ?? []), note]);
+		const [topicName = "Others", ...rest] = note.sections;
+		const groupName = rest.join(" / ");
+		if (!shown.has(topicName)) shown.set(topicName, new Map());
+		const groups = shown.get(topicName);
+		groups.set(groupName, [...(groups.get(groupName) ?? []), note]);
 	}
 
 	return (
@@ -101,34 +105,40 @@ const NotesList = ({ notes = NO_NOTES }) => {
 						))}
 					</div>
 
-					<div className="notes-groups">
-						{[...groups].map(([name, items]) => (
-							<section key={name} className="notes-group" aria-label={name}>
-								<h2 className="notes-group-title">
-									{items[0].sections.at(-1) ?? "Others"}
-									{items[0].sections.length > 1 && (
-										<span className="read-article-category">
-											{items[0].sections[0]}
-										</span>
-									)}
-								</h2>
-								<div className="notes-grid">
-									{items.map((note) => (
-										<NoteLink
-											key={note.slug}
-											href={noteHref(note.slug)}
-											className="note-card"
-										>
-											<h3>{note.title}</h3>
-											<p lang="zh-Hant">
-												{detailsOf(note.slug)?.summary}
-											</p>
-										</NoteLink>
-									))}
-								</div>
+					<div className="notes-topics">
+						{[...shown].map(([topicName, groups]) => (
+							<section
+								key={topicName}
+								className="notes-topic"
+								aria-label={topicName}
+							>
+								<h2 className="notes-topic-title">{topicName}</h2>
+								{[...groups].map(([groupName, items]) => (
+									<div key={groupName} className="notes-group">
+										{groupName && (
+											<h3 className="notes-group-title">
+												{groupName}
+											</h3>
+										)}
+										<div className="notes-grid">
+											{items.map((note) => (
+												<NoteLink
+													key={note.slug}
+													href={noteHref(note.slug)}
+													className="note-card"
+												>
+													<h4>{note.title}</h4>
+													<p lang="zh-Hant">
+														{detailsOf(note.slug)?.summary}
+													</p>
+												</NoteLink>
+											))}
+										</div>
+									</div>
+								))}
 							</section>
 						))}
-						{groups.size === 0 && (
+						{shown.size === 0 && (
 							<p className="notes-message">No notes match your search.</p>
 						)}
 					</div>

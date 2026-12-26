@@ -62,7 +62,7 @@ Always run `npm run lint` and `npm run build` before considering changes complet
   - Keep `html { overflow-y: scroll }` and `body { overflow-x: clip }` (`src/index.css`) — never use `overflow-x: hidden` on `body` (it breaks `position: sticky`).
   - Ensure sticky track parents inside flex/grid layouts use `align-self: stretch` so `position: sticky` has scroll room.
   - When implementing modals or lightboxes, lock overflow on both `document.documentElement` and `document.body` (and restore on unmount/close).
-- **Dark mode**: `src/shared/utils/theme.js` sets `data-theme` on `<html>` before first paint (saved choice, else the system setting). Every color must be a custom property from `src/data/styles.css` with a value under `:root[data-theme="dark"]`; do not hard-code light colors in component CSS.
+- **Dark mode**: `src/shared/utils/theme.js` sets `data-theme` on `<html>` before first paint (saved choice, else the system setting). Every color must be a custom property from `src/data/styles.css` with a value under `:root[data-theme="dark"]`; do not hard-code light colors in component CSS. Logos and icons need a transparent background; set `invertLogoInDark` on a project whose icon is drawn in black lines.
 - **Accessibility & Styling**:
   - Respect `prefers-reduced-motion` for animations and interactive motion.
   - Use WCAG AA contrast CSS custom properties from `src/data/styles.css` (`--primary-color`, `--secondary-color`, `--tertiary-color`, `--link-color`, `--link-hover-color`, etc.).

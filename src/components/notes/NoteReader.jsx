@@ -61,11 +61,12 @@ const NoteReader = ({ slug, note, notes }) => {
 	const sidebar = entry ? (
 		<nav className="note-sidebar" aria-label={`${topic} notes`}>
 			<div className="note-sidebar-sticky">
+				<div className="note-sidebar-topic">{topic}</div>
 				{[...groups].map(([group, items]) => (
 					<React.Fragment key={group}>
-						<div className="read-article-toc-heading">
-							{group || topic}
-						</div>
+						{group && (
+							<div className="read-article-toc-heading">{group}</div>
+						)}
 						<ul className="read-article-toc-list">
 							{items.map((item) => (
 								<li key={item.slug}>

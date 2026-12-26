@@ -50,6 +50,11 @@
 	display: block;
 }
 
+/* Icons drawn in black lines: turn the lines white, keep the hues. */
+[data-theme="dark"] .project-logo.invert-in-dark img {
+	filter: invert(1) hue-rotate(180deg);
+}
+
 .project-title {
 	font-family: var(--secondary-font);
 	color: var(--primary-color);
