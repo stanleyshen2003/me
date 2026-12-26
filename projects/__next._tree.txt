@@ -3,9 +3,9 @@
 :HL["/me/_next/static/media/c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/me/_next/static/chunks/41_d2g21mi82k.css","style"]
 :HL["/me/_next/static/chunks/1m0hy92lqr115.css","style"]
-:HL["/me/_next/static/chunks/3ige2xcfny5dh.css","style"]
+:HL["/me/_next/static/chunks/43nqgrfimsj9h.css","style"]
 :HL["/me/logo.webp","image"]
 :HL["/me/_next/static/chunks/39jd943tx26qs.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
-0:{"b":"_pSGcXpfmXZsZx9YW5Y1I","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"YtfRiVWoIbEBPCkE_EgGo","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
