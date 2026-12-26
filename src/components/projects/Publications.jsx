@@ -123,6 +123,11 @@ const Publications = () => {
 								<span className="publication-venue">
 									{pub.venue}
 								</span>
+								{pub.award && (
+									<span className="publication-award">
+										{pub.award}
+									</span>
+								)}
 								{pub.year && (
 									<span className="publication-year">
 										{pub.year}
@@ -171,6 +176,11 @@ const Publications = () => {
 								<span className="publication-venue">
 									{selectedPub.venue}
 								</span>
+								{selectedPub.award && (
+									<span className="publication-award">
+										{selectedPub.award}
+									</span>
+								)}
 								{selectedPub.year && (
 									<span className="publication-modal-date">
 										{selectedPub.year}

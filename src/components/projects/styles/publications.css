@@ -58,7 +58,8 @@
 	width: 100%;
 }
 
-.publication-venue {
+.publication-venue,
+.publication-award {
 	font-size: 11.5px;
 	font-weight: 700;
 	color: var(--link-color);
@@ -67,6 +68,12 @@
 	padding: 2px 9px;
 	border-radius: 999px;
 	line-height: 1.4;
+}
+
+.publication-award {
+	color: var(--amber);
+	background-color: var(--amber-soft);
+	border-color: var(--amber-line);
 }
 
 .publication-year {

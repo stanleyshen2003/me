@@ -86,6 +86,17 @@ const INFO = {
 
 	publications: [
 		{
+			title: "Characterizing and Optimizing a DPU-Offloaded UPF for free5GC: Session Setup and Bidirectional Forwarding on BlueField-2",
+			authors:
+				"Wen-Ju Chiang, Yu-Hong Shen, Yen-Ting Kuo, Chien-Chao Tseng",
+			venue: "free5GC World Forum 2026",
+			award: "Best Student Paper Award",
+			year: "Dec. 2026",
+			date: "2026-12",
+			summary:
+				"Added PFCP support to a DOCA-based UPF on BlueField-2 so it runs with an unmodified free5GC core, then sped up session setup with shared-meter pooling and bidirectional forwarding with a three-pipe fast path.",
+		},
+		{
 			title: "Rate-Assured GPU Inference for 5G AI Slices",
 			authors:
 				"Yu-Hong Shen, Wen-Ju Chiang, Hsiang-Ming Hung, Yen-Ting Kuo, Chien-Chao Tseng, Meng-Hsun Tsai",
@@ -191,6 +202,19 @@ const INFO = {
 			logo: withBase("synology.webp"),
 			highlights: [
 				"Joining Synology as a Full-Stack Product Development Engineer.",
+			],
+		},
+		{
+			id: "pub-free5gc",
+			category: "Publications",
+			type: "point",
+			date: "2026-12",
+			period: "Dec. 2026",
+			shortLabel: "free5GC World Forum 2026",
+			title: "Characterizing and Optimizing a DPU-Offloaded UPF for free5GC: Session Setup and Bidirectional Forwarding on BlueField-2",
+			subtitle: "free5GC World Forum 2026 · Co-Author · Best Student Paper Award",
+			highlights: [
+				"Added PFCP support to a DOCA-based UPF on BlueField-2 so it runs with an unmodified free5GC core, then sped up session setup with shared-meter pooling and bidirectional forwarding with a three-pipe fast path.",
 			],
 		},
 		{
