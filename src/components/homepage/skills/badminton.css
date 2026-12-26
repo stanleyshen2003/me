@@ -442,3 +442,17 @@
 		animation: none !important;
 	}
 }
+
+/* Dark mode: court and shadows */
+
+[data-theme="dark"] .badminton-court rect {
+	fill: #15312e;
+}
+
+[data-theme="dark"] .badminton-court line {
+	stroke: #3b7a72;
+}
+
+[data-theme="dark"] .skill-anim-badminton > ellipse {
+	fill: #0b1717;
+}

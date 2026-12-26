@@ -201,3 +201,31 @@
 		animation: none;
 	}
 }
+
+/* Dark mode: stage, shadows, and the music stand that was drawn in black */
+
+[data-theme="dark"] #cello-floor-grad stop:nth-child(1) {
+	stop-color: #6b4a1f;
+	stop-opacity: 0.5;
+}
+
+[data-theme="dark"] #cello-floor-grad stop:nth-child(2) {
+	stop-color: #4a3416;
+	stop-opacity: 0.35;
+}
+
+[data-theme="dark"] .cello-stage-floor > line {
+	stroke: #6f5c42;
+}
+
+[data-theme="dark"] .cello-stage-floor g {
+	stroke: #8a7350;
+}
+
+[data-theme="dark"] .skill-anim-cello > ellipse {
+	fill: #0e1415;
+}
+
+[data-theme="dark"] .cello-music-stand line[stroke="#18181b"] {
+	stroke: #7c8a8e;
+}

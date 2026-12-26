@@ -531,3 +531,104 @@
 		animation: none !important;
 	}
 }
+
+/* Dark mode: the pool at night, with the sun as a moon */
+
+[data-theme="dark"] #swim-sky-grad stop:nth-child(1) {
+	stop-color: #101a2c;
+	stop-opacity: 1;
+}
+
+[data-theme="dark"] #swim-sky-grad stop:nth-child(2) {
+	stop-color: #14283a;
+	stop-opacity: 1;
+}
+
+[data-theme="dark"] #swim-sky-grad stop:nth-child(3) {
+	stop-color: #123a40;
+	stop-opacity: 1;
+}
+
+[data-theme="dark"] #swim-sky-grad stop:nth-child(4) {
+	stop-color: #12464a;
+	stop-opacity: 1;
+}
+
+[data-theme="dark"] #swim-sun-halo-grad stop:nth-child(1) {
+	stop-color: #e2e8f0;
+	stop-opacity: 0.32;
+}
+
+[data-theme="dark"] #swim-sun-halo-grad stop:nth-child(2) {
+	stop-color: #cbd5e1;
+	stop-opacity: 0.14;
+}
+
+[data-theme="dark"] #swim-sun-halo-grad stop:nth-child(3) {
+	stop-color: #cbd5e1;
+	stop-opacity: 0;
+}
+
+[data-theme="dark"] #swim-wave-back-grad stop:nth-child(1) {
+	stop-color: #17766f;
+	stop-opacity: 0.9;
+}
+
+[data-theme="dark"] #swim-wave-back-grad stop:nth-child(2) {
+	stop-color: #136059;
+	stop-opacity: 0.9;
+}
+
+[data-theme="dark"] #swim-wave-back-grad stop:nth-child(3) {
+	stop-color: #10504c;
+	stop-opacity: 0.9;
+}
+
+[data-theme="dark"] #swim-wave-front-grad stop:nth-child(1) {
+	stop-color: #11655f;
+	stop-opacity: 0.92;
+}
+
+[data-theme="dark"] #swim-wave-front-grad stop:nth-child(2) {
+	stop-color: #0e514d;
+	stop-opacity: 0.94;
+}
+
+[data-theme="dark"] #swim-wave-front-grad stop:nth-child(3) {
+	stop-color: #0a3532;
+	stop-opacity: 0.96;
+}
+
+[data-theme="dark"] .skill-anim-swimming .swim-sun-glow circle:nth-child(2) {
+	fill: #f1f5f9;
+}
+
+[data-theme="dark"] .skill-anim-swimming .swim-sun-glow circle:nth-child(3) {
+	fill: #dbe3ec;
+}
+
+[data-theme="dark"] .skill-anim-swimming .swim-sun-rays {
+	display: none;
+}
+
+[data-theme="dark"] .skill-anim-swimming .swim-buoys-track > line {
+	stroke: #2b8a80;
+}
+
+[data-theme="dark"] .skill-anim-swimming .swim-buoys-track rect[fill="#ffffff"] {
+	fill: #94a3b8;
+}
+
+[data-theme="dark"] .skill-anim-swimming .swim-buoys-track rect[fill="#5eead4"] {
+	fill: #2b9c90;
+}
+
+[data-theme="dark"] .skill-anim-swimming .swim-wave-back path[fill="none"],
+[data-theme="dark"] .skill-anim-swimming .swim-wave-front > path[fill="none"] {
+	stroke: #3fa99c;
+}
+
+[data-theme="dark"] .skill-anim-swimming .swim-wave-front > g {
+	stroke: #4fb8ab;
+	opacity: 0.34;
+}

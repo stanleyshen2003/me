@@ -271,3 +271,36 @@
 		animation: none !important;
 	}
 }
+
+/* Dark mode: desk, chair, and the glow behind them */
+
+[data-theme="dark"] #coding-desk-apron stop:nth-child(1) {
+	stop-color: #2a3437;
+	stop-opacity: 1;
+}
+
+[data-theme="dark"] #coding-desk-apron stop:nth-child(2) {
+	stop-color: #20282a;
+	stop-opacity: 1;
+}
+
+[data-theme="dark"] .skill-anim-coding > ellipse {
+	fill: #1d5c55;
+	opacity: 0.42;
+}
+
+[data-theme="dark"] .coding-chair rect {
+	fill: #56656a;
+}
+
+[data-theme="dark"] .coding-chair line {
+	stroke: #7c8a8e;
+}
+
+[data-theme="dark"] .coding-desk rect:not([fill^="url"]) {
+	fill: #364347;
+}
+
+[data-theme="dark"] .coding-desk line {
+	stroke: #56656a;
+}
