@@ -6,7 +6,7 @@ Guidance for AI coding assistants working in `stanleyshen2003/me` (personal port
 
 - **Framework**: Next.js 16 App Router (`next ^16.5.0`) + React 19 (`react ^19.2.4`), plain JS/JSX (no TypeScript).
 - **Static Export**: Configured in `next.config.mjs` with `output: "export"`, `basePath: "/me"`, `trailingSlash: true`, `images: { unoptimized: true }`, and `env.NEXT_PUBLIC_BASE_PATH = "/me"`. Includes `public/.nojekyll` for GitHub Pages.
-- **Deployment**: Live at `https://stanleyshen2003.github.io/me/`. `.github/workflows/deploy.yml` (Node 22) runs `npm run deploy` (`npm run build` → `gh-pages -d out -t`) on pushes to `main` or `dev`.
+- **Deployment**: Live at `https://stanleyshen2003.github.io/me/`. `.github/workflows/deploy.yml` (Node 22) runs `npm run deploy` (`npm run build` → `gh-pages -d out -t`) on pushes to `main`.
 - **Linting & Formatting**: ESLint 10 flat config in `eslint.config.cjs` (`src/**/*.{js,jsx}`) with `eslint-plugin-react-hooks` (`rules-of-hooks`, `exhaustive-deps`), `eqeqeq`, `no-var`, and `prefer-const`. Code uses tabs (`useTabs: true`, `tabWidth: 4` in `package.json`), PascalCase React components, and `styles/` folders.
 
 ## Commands
