@@ -14,9 +14,9 @@ import "./styles/squishyHero.css";
 
 // Stanley's expressions; squishyEngine.js picks one for each interaction state
 const FACES = {
-	rest: withBase("face/neutral.webp"),
-	frown: withBase("face/frown.webp"),
-	open: withBase("face/open.webp"),
+	rest: withBase("face/smile.webp"),
+	neutral: withBase("face/neutral.webp"),
+	grin: withBase("face/grin.webp"),
 };
 
 const REST_ALT = "Portrait of Stanley Shen";
