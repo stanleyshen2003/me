@@ -60,10 +60,10 @@ const WEBGL_CONTEXT_ATTRS = {
 
 // The neck never moves: 1 on the face, fading to 0 along the jaw line
 // (u and v run from 0 to 1 across and down the picture)
-const JAW_CHIN_V = 0.82;
-const JAW_SIDE_RISE = 0.12;
-const JAW_HALF_WIDTH = 0.16;
-const JAW_FADE = 0.18;
+const JAW_CHIN_V = 0.87;
+const JAW_SIDE_RISE = 0.13;
+const JAW_HALF_WIDTH = 0.17;
+const JAW_FADE = 0.19;
 
 const faceWeight = (u, v) => {
 	const side = Math.min(1, Math.abs(u - 0.5) / JAW_HALF_WIDTH);
