@@ -19,7 +19,7 @@
 ## ✨ Features Added
 
 - ⚡ **Next.js 16 App Router (Static Export)** – Pre-rendered static HTML per route for GitHub Pages (`out/`) with full SEO metadata, Open Graph, JSON-LD, `sitemap.xml`, and `robots.txt`
-- 🐉 **Interactive WebGL Squishy Hero** – Clean-room 40×40 damped spring-wave mesh with reactive face expressions and 3D tilt
+- 🐉 **Interactive WebGL Squishy Hero** – Clean-room 64×64 damped spring-wave mesh with reactive face expressions and a pointed, local pull
 - 🎯 **Animated Skills Grid** – Widescreen SVG hover animations (Swimming, Badminton, Table Tennis, Tennis, Cello, Coding) with `prefers-reduced-motion` support
 - 🌿 **Career Timeline** – Interactive SVG Git Branch Graph timeline with `YYYY.MM` ticks, compact durations, and category filters (`Work`, `Education`, `Publications`)
 - 📚 **Publications & Open Source Showcase** – Click-to-inspect publication details modal alongside merged community PRs and project cards

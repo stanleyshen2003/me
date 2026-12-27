@@ -6,15 +6,15 @@ import {
 } from "./squishyShaders";
 
 // Which face each interaction state shows ("rest" covers idle and hover)
-const HELD_FACE = "neutral";
-const PULLED_FACE = "grin";
+const HELD_FACE = "shocked";
 const TAPPED_FACE = "grin";
-const DAZED_FACE = "neutral";
-const FED_UP_FACE = "neutral";
+const LET_GO_FACE = "grin";
+const FED_UP_FACE = "shocked";
 
-const SEGMENTS = 40;
+const SEGMENTS = 64;
 const SIDE = SEGMENTS + 1;
 const NODE_COUNT = SIDE * SIDE;
+const EDGE_FADE_CELLS = SEGMENTS / 20;
 const VERTEX_STRIDE = 7;
 const FIXED_DT = 1 / 120;
 const MAX_FRAME_DT = 1 / 30;
@@ -22,16 +22,20 @@ const MAX_SUBSTEPS = 4;
 
 // Soft elastic plushie wave physics (juicy bounce-back on release)
 const K_RESTORE = 142.0;
-const K_COUPLE = 610.0;
+const K_COUPLE = 1560.0;
 const C_DRAG = 6.2;
-const C_VISC = 26.0;
+const C_VISC = 66.0;
 
-const SIGMA_DRAG = 0.34;
-const INV_2SIGMA2_DRAG = 1.0 / (2.0 * SIGMA_DRAG * SIGMA_DRAG);
-const K_GRAB = 540.0;
-const C_GRAB = 25.0;
-const MAX_PULL = 0.44;
-const MAX_NODE_DISP = 0.48;
+// A pull draws out a narrow point at the grabbed spot and holds the rest still.
+// Lengths are in clip units (the picture is 2 wide).
+const K_GRAB = 1800.0;
+const C_GRAB = 40.0;
+const PULL_WIDTH = 0.13;
+const PULL_TRAIL = 0.2;
+const PULL_LEAD_MIN = 0.12;
+const PULL_LEAD_GAIN = 1.2; // above 1, so the skin ahead of the point never folds over
+const MAX_PULL = 0.5;
+const MAX_NODE_DISP = 0.55;
 
 const SIGMA_HOVER = 0.24;
 const INV_2SIGMA2_HOVER = 1.0 / (2.0 * SIGMA_HOVER * SIGMA_HOVER);
@@ -39,7 +43,10 @@ const HOVER_GAIN = 22.0;
 
 const SLEEP_ENERGY_EPS = 1.2e-6;
 const QUIET_FRAMES_TO_SLEEP = 6;
-const BORDER_RADIUS_CSS = 28.0;
+const MAX_DPR = 3;
+// Room around the picture for a pulled point; matches the inset of .squishy-canvas
+const CANVAS_MARGIN = 0.16;
+const CANVAS_SCALE = 1 + 2 * CANVAS_MARGIN;
 
 const WEBGL_CONTEXT_ATTRS = {
 	alpha: true,
@@ -49,6 +56,20 @@ const WEBGL_CONTEXT_ATTRS = {
 	premultipliedAlpha: true,
 	preserveDrawingBuffer: false,
 	powerPreference: "high-performance",
+};
+
+// The neck never moves: 1 on the face, fading to 0 along the jaw line
+// (u and v run from 0 to 1 across and down the picture)
+const JAW_CHIN_V = 0.87;
+const JAW_SIDE_RISE = 0.13;
+const JAW_HALF_WIDTH = 0.17;
+const JAW_FADE = 0.19;
+
+const faceWeight = (u, v) => {
+	const side = Math.min(1, Math.abs(u - 0.5) / JAW_HALF_WIDTH);
+	const jawV = JAW_CHIN_V - JAW_SIDE_RISE * side * side;
+	const t = Math.max(0, Math.min(1, (jawV + 0.02 - v) / JAW_FADE));
+	return t * t * (3.0 - 2.0 * t);
 };
 
 const createMeshBuffers = () => {
@@ -71,12 +92,12 @@ const createMeshBuffers = () => {
 	for (let j = 0; j < SIDE; j++) {
 		const v = j / SEGMENTS;
 		const ry = 1.0 - v * 2.0;
-		const edgeV = Math.min(j, SEGMENTS - j) / 4.0;
+		const edgeV = Math.min(j, SEGMENTS - j) / EDGE_FADE_CELLS;
 		const wV = edgeV >= 1.0 ? 1.0 : edgeV * edgeV * (3.0 - 2.0 * edgeV);
 		for (let i = 0; i < SIDE; i++) {
 			const u = i / SEGMENTS;
 			const rx = u * 2.0 - 1.0;
-			const edgeU = Math.min(i, SEGMENTS - i) / 4.0;
+			const edgeU = Math.min(i, SEGMENTS - i) / EDGE_FADE_CELLS;
 			const wU = edgeU >= 1.0 ? 1.0 : edgeU * edgeU * (3.0 - 2.0 * edgeU);
 
 			restX[idx] = rx;
@@ -84,7 +105,7 @@ const createMeshBuffers = () => {
 			edgeWeight[idx] =
 				i === 0 || i === SEGMENTS || j === 0 || j === SEGMENTS
 					? 0.0
-					: wU * wV;
+					: wU * wV * faceWeight(u, v);
 
 			const base = idx * VERTEX_STRIDE;
 			vertexData[base] = rx;
@@ -184,8 +205,7 @@ export const createSquishyEngine = ({
 		uUvScaleB: gl.getUniformLocation(program, "uUvScaleB"),
 		uUvOffsetB: gl.getUniformLocation(program, "uUvOffsetB"),
 		uMix: gl.getUniformLocation(program, "uMix"),
-		uResolution: gl.getUniformLocation(program, "uResolution"),
-		uRadius: gl.getUniformLocation(program, "uRadius"),
+		uCanvasScale: gl.getUniformLocation(program, "uCanvasScale"),
 	};
 
 	const vertexBuffer = gl.createBuffer();
@@ -206,7 +226,10 @@ export const createSquishyEngine = ({
 
 	gl.uniform1i(loc.uTexA, 0);
 	gl.uniform1i(loc.uTexB, 1);
+	gl.uniform1f(loc.uCanvasScale, CANVAS_SCALE);
 	gl.disable(gl.DEPTH_TEST);
+	gl.enable(gl.BLEND);
+	gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 	gl.clearColor(0, 0, 0, 0);
 
 	// Multi-face texture cache for instant zero-jank GPU crossfades
@@ -222,6 +245,7 @@ export const createSquishyEngine = ({
 
 	let fromKey = "rest";
 	let toKey = "rest";
+	let wantedKey = "rest"; // toKey stays at "rest" while this face is loading
 	let mixProgress = 1.0; // 0 = fromKey, 1 = toKey
 	let fadeSpeed = 16.0;
 
@@ -230,13 +254,6 @@ export const createSquishyEngine = ({
 	let canvasWidthPx = 370;
 	let canvasHeightPx = 370;
 	let currentDpr = 1;
-
-	let tiltX = 0;
-	let tiltY = 0;
-	let tiltVx = 0;
-	let tiltVy = 0;
-	let targetTiltX = 0;
-	let targetTiltY = 0;
 
 	let rafId = null;
 	let initRenderRafId = null;
@@ -250,7 +267,6 @@ export const createSquishyEngine = ({
 	let reactionTimer = 0;
 	let streakResetTimer = 0;
 	let interactionStreak = 0;
-	let triggeredPulledInDrag = false;
 	let activeReactionLocked = false;
 
 	const pointer = {
@@ -320,6 +336,7 @@ export const createSquishyEngine = ({
 
 	const switchFace = (nextKey, speed = 16.0) => {
 		if (destroyed) return;
+		wantedKey = nextKey;
 		const targetEntry = faceTextures.get(nextKey);
 		const resolvedKey =
 			targetEntry && targetEntry.loaded ? nextKey : "rest";
@@ -361,7 +378,7 @@ export const createSquishyEngine = ({
 	};
 
 	const clientToClip = (clientX, clientY) => {
-		const rect = canvas.getBoundingClientRect();
+		const rect = stageEl.getBoundingClientRect();
 		const nx = (clientX - rect.left) / Math.max(1, rect.width);
 		const ny = (clientY - rect.top) / Math.max(1, rect.height);
 		return { x: nx * 2.0 - 1.0, y: 1.0 - ny * 2.0 };
@@ -386,8 +403,6 @@ export const createSquishyEngine = ({
 		gl.uniform2f(loc.uUvScaleB, slotB.scaleX, slotB.scaleY);
 		gl.uniform2f(loc.uUvOffsetB, slotB.offsetX, slotB.offsetY);
 		gl.uniform1f(loc.uMix, mixProgress);
-		gl.uniform2f(loc.uResolution, canvasWidthPx, canvasHeightPx);
-		gl.uniform1f(loc.uRadius, BORDER_RADIUS_CSS * currentDpr);
 
 		gl.clear(gl.COLOR_BUFFER_BIT);
 		gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0);
@@ -397,9 +412,9 @@ export const createSquishyEngine = ({
 		const rect = stageEl.getBoundingClientRect();
 		const cssW = Math.max(1, Math.round(rect.width || 370));
 		const cssH = Math.max(1, Math.round(rect.height || 370));
-		currentDpr = Math.min(window.devicePixelRatio || 1, 2);
-		canvasWidthPx = Math.round(cssW * currentDpr);
-		canvasHeightPx = Math.round(cssH * currentDpr);
+		currentDpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+		canvasWidthPx = Math.round(cssW * CANVAS_SCALE * currentDpr);
+		canvasHeightPx = Math.round(cssH * CANVAS_SCALE * currentDpr);
 		if (
 			canvas.width !== canvasWidthPx ||
 			canvas.height !== canvasHeightPx
@@ -435,8 +450,9 @@ export const createSquishyEngine = ({
 		const dragging = pointer.dragging;
 		let pullX = 0;
 		let pullY = 0;
-		let anchorX = 0;
-		let anchorY = 0;
+		let dirX = 1;
+		let dirY = 0;
+		let invLead = 0;
 
 		if (dragging) {
 			const rawDx = pointer.curX - pointer.grabX;
@@ -447,22 +463,11 @@ export const createSquishyEngine = ({
 				const scale = effLen / rawLen;
 				pullX = rawDx * scale;
 				pullY = rawDy * scale;
+				dirX = rawDx / rawLen;
+				dirY = rawDy / rawLen;
+				invLead = 1.0 / (PULL_LEAD_MIN + effLen * PULL_LEAD_GAIN);
 			}
-			anchorX = pointer.grabX + pullX * 0.45;
-			anchorY = pointer.grabY + pullY * 0.45;
-			targetTiltY = pullX * 14.0;
-			targetTiltX = -pullY * 14.0;
-		} else {
-			targetTiltX = 0;
-			targetTiltY = 0;
 		}
-
-		const tiltK = 160.0;
-		const tiltC = 14.0;
-		tiltVx += ((targetTiltX - tiltX) * tiltK - tiltVx * tiltC) * dt;
-		tiltVy += ((targetTiltY - tiltY) * tiltK - tiltVy * tiltC) * dt;
-		tiltX += tiltVx * dt;
-		tiltY += tiltVy * dt;
 
 		const hasHover =
 			!dragging &&
@@ -478,6 +483,7 @@ export const createSquishyEngine = ({
 			const rowDn = row + SIDE;
 			for (let i = 1; i < SEGMENTS; i++) {
 				const n = row + i;
+				if (edgeWeight[n] === 0) continue;
 				const dx = dispX[n];
 				const dy = dispY[n];
 				const vx = velX[n];
@@ -541,14 +547,17 @@ export const createSquishyEngine = ({
 
 				const ew = edgeWeight[n];
 				if (dragging) {
-					const rx = restX[n] - anchorX;
-					const ry = restY[n] - anchorY;
+					const rx = restX[n] - pointer.grabX;
+					const ry = restY[n] - pointer.grabY;
+					const along = rx * dirX + ry * dirY;
+					const across = (ry * dirX - rx * dirY) / PULL_WIDTH;
+					const reach =
+						along > 0 ? along * invLead : along / PULL_TRAIL;
 					const w =
-						Math.exp(-(rx * rx + ry * ry) * INV_2SIGMA2_DRAG) * ew;
-					if (w > 1e-4) {
-						fx += w * (K_GRAB * (pullX - dx) - C_GRAB * vx);
-						fy += w * (K_GRAB * (pullY - dy) - C_GRAB * vy);
-					}
+						Math.exp(-Math.sqrt(reach * reach + across * across)) *
+						ew;
+					fx += K_GRAB * (pullX * w - dx) - C_GRAB * vx;
+					fy += K_GRAB * (pullY * w - dy) - C_GRAB * vy;
 				} else if (hasHover) {
 					const hrx = restX[n] - pointer.curX;
 					const hry = restY[n] - pointer.curY;
@@ -570,9 +579,7 @@ export const createSquishyEngine = ({
 		pointer.hoverImpulseX *= 0.65;
 		pointer.hoverImpulseY *= 0.65;
 
-		let energy =
-			(tiltX * tiltX + tiltY * tiltY) * 1e-4 +
-			(tiltVx * tiltVx + tiltVy * tiltVy) * 1e-6;
+		let energy = 0;
 
 		for (let j = 1; j < SEGMENTS; j++) {
 			const row = j * SIDE;
@@ -678,10 +685,6 @@ export const createSquishyEngine = ({
 		}
 
 		if (substeps > 0) {
-			stageEl.style.transform =
-				Math.abs(tiltX) > 0.02 || Math.abs(tiltY) > 0.02
-					? `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`
-					: "";
 			updateVertexBuffer();
 		}
 		if (substeps > 0 || crossfadeChanged) {
@@ -697,7 +700,6 @@ export const createSquishyEngine = ({
 				quietFrames++;
 			}
 			if (quietFrames >= QUIET_FRAMES_TO_SLEEP) {
-				stageEl.style.transform = "";
 				return;
 			}
 		} else {
@@ -755,6 +757,8 @@ export const createSquishyEngine = ({
 						renderOnce();
 					}
 				});
+			} else if (key === wantedKey) {
+				switchFace(key, 22.0);
 			}
 		};
 		img.src = src;
@@ -798,7 +802,6 @@ export const createSquishyEngine = ({
 		pointer.movedDist = 0;
 		pointer.maxStretch = 0;
 		pointer.downTime = performance.now();
-		triggeredPulledInDrag = false;
 
 		onDraggingChange?.(true);
 		onInteract?.();
@@ -815,7 +818,7 @@ export const createSquishyEngine = ({
 		}
 
 		try {
-			canvas.setPointerCapture(e.pointerId);
+			stageEl.setPointerCapture(e.pointerId);
 		} catch {
 			// ignore
 		}
@@ -839,12 +842,6 @@ export const createSquishyEngine = ({
 				pt.y - pointer.grabY
 			);
 			if (stretch > pointer.maxStretch) pointer.maxStretch = stretch;
-
-			// Switch to the pulled face once stretched past threshold
-			if (!triggeredPulledInDrag && stretch > 0.22) {
-				triggeredPulledInDrag = true;
-				switchFace(PULLED_FACE, 18.0);
-			}
 
 			wake();
 		} else if (e.pointerType !== "touch") {
@@ -890,8 +887,8 @@ export const createSquishyEngine = ({
 		onDraggingChange?.(false);
 
 		try {
-			if (canvas.hasPointerCapture(e.pointerId)) {
-				canvas.releasePointerCapture(e.pointerId);
+			if (stageEl.hasPointerCapture(e.pointerId)) {
+				stageEl.releasePointerCapture(e.pointerId);
 			}
 		} catch {
 			// ignore
@@ -916,7 +913,7 @@ export const createSquishyEngine = ({
 			if (streak >= 4 && streak % 4 === 0) {
 				holdReaction(FED_UP_FACE, 2200, 16.0);
 			} else {
-				holdReaction(DAZED_FACE, 1450, 14.0);
+				holdReaction(LET_GO_FACE, 1450, 14.0);
 			}
 			wake();
 		} else {
@@ -987,19 +984,18 @@ export const createSquishyEngine = ({
 		pointer.dragging = false;
 		pointer.activeId = null;
 		pointer.hoverActive = false;
-		stageEl.style.transform = "";
 		onDraggingChange?.(false);
 		onReadyChange?.(false);
 	};
 
-	canvas.addEventListener("pointerenter", onPointerEnter);
-	canvas.addEventListener("pointerdown", onPointerDown);
-	canvas.addEventListener("pointermove", onPointerMove);
-	canvas.addEventListener("pointerup", onPointerUp);
-	canvas.addEventListener("pointercancel", onPointerCancel);
-	canvas.addEventListener("pointerleave", onPointerLeave);
-	canvas.addEventListener("touchstart", onTouchStart, { passive: true });
-	canvas.addEventListener("touchmove", onTouchMove, { passive: false });
+	stageEl.addEventListener("pointerenter", onPointerEnter);
+	stageEl.addEventListener("pointerdown", onPointerDown);
+	stageEl.addEventListener("pointermove", onPointerMove);
+	stageEl.addEventListener("pointerup", onPointerUp);
+	stageEl.addEventListener("pointercancel", onPointerCancel);
+	stageEl.addEventListener("pointerleave", onPointerLeave);
+	stageEl.addEventListener("touchstart", onTouchStart, { passive: true });
+	stageEl.addEventListener("touchmove", onTouchMove, { passive: false });
 	canvas.addEventListener("focus", onFocus);
 	canvas.addEventListener("webglcontextlost", onContextLost);
 
@@ -1028,14 +1024,14 @@ export const createSquishyEngine = ({
 		destroyed = true;
 		stopLoopsAndTimers();
 		resizeObserver?.disconnect();
-		canvas.removeEventListener("pointerenter", onPointerEnter);
-		canvas.removeEventListener("pointerdown", onPointerDown);
-		canvas.removeEventListener("pointermove", onPointerMove);
-		canvas.removeEventListener("pointerup", onPointerUp);
-		canvas.removeEventListener("pointercancel", onPointerCancel);
-		canvas.removeEventListener("pointerleave", onPointerLeave);
-		canvas.removeEventListener("touchstart", onTouchStart);
-		canvas.removeEventListener("touchmove", onTouchMove);
+		stageEl.removeEventListener("pointerenter", onPointerEnter);
+		stageEl.removeEventListener("pointerdown", onPointerDown);
+		stageEl.removeEventListener("pointermove", onPointerMove);
+		stageEl.removeEventListener("pointerup", onPointerUp);
+		stageEl.removeEventListener("pointercancel", onPointerCancel);
+		stageEl.removeEventListener("pointerleave", onPointerLeave);
+		stageEl.removeEventListener("touchstart", onTouchStart);
+		stageEl.removeEventListener("touchmove", onTouchMove);
 		canvas.removeEventListener("focus", onFocus);
 		canvas.removeEventListener("webglcontextlost", onContextLost);
 		if (!glDisposed && !gl.isContextLost()) {
@@ -1049,7 +1045,6 @@ export const createSquishyEngine = ({
 			if (program) gl.deleteProgram(program);
 		}
 		faceTextures.clear();
-		stageEl.style.transform = "";
 		onDraggingChange?.(false);
 		onReadyChange?.(false);
 	};
