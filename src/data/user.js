@@ -16,7 +16,7 @@ const INFO = {
 	},
 
 	homepage: {
-		title: "Hi! I'm Yu-Hong Shen\n(Stanley)",
+		title: "Hi! I'm Yu-Hong Shen (Stanley)",
 		description:
 			"I'm currently a Full-Stack Engineer at Synology and an NYCU Computer Science B.S. & M.S. graduate. During school, I spent a lot of time exploring networks: neural networks (deep learning) and computer networks (administration and acceleration). Along the way, I also interned at Microsoft, AMD, TSMC, ASML, and CloudMile. Feel free to connect!",
 	},
