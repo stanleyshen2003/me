@@ -46,9 +46,9 @@
 
 .homepage-subtitle {
 	width: 100% !important;
-	max-width: 560px;
-	text-align: justify;
-	text-justify: inter-word;
+	max-width: 660px;
+	text-align: left;
+	text-wrap: pretty;
 	padding-top: 0;
 	margin-top: 18px;
 }
@@ -61,6 +61,9 @@
 
 .homepage-image-container {
 	width: 285px;
+	/* The picture has 11% clear space on each side: line up the shoulder, not
+	   the box, with the right edge of the page content */
+	margin-right: -32px;
 }
 
 .homepage-socials {
@@ -226,6 +229,7 @@
 
 	.homepage-image-container {
 		width: min(100%, 264px);
+		margin-right: 0;
 	}
 
 	.homepage-skills {
