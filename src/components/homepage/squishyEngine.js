@@ -30,14 +30,14 @@ const C_VISC = 66.0;
 // Lengths are in clip units (the picture is 2 wide).
 const K_GRAB = 1800.0;
 const C_GRAB = 40.0;
-const PULL_WIDTH = 0.13;
-const PULL_TRAIL = 0.2;
-const PULL_LEAD_MIN = 0.12;
+const PULL_WIDTH = 0.117;
+const PULL_TRAIL = 0.18;
+const PULL_LEAD_MIN = 0.108;
 const PULL_LEAD_GAIN = 1.2; // above 1, so the skin ahead of the point never folds over
-const MAX_PULL = 0.5;
-const MAX_NODE_DISP = 0.55;
+const MAX_PULL = 0.45;
+const MAX_NODE_DISP = 0.5;
 
-const SIGMA_HOVER = 0.24;
+const SIGMA_HOVER = 0.215;
 const INV_2SIGMA2_HOVER = 1.0 / (2.0 * SIGMA_HOVER * SIGMA_HOVER);
 const HOVER_GAIN = 22.0;
 
@@ -58,12 +58,12 @@ const WEBGL_CONTEXT_ATTRS = {
 	powerPreference: "high-performance",
 };
 
-// The neck never moves: 1 on the face, fading to 0 along the jaw line
+// The neck, shirt, and shoulders never move: 1 on the face, fading to 0 along the jaw line
 // (u and v run from 0 to 1 across and down the picture)
-const JAW_CHIN_V = 0.86;
-const JAW_SIDE_RISE = 0.125;
-const JAW_HALF_WIDTH = 0.16;
-const JAW_FADE = 0.18;
+const JAW_CHIN_V = 0.755;
+const JAW_SIDE_RISE = 0.112;
+const JAW_HALF_WIDTH = 0.144;
+const JAW_FADE = 0.16;
 
 const faceWeight = (u, v) => {
 	const side = Math.min(1, Math.abs(u - 0.5) / JAW_HALF_WIDTH);

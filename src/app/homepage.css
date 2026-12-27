@@ -60,7 +60,7 @@
 }
 
 .homepage-image-container {
-	width: 256px;
+	width: 285px;
 }
 
 .homepage-socials {
@@ -225,7 +225,7 @@
 	}
 
 	.homepage-image-container {
-		width: min(100%, 237px);
+		width: min(100%, 264px);
 	}
 
 	.homepage-skills {
@@ -259,7 +259,7 @@
 	}
 
 	.homepage-image-container {
-		width: min(68%, 207px);
+		width: min(76%, 231px);
 	}
 }
 
