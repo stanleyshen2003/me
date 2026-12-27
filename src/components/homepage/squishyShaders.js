@@ -39,9 +39,9 @@ void main() {
 
 	vec2 uvA = clamp(vUv * uUvScaleA + uUvOffsetA, 0.001, 0.999);
 	vec2 uvB = clamp(vUv * uUvScaleB + uUvOffsetB, 0.001, 0.999);
-	vec3 colA = texture2D(uTexA, uvA).rgb;
-	vec3 colB = texture2D(uTexB, uvB).rgb;
-	vec3 color = mix(colA, colB, uMix);
+	// Textures are premultiplied, so transparent edges mix without a halo
+	vec4 texel = mix(texture2D(uTexA, uvA), texture2D(uTexB, uvB), uMix);
+	vec3 color = texel.rgb;
 
 	vec2 grad = vRelief.xy;
 	float strain = vRelief.z;
@@ -56,9 +56,9 @@ void main() {
 	float creaseShadow = clamp(-strain * 0.12, 0.0, 0.11);
 	float stretchLift = clamp(strain * 0.05, 0.0, 0.04);
 
-	color = color * (1.0 + diffDelta * 0.34 - creaseShadow + stretchLift) + vec3(spec);
-	color = clamp(color, 0.0, 1.0);
-	gl_FragColor = vec4(color * mask, mask);
+	color = color * (1.0 + diffDelta * 0.34 - creaseShadow + stretchLift) + vec3(spec * texel.a);
+	color = clamp(color, 0.0, texel.a);
+	gl_FragColor = vec4(color, texel.a) * mask;
 }
 `;
 
@@ -123,7 +123,7 @@ export const createPlaceholderTexture = (gl) => {
 		0,
 		gl.RGBA,
 		gl.UNSIGNED_BYTE,
-		new Uint8Array([244, 244, 245, 255])
+		new Uint8Array([0, 0, 0, 0])
 	);
 	return tex;
 };
@@ -132,6 +132,7 @@ export const uploadTextureImage = (gl, tex, img) => {
 	gl.activeTexture(gl.TEXTURE0);
 	gl.bindTexture(gl.TEXTURE_2D, tex);
 	gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+	gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
 	gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
 };
 

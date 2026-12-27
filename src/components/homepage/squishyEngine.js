@@ -5,9 +5,12 @@ import {
 	uploadTextureImage,
 } from "./squishyShaders";
 
-const PULLED_POOL = ["pulledA", "pulledB", "pulledC"];
-const TAPPED_POOL = ["tappedA", "tappedB"];
-const DAZED_POOL = ["dazedA", "dazedB"];
+// Which face each interaction state shows ("rest" covers idle and hover)
+const HELD_FACE = "open";
+const PULLED_FACE = "frown";
+const TAPPED_FACE = "open";
+const DAZED_FACE = "open";
+const FED_UP_FACE = "frown";
 
 const SEGMENTS = 40;
 const SIDE = SEGMENTS + 1;
@@ -247,9 +250,6 @@ export const createSquishyEngine = ({
 	let reactionTimer = 0;
 	let streakResetTimer = 0;
 	let interactionStreak = 0;
-	let pulledCursor = 0;
-	let tappedCursor = 0;
-	let dazedCursor = 0;
 	let triggeredPulledInDrag = false;
 	let activeReactionLocked = false;
 
@@ -323,10 +323,16 @@ export const createSquishyEngine = ({
 		const targetEntry = faceTextures.get(nextKey);
 		const resolvedKey =
 			targetEntry && targetEntry.loaded ? nextKey : "rest";
-		if (resolvedKey === toKey && mixProgress >= 0.99) return;
-		fromKey = mixProgress >= 0.5 ? toKey : fromKey;
+		if (resolvedKey === toKey) return;
+		if (resolvedKey === fromKey) {
+			// Reverse a running fade from where it is
+			fromKey = toKey;
+			mixProgress = 1.0 - mixProgress;
+		} else {
+			fromKey = mixProgress >= 0.5 ? toKey : fromKey;
+			mixProgress = 0.0;
+		}
 		toKey = resolvedKey;
-		mixProgress = 0.0;
 		fadeSpeed = speed;
 		wake();
 	};
@@ -339,7 +345,7 @@ export const createSquishyEngine = ({
 			reactionTimer = 0;
 			activeReactionLocked = false;
 			if (!pointer.dragging) {
-				switchFace(pointer.hoverActive ? "hovered" : "rest", 9.0);
+				switchFace("rest", 9.0);
 			}
 		}, durationMs);
 	};
@@ -749,14 +755,6 @@ export const createSquishyEngine = ({
 						renderOnce();
 					}
 				});
-			} else if (
-				key === "hovered" &&
-				pointer.hoverActive &&
-				!pointer.dragging &&
-				!activeReactionLocked &&
-				toKey === "rest"
-			) {
-				switchFace("hovered", 12.0);
 			}
 		};
 		img.src = src;
@@ -804,7 +802,7 @@ export const createSquishyEngine = ({
 
 		onDraggingChange?.(true);
 		onInteract?.();
-		switchFace("held", 22.0);
+		switchFace(HELD_FACE, 22.0);
 
 		if (e.pointerType === "touch") {
 			touchStartClientX = e.clientX;
@@ -842,13 +840,10 @@ export const createSquishyEngine = ({
 			);
 			if (stretch > pointer.maxStretch) pointer.maxStretch = stretch;
 
-			// Switch to dramatic pulled 奶龍 once stretched past threshold
+			// Switch to the pulled face once stretched past threshold
 			if (!triggeredPulledInDrag && stretch > 0.22) {
 				triggeredPulledInDrag = true;
-				const pulledKey =
-					PULLED_POOL[pulledCursor % PULLED_POOL.length];
-				pulledCursor += 1;
-				switchFace(pulledKey, 18.0);
+				switchFace(PULLED_FACE, 18.0);
 			}
 
 			wake();
@@ -872,9 +867,6 @@ export const createSquishyEngine = ({
 			} else {
 				ensureReactionsLoaded();
 				pointer.hoverActive = true;
-				if (!activeReactionLocked) {
-					switchFace("hovered", 12.0);
-				}
 			}
 		}
 	};
@@ -906,7 +898,7 @@ export const createSquishyEngine = ({
 		}
 
 		if (cancelled) {
-			switchFace(pointer.hoverActive ? "hovered" : "rest", 10.0);
+			switchFace("rest", 10.0);
 			wake();
 			return;
 		}
@@ -916,23 +908,19 @@ export const createSquishyEngine = ({
 		if (wasClick) {
 			applyRadialPulse(clickX, clickY, 2.9, 0.34);
 			if (streak >= 4 && streak % 4 === 0) {
-				holdReaction("fedUp", 2000, 18.0);
+				holdReaction(FED_UP_FACE, 2000, 18.0);
 			} else {
-				const tapKey = TAPPED_POOL[tappedCursor % TAPPED_POOL.length];
-				tappedCursor += 1;
-				holdReaction(tapKey, 1050, 22.0);
+				holdReaction(TAPPED_FACE, 1050, 22.0);
 			}
 		} else if (wasBigPull) {
 			if (streak >= 4 && streak % 4 === 0) {
-				holdReaction("fedUp", 2200, 16.0);
+				holdReaction(FED_UP_FACE, 2200, 16.0);
 			} else {
-				const dazedKey = DAZED_POOL[dazedCursor % DAZED_POOL.length];
-				dazedCursor += 1;
-				holdReaction(dazedKey, 1450, 14.0);
+				holdReaction(DAZED_FACE, 1450, 14.0);
 			}
 			wake();
 		} else {
-			switchFace(pointer.hoverActive ? "hovered" : "rest", 12.0);
+			switchFace("rest", 12.0);
 			wake();
 		}
 	};
@@ -1033,9 +1021,7 @@ export const createSquishyEngine = ({
 		onInteract?.();
 		ensureReactionsLoaded();
 		applyRadialPulse(0, 0, 2.8, 0.36);
-		const tapKey = TAPPED_POOL[tappedCursor % TAPPED_POOL.length];
-		tappedCursor += 1;
-		holdReaction(tapKey, 1050, 22.0);
+		holdReaction(TAPPED_FACE, 1050, 22.0);
 	};
 
 	const destroy = () => {

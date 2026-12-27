@@ -12,23 +12,14 @@ import { createSquishyEngine } from "./squishyEngine";
 
 import "./styles/squishyHero.css";
 
-// Reactive 奶龍 (Little Dragon) photo expressions for each interaction state
-const DRAGON_FACES = {
-	rest: withBase("albums/representative/dragon.webp"),
-	hovered: withBase("albums/dragon/thumbs/18.webp"),
-	held: withBase("albums/dragon/thumbs/19.webp"),
-	pulledA: withBase("albums/dragon/thumbs/63.webp"),
-	pulledB: withBase("albums/dragon/thumbs/25.webp"),
-	pulledC: withBase("albums/dragon/thumbs/52.webp"),
-	tappedA: withBase("albums/dragon/thumbs/53.webp"),
-	tappedB: withBase("albums/dragon/thumbs/39.webp"),
-	dazedA: withBase("albums/dragon/thumbs/38.webp"),
-	dazedB: withBase("albums/dragon/thumbs/24.webp"),
-	fedUp: withBase("albums/dragon/thumbs/17.webp"),
+// Stanley's expressions; squishyEngine.js picks one for each interaction state
+const FACES = {
+	rest: withBase("face/neutral.webp"),
+	frown: withBase("face/frown.webp"),
+	open: withBase("face/open.webp"),
 };
 
-const REST_ALT =
-	"Stanley's stress-relief plushie mascot Little Dragon (奶龍)";
+const REST_ALT = "Portrait of Stanley Shen";
 
 const subscribeReducedMotion = (callback) => {
 	const reducedMotionQuery = window.matchMedia?.(
@@ -74,7 +65,7 @@ const SquishyHero = () => {
 		const engine = createSquishyEngine({
 			stageEl,
 			canvas,
-			faces: DRAGON_FACES,
+			faces: FACES,
 			onReadyChange: setWebglActive,
 			onDraggingChange: setIsDragging,
 			onInteract: () => setHasInteracted(true),
@@ -112,7 +103,7 @@ const SquishyHero = () => {
 					.join(" ")}
 			>
 				<img
-					src={DRAGON_FACES.rest}
+					src={FACES.rest}
 					alt={REST_ALT}
 					aria-hidden={webglActive || undefined}
 					className="squishy-fallback-img"
