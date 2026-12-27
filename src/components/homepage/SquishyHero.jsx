@@ -16,7 +16,7 @@ import "./styles/squishyHero.css";
 const FACES = {
 	rest: withBase("face/smile.webp"),
 	shocked: withBase("face/shocked.webp"),
-	grin: withBase("face/grin.webp"),
+	daze: withBase("face/daze.webp"),
 };
 
 const REST_ALT = "Portrait of Stanley Shen";

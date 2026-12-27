@@ -7,8 +7,8 @@ import {
 
 // Which face each interaction state shows ("rest" covers idle and hover)
 const HELD_FACE = "shocked";
-const TAPPED_FACE = "grin";
-const LET_GO_FACE = "grin";
+const TAPPED_FACE = "daze";
+const LET_GO_FACE = "daze";
 const FED_UP_FACE = "shocked";
 
 const SEGMENTS = 64;
@@ -60,10 +60,10 @@ const WEBGL_CONTEXT_ATTRS = {
 
 // The neck never moves: 1 on the face, fading to 0 along the jaw line
 // (u and v run from 0 to 1 across and down the picture)
-const JAW_CHIN_V = 0.87;
-const JAW_SIDE_RISE = 0.13;
-const JAW_HALF_WIDTH = 0.17;
-const JAW_FADE = 0.19;
+const JAW_CHIN_V = 0.86;
+const JAW_SIDE_RISE = 0.125;
+const JAW_HALF_WIDTH = 0.16;
+const JAW_FADE = 0.18;
 
 const faceWeight = (u, v) => {
 	const side = Math.min(1, Math.abs(u - 0.5) / JAW_HALF_WIDTH);
