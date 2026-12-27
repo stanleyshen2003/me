@@ -12,8 +12,8 @@
 	aspect-ratio: 1 / 1;
 	border-radius: 28px;
 	overflow: visible;
-	transform-style: preserve-3d;
-	will-change: transform;
+	touch-action: pan-y;
+	-webkit-tap-highlight-color: transparent;
 	user-select: none;
 	-webkit-user-select: none;
 }
@@ -32,7 +32,6 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	border-radius: 28px;
 	display: block;
 	pointer-events: none;
 }
@@ -43,13 +42,13 @@
 
 .squishy-canvas {
 	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
+	/* Larger than the picture (CANVAS_MARGIN in squishyEngine.js), so a pulled
+	   point is not cut off. The stage takes the pointer events. */
+	inset: -16%;
+	width: 132%;
+	height: 132%;
 	display: block;
-	border-radius: 28px;
-	touch-action: pan-y;
-	-webkit-tap-highlight-color: transparent;
+	pointer-events: none;
 }
 
 .squishy-canvas[hidden] {
@@ -57,49 +56,46 @@
 }
 
 .squishy-canvas:focus-visible {
+	outline: none;
+}
+
+.squishy-stage:has(.squishy-canvas:focus-visible) {
 	outline: 2px solid var(--link-color);
-	outline-offset: 4px;
+	outline-offset: 0;
 }
 
 .squishy-controls {
-	position: absolute;
-	bottom: 16px;
-	left: 16px;
-	right: 16px;
+	position: relative;
 	z-index: 2;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
+	min-height: 1.25em;
+	margin-top: 4px;
+	font-size: 21px;
+	text-align: center;
 	pointer-events: none;
 }
 
 .squishy-hint {
 	font-family: var(--secondary-font);
-	font-size: 21px;
+	display: block;
 	font-weight: 700;
 	line-height: 1.25;
-	color: #ffffff;
+	color: var(--primary-color);
 	letter-spacing: 0.01em;
-	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 12px rgba(0, 0, 0, 0.6);
 	transition: opacity 0.35s ease;
 }
 
 .squishy-hint.is-faded {
-	opacity: 0.8;
+	opacity: 0.7;
 }
 
 @media (max-width: 600px) {
 	.squishy-controls {
-		bottom: 12px;
-	}
-
-	.squishy-hint {
 		font-size: 18px;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.squishy-hint {
-		transition: none !important;
+	.squishy-controls {
+		display: none;
 	}
 }

@@ -2,12 +2,13 @@ export const VERT_SRC = `
 attribute vec2 aPos;
 attribute vec2 aUv;
 attribute vec3 aRelief;
+uniform float uCanvasScale;
 varying vec2 vUv;
 varying vec3 vRelief;
 void main() {
 	vUv = aUv;
 	vRelief = aRelief;
-	gl_Position = vec4(aPos, 0.0, 1.0);
+	gl_Position = vec4(aPos / uCanvasScale, 0.0, 1.0);
 }
 `;
 
@@ -20,27 +21,15 @@ uniform vec2 uUvOffsetA;
 uniform vec2 uUvScaleB;
 uniform vec2 uUvOffsetB;
 uniform float uMix;
-uniform vec2 uResolution;
-uniform float uRadius;
 varying vec2 vUv;
 varying vec3 vRelief;
 
-float roundedRectSDF(vec2 p, vec2 halfSize, float radius) {
-	vec2 q = abs(p) - halfSize + vec2(radius);
-	return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
-}
-
 void main() {
-	vec2 halfSize = uResolution * 0.5;
-	vec2 p = gl_FragCoord.xy - halfSize;
-	float sd = roundedRectSDF(p, halfSize, uRadius);
-	float mask = 1.0 - smoothstep(-0.75, 0.75, sd);
-	if (mask <= 0.001) discard;
-
 	vec2 uvA = clamp(vUv * uUvScaleA + uUvOffsetA, 0.001, 0.999);
 	vec2 uvB = clamp(vUv * uUvScaleB + uUvOffsetB, 0.001, 0.999);
-	// Textures are premultiplied, so transparent edges mix without a halo
-	vec4 texel = mix(texture2D(uTexA, uvA), texture2D(uTexB, uvB), uMix);
+	// Textures are premultiplied, so transparent edges mix without a halo.
+	// The negative bias keeps mipmapped detail crisp.
+	vec4 texel = mix(texture2D(uTexA, uvA, -0.75), texture2D(uTexB, uvB, -0.75), uMix);
 	vec3 color = texel.rgb;
 
 	vec2 grad = vRelief.xy;
@@ -58,7 +47,7 @@ void main() {
 
 	color = color * (1.0 + diffDelta * 0.34 - creaseShadow + stretchLift) + vec3(spec * texel.a);
 	color = clamp(color, 0.0, texel.a);
-	gl_FragColor = vec4(color, texel.a) * mask;
+	gl_FragColor = vec4(color, texel.a);
 }
 `;
 
@@ -128,12 +117,23 @@ export const createPlaceholderTexture = (gl) => {
 	return tex;
 };
 
+const isPowerOfTwo = (n) => n > 0 && (n & (n - 1)) === 0;
+
 export const uploadTextureImage = (gl, tex, img) => {
 	gl.activeTexture(gl.TEXTURE0);
 	gl.bindTexture(gl.TEXTURE_2D, tex);
 	gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
 	gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
 	gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+	// WebGL 1 allows mipmaps for power-of-two images only
+	if (isPowerOfTwo(img.naturalWidth) && isPowerOfTwo(img.naturalHeight)) {
+		gl.generateMipmap(gl.TEXTURE_2D);
+		gl.texParameteri(
+			gl.TEXTURE_2D,
+			gl.TEXTURE_MIN_FILTER,
+			gl.LINEAR_MIPMAP_LINEAR
+		);
+	}
 };
 
 export const computeCoverTransform = (imgWidth, imgHeight) => {

@@ -101,6 +101,7 @@ const SquishyHero = () => {
 				]
 					.filter(Boolean)
 					.join(" ")}
+				onClick={handleClick}
 			>
 				<img
 					src={FACES.rest}
@@ -120,19 +121,18 @@ const SquishyHero = () => {
 							? `${REST_ALT}. Click or drag to squish and bounce.`
 							: undefined
 					}
-					onClick={handleClick}
 					onKeyDown={handleKeyDown}
 				/>
+			</div>
+			<div className="squishy-controls" aria-hidden="true">
 				{webglActive && (
-					<div className="squishy-controls" aria-hidden="true">
-						<span
-							className={`squishy-hint ${
-								hasInteracted ? "is-faded" : ""
-							}`}
-						>
-							Play my face?
-						</span>
-					</div>
+					<span
+						className={`squishy-hint ${
+							hasInteracted ? "is-faded" : ""
+						}`}
+					>
+						Play my face?
+					</span>
 				)}
 			</div>
 		</div>
