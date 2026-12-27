@@ -6,10 +6,10 @@ import {
 } from "./squishyShaders";
 
 // Which face each interaction state shows ("rest" covers idle and hover)
-const HELD_FACE = "neutral";
+const HELD_FACE = "shocked";
 const TAPPED_FACE = "grin";
 const LET_GO_FACE = "grin";
-const FED_UP_FACE = "neutral";
+const FED_UP_FACE = "shocked";
 
 const SEGMENTS = 64;
 const SIDE = SEGMENTS + 1;

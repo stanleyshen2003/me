@@ -15,7 +15,7 @@ import "./styles/squishyHero.css";
 // Stanley's expressions; squishyEngine.js picks one for each interaction state
 const FACES = {
 	rest: withBase("face/smile.webp"),
-	neutral: withBase("face/neutral.webp"),
+	shocked: withBase("face/shocked.webp"),
 	grin: withBase("face/grin.webp"),
 };
 
