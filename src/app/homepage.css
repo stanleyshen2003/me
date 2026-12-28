@@ -30,7 +30,7 @@
 	min-width: 0;
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
+	justify-content: center;
 	align-items: flex-start;
 }
 
@@ -40,15 +40,17 @@
 
 .homepage-title {
 	width: 100% !important;
-	white-space: pre-line;
 	line-height: 1.15;
+	text-wrap: balance;
 }
 
 .homepage-subtitle {
 	width: 100% !important;
-	max-width: 560px;
 	text-align: justify;
 	text-justify: inter-word;
+	hyphens: auto;
+	hyphenate-limit-chars: 10 4 4;
+	text-wrap: pretty;
 	padding-top: 0;
 	margin-top: 18px;
 }
@@ -60,7 +62,10 @@
 }
 
 .homepage-image-container {
-	width: 256px;
+	width: 285px;
+	/* The picture has 11% clear space on each side: line up the shoulder, not
+	   the box, with the right edge of the page content */
+	margin-right: -32px;
 }
 
 .homepage-socials {
@@ -210,7 +215,6 @@
 	}
 
 	.homepage-subtitle {
-		max-width: none;
 		margin-top: 14px;
 	}
 
@@ -225,7 +229,8 @@
 	}
 
 	.homepage-image-container {
-		width: min(100%, 237px);
+		width: min(100%, 264px);
+		margin-right: 0;
 	}
 
 	.homepage-skills {
@@ -258,8 +263,18 @@
 		padding-top: 76px;
 	}
 
+	/* Small enough to keep the name on one line inside the 16px page padding */
+	.homepage-title {
+		font-size: min(28px, (100vw - 32px) * 0.0715);
+	}
+
+	/* Short lines need more places to break, or the word gaps get wide */
+	.homepage-subtitle {
+		hyphenate-limit-chars: auto;
+	}
+
 	.homepage-image-container {
-		width: min(68%, 207px);
+		width: min(76%, 231px);
 	}
 }
 
